@@ -76,6 +76,18 @@ main section{padding-top:120px}
   .hero-r{min-height:300px;overflow:hidden;margin-inline:-8px}
   main section{padding-top:88px}
 }
+/* ── print: one actual-size cloth per page, straight cut edges (Ctrl+P or headless) ── */
+.print{display:none}
+@page{size:letter;margin:0}
+@media print{
+  html,body{background:#fff;overflow:visible}
+  body>*:not(.print):not(.defs){display:none!important}
+  .print{display:block}
+  .sheet{width:8.5in;height:11in;display:flex;align-items:center;justify-content:center;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .sheet svg{width:150mm;height:180mm;display:block}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .tilt,.card{transition:none}
@@ -686,14 +698,12 @@ const overlock=(u,col,shade)=>`<defs><pattern id="ol-${u}" width="3.2" height="3
 <rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/></g>`;
 
 let UID=0;
-function clothSVG(key,small){
+function clothSVG(key,small,print=false){
   const d=DESIGNS[key],u='c'+(UID++),s=d.seed;
   const edge=d.edge==='laser'?laser():overlock(u,d.edge[0],d.edge[1]);
   const disp=small?10:13;
-  return `<svg viewBox="-50 -40 700 820" role="img" aria-label="${d.alt}">
-<defs>
-<clipPath id="cl-${u}"><rect width="600" height="720" rx="20"/></clipPath>
-<filter id="dr-${u}" filterUnits="userSpaceOnUse" x="-50" y="-40" width="700" height="820" color-interpolation-filters="sRGB">
+  // print: no warp, no drop shadow; the edge sits flat on the art so the cut line is straight
+  const drape=`<filter id="dr-${u}" filterUnits="userSpaceOnUse" x="-50" y="-40" width="700" height="820" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}" result="w"/>
 <feDisplacementMap in="SourceGraphic" in2="w" scale="${disp}" xChannelSelector="R" yChannelSelector="G" result="d"/>
 <feGaussianBlur in="d" stdDeviation=".55" result="c"/>
@@ -702,26 +712,33 @@ function clothSVG(key,small){
 <feColorMatrix in="c" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .3 0" result="a2"/>
 <feGaussianBlur in="a2" stdDeviation="1.4"/><feOffset dy="1.8" result="s2"/>
 <feMerge><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="c"/></feMerge>
-</filter>
-<filter id="fo-${u}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="720" color-interpolation-filters="sRGB">
-<feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}"/>
-<feGaussianBlur stdDeviation="7"/>
-<feDiffuseLighting surfaceScale="40" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="225" elevation="45"/></feDiffuseLighting>
-<feComponentTransfer><feFuncR type="linear" slope="1.5" intercept="-.56"/><feFuncG type="linear" slope="1.5" intercept="-.56"/><feFuncB type="linear" slope="1.5" intercept="-.56"/></feComponentTransfer>
-</filter>
-</defs>
-<g class="drape" style="filter:url(#dr-${u})">
-<g class="art" clip-path="url(#cl-${u})">
-${d.under(u)}
+</filter>`;
+  const art=`${d.under(u)}
 ${d.img?`<image href="${d.img}" width="600" height="720" preserveAspectRatio="none"/>`:''}
 ${d.over(u)}
 <g class="fx">
 <rect width="600" height="720" filter="url(#fo-${u})" style="mix-blend-mode:soft-light" opacity="${d.fold||.95}"/>
 <rect width="600" height="720" fill="url(#vign)" style="mix-blend-mode:multiply" opacity=".45"/>
 <rect width="600" height="720" filter="url(#microtex)" style="mix-blend-mode:overlay" opacity=".13"/>
-</g>
+</g>`;
+  return `<svg viewBox="${print?'0 0 600 720':'-50 -40 700 820'}" role="img" aria-label="${d.alt}">
+<defs>
+<clipPath id="cl-${u}"><rect width="600" height="720" rx="20"/></clipPath>
+${print?'':drape+'\n'}<filter id="fo-${u}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="720" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}"/>
+<feGaussianBlur stdDeviation="7"/>
+<feDiffuseLighting surfaceScale="40" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="225" elevation="45"/></feDiffuseLighting>
+<feComponentTransfer><feFuncR type="linear" slope="1.5" intercept="-.56"/><feFuncG type="linear" slope="1.5" intercept="-.56"/><feFuncB type="linear" slope="1.5" intercept="-.56"/></feComponentTransfer>
+</filter>
+</defs>
+${print?`<g class="art" clip-path="url(#cl-${u})">
+${art}
 ${edge}
-</g></g>
+</g>`:`<g class="drape" style="filter:url(#dr-${u})">
+<g class="art" clip-path="url(#cl-${u})">
+${art}
+${edge}
+</g></g>`}
 </svg>`;
 }
 
@@ -731,6 +748,14 @@ const toURL=cv=>new Promise(res=>cv.toBlob(async b=>{
   res(url);
 },'image/png'));
 
+// print sheets: the big-cloth render without the warp or shadow (see clothSVG print)
+function buildPrint(){
+  const secs=[...document.querySelectorAll('main section')],box=document.createElement('div');
+  box.className='print';
+  box.innerHTML=secs.map(sec=>`<section class="sheet">${clothSVG(sec.querySelector('[data-cloth]').dataset.cloth,false,true)}</section>`).join('');
+  document.body.appendChild(box);
+}
+
 async function init(){
   DESIGNS.terrain.img=await toURL(paintTerrain());
   DESIGNS.inference.img=await toURL(paintInference());
@@ -739,6 +764,7 @@ async function init(){
     const inStage=!!el.closest('.stage');
     el.innerHTML=clothSVG(el.dataset.cloth,!inStage)+(inStage?'<div class="sheen"></div>':'');
   });
+  buildPrint();
   document.body.classList.remove('loading');
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
