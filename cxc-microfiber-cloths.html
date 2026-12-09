@@ -117,11 +117,12 @@ main section{padding-top:120px}
   </div>
   <div class="hero-r">
     <div class="fan">
-      <a class="card" href="#d1" style="--r:-26deg;--z:5"><span class="lbl">01 TERRAIN</span><div class="cloth" data-cloth="terrain"></div></a>
-      <a class="card" href="#d2" style="--r:-13deg;--z:4"><span class="lbl">02 SPEC SHEET</span><div class="cloth" data-cloth="spec"></div></a>
-      <a class="card" href="#d3" style="--r:0deg;--z:3"><span class="lbl">03 CLEAR CACHE</span><div class="cloth" data-cloth="cache"></div></a>
-      <a class="card" href="#d4" style="--r:13deg;--z:2"><span class="lbl">04 RUNTIME</span><div class="cloth" data-cloth="runtime"></div></a>
-      <a class="card" href="#d5" style="--r:26deg;--z:1"><span class="lbl">05 INFERENCE</span><div class="cloth" data-cloth="inference"></div></a>
+      <a class="card" href="#d1" style="--r:-25deg;--z:6"><span class="lbl">01 TERRAIN</span><div class="cloth" data-cloth="terrain"></div></a>
+      <a class="card" href="#d2" style="--r:-15deg;--z:5"><span class="lbl">02 SPEC SHEET</span><div class="cloth" data-cloth="spec"></div></a>
+      <a class="card" href="#d3" style="--r:-5deg;--z:4"><span class="lbl">03 CLEAR CACHE</span><div class="cloth" data-cloth="cache"></div></a>
+      <a class="card" href="#d4" style="--r:5deg;--z:3"><span class="lbl">04 RUNTIME</span><div class="cloth" data-cloth="runtime"></div></a>
+      <a class="card" href="#d5" style="--r:15deg;--z:2"><span class="lbl">05 INFERENCE</span><div class="cloth" data-cloth="inference"></div></a>
+      <a class="card" href="#d6" style="--r:25deg;--z:1"><span class="lbl">06 DESCENT</span><div class="cloth" data-cloth="descent"></div></a>
     </div>
   </div>
 </header>
@@ -183,6 +184,18 @@ main section{padding-top:120px}
     </div>
     <aside class="info">
       <p class="desc">terrain dithered to three blues, then tagged with detection boxes.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 06 ─────────────────────────────── -->
+<section class="wrap" id="d6">
+  <div class="design rev">
+    <div class="stage">
+      <div class="tilt"><div class="cloth" data-cloth="descent"></div></div>
+    </div>
+    <aside class="info">
+      <p class="desc">loss landscape from warped noise, banded into twelve blues. two optimizers run downhill, one gets stuck.</p>
     </aside>
   </div>
 </section>
@@ -390,6 +403,58 @@ function paintInference(){
   return cv;
 }
 
+/* ───────────── 06 descent painter (banded loss landscape) ───────────── */
+let LAT=null;
+const DESC={G:[320,430],LM:[113,355],TH:.35,NB:12,GAM:.62,
+  ramp:['#061E52','#082B71','#0B3A9A','#0E49C0','#1557E6','#1B66FF','#3D7BFF','#6496FF','#8FB3FF','#B8CEFF','#DDE7FA','#F7F7F7']};
+function paintDescent(){
+  const CELL=4,GW=151,GH=181,f=new Float32Array(GW*GH),n=perlin(77),{G,LM,NB,TH,GAM}=DESC,cs=Math.cos(TH),sn=Math.sin(TH);
+  const well=(x,y,[cx,cy],s,a)=>a*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*s*s));
+  let lo=1e9,hi=-1e9;
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
+    const x=i*CELL,y=j*CELL,wx=x+85*fbm(n,x/320+3.1,y/320,3),wy=y+85*fbm(n,x/320,y/320+7.7,3);
+    const dx=wx-G[0],dy=wy-G[1],u=dx*cs+dy*sn,w=-dx*sn+dy*cs;
+    const v=.55*(u/430)**2+(Math.hypot(w,60)-60)/150-well(wx,wy,G,70,.35)-well(wx,wy,LM,50,.3)+.2*(1-y/720)+.09*fbm(n,x/140,y/140,4);
+    f[j*GW+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+  }
+  for(let k=0;k<f.length;k++)f[k]=Math.min(1,Math.max(0,(f[k]-lo)/(hi-lo)));
+  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,x/CELL)),gy=Math.min(GH-1.001,Math.max(0,y/CELL)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
+    return(f[j*GW+i]*(1-fx)+f[j*GW+i+1]*fx)*(1-fy)+(f[(j+1)*GW+i]*(1-fx)+f[(j+1)*GW+i+1]*fx)*fy};
+  LAT=at;
+  const SC=2,W=600*SC,H=720*SC,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H),D=img.data;
+  const rgb=DESC.ramp.map(h=>[1,3,5].map(o=>parseInt(h.slice(o,o+2),16)));
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){
+    const b=Math.min(NB-1,Math.floor(at(px/SC,py/SC)**GAM*NB)),c=rgb[b],k=(py*W+px)*4;
+    D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2];D[k+3]=255;
+  }
+  ctx.putImageData(img,0,0);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const P=CELL*SC;
+  for(let k=1;k<NB*2;k++){
+    const major=k%2===0;
+    ctx.beginPath();
+    marching(f,GW,GH,(k/2/NB)**(1/GAM),(p,q)=>{ctx.moveTo(p[0]*P,p[1]*P);ctx.lineTo(q[0]*P,q[1]*P)});
+    ctx.strokeStyle=major?'rgba(6,30,82,.34)':'rgba(6,30,82,.13)';ctx.lineWidth=major?1.7:1.1;ctx.stroke();
+  }
+  return cv;
+}
+/* two optimizers on the same landscape: one with momentum, one noisy and plain */
+function descentPaths(){
+  if(descentPaths.c)return descentPaths.c;
+  const grad=(x,y)=>[(LAT(x+2,y)-LAT(x-2,y))/4,(LAT(x,y+2)-LAT(x,y-2))/4];
+  const run=(x,y,mom,lr,noise,N,seed,vmax)=>{
+    const r=rng(seed),pts=[[x,y]];let vx=0,vy=0;
+    for(let k=0;k<N;k++){
+      const g=grad(x,y);
+      vx=mom*vx-lr*g[0]+(r()-.5)*noise;vy=mom*vy-lr*g[1]+(r()-.5)*noise;
+      const sp=Math.hypot(vx,vy);if(sp>vmax){vx*=vmax/sp;vy*=vmax/sp}
+      x=Math.max(10,Math.min(590,x+vx));y=Math.max(10,Math.min(710,y+vy));pts.push([x,y]);
+    }
+    return pts};
+  return descentPaths.c={adam:run(566,338,.9,1400,0,260,1,14),sgd:run(60,236,0,1500,2.6,170,2,7)};
+}
+
 /* ───────────── svg helpers ───────────── */
 const sq=(x,y,c=C.blue,s=7)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="1.6"/>`;
 const logo=(x,y,w,fill,extra='')=>`<use href="#cxc" x="${x}" y="${y}" width="${w}" height="${(w*163/559).toFixed(2)}" fill="${fill}" ${extra}/>`;
@@ -589,6 +654,28 @@ ${det(432,520,90,74,'crumb','0.64',true)}
 <g class="m" font-size="9.5" letter-spacing=".9" fill="${C.black}">
 <text x="28" y="696"><tspan fill="${C.blue}">▸ </tspan>INFERENCE 14 MS · 150 × 180 MM · SEED 0206</text>
 <text x="572" y="696" text-anchor="end">43°28′N · 80°32′W</text></g>`}},
+
+descent:{seed:27,edge:['#082B71','#041A47'],thread:'NAVY THREAD',alt:'Descent cloth: a made-up loss landscape banded in twelve steps from smoke to navy, with two optimizer paths rolling downhill. One reaches the bottom, marked clean; the other gets stuck in a dip, marked missed a spot.',
+  under:()=>`<rect width="600" height="720" fill="${C.smoke}"/>`,
+  over:()=>{
+    const {adam,sgd}=descentPaths(),pl=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+    const a=adam[adam.length-1],s=sgd[sgd.length-1],a0=adam[0],s0=sgd[0];
+    const ink=(x,y)=>LAT(x,y)**DESC.GAM*DESC.NB<7?C.smoke:C.black;
+    const X=(x,y,c,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x-r} ${y+r}L${x+r} ${y-r}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+    return `<g class="g" font-size="62" letter-spacing="-2.4" fill="${C.black}"><text x="25" y="96">Minimize</text><text x="25" y="154">smudges.</text></g>
+<path d="${pl(sgd)}" fill="none" stroke="${C.black}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="${pl(sgd)}" fill="none" stroke="${C.smoke}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="${pl(adam)}" fill="none" stroke="${C.black}" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="${pl(adam)}" fill="none" stroke="${C.smoke}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+${X(s[0],s[1],ink(s[0],s[1]),6)}${X(a[0],a[1],C.smoke,9)}
+<g class="m" font-size="11.5" letter-spacing=".4">
+<text x="${a0[0]-14}" y="${a0[1]+4}" text-anchor="end" fill="${ink(a0[0]-40,a0[1])}">momentum</text>
+<text x="${s0[0]+14}" y="${s0[1]+4}" fill="${ink(s0[0]+30,s0[1])}">sgd</text>
+<text x="${s[0]+14}" y="${s[1]-2}" fill="${ink(s[0]+50,s[1])}">missed a spot.</text>
+<text x="${s[0]+14}" y="${s[1]+14}" fill="${ink(s[0]+50,s[1])}" fill-opacity=".75">loss ${LAT(s[0],s[1]).toFixed(3)}</text></g>
+<text class="g" x="${a[0]-20}" y="${a[1]+11}" text-anchor="end" font-size="34" letter-spacing="-1" fill="${C.smoke}">clean.</text>
+<text class="m" x="${a[0]-22}" y="${a[1]+31}" text-anchor="end" font-size="11.5" letter-spacing=".4" fill="${C.smoke}" fill-opacity=".75">loss ${LAT(a[0],a[1]).toFixed(3)}</text>
+${logo(30,642,170,C.black)}`;}},
 };
 
 /* ───────────── cloth renderer ───────────── */
@@ -647,6 +734,7 @@ const toURL=cv=>new Promise(res=>cv.toBlob(async b=>{
 async function init(){
   DESIGNS.terrain.img=await toURL(paintTerrain());
   DESIGNS.inference.img=await toURL(paintInference());
+  DESIGNS.descent.img=await toURL(paintDescent());
   document.querySelectorAll('[data-cloth]').forEach(el=>{
     const inStage=!!el.closest('.stage');
     el.innerHTML=clothSVG(el.dataset.cloth,!inStage)+(inStage?'<div class="sheen"></div>':'');
