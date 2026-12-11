@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Photobooth Strips</title>
-<meta name="description" content="Five photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three 4:3 photo frames, built on the CXC merch design system.">
+<meta name="description" content="Seven photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three photo frames, built on the CXC merch design system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE   nerdy, playful, print-shop precise: the cxc merch system applied to a photobooth
-   IDEA    five 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
-   PICTURE the strips themselves, live: your own three photos drop into all five at once
+   IDEA    seven 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
+   PICTURE the strips themselves, live: your own three photos drop into all seven at once
    COLOUR  smoke, grey grid, cxc blue #1B66FF, navy, black
    TYPE    Atkinson Hyperlegible Mono for labels, Inter Tight 800 for display */
 :root{
@@ -37,9 +37,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
 
 /* ── hero ─────────────────────────── */
-.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .hero-r{container-type:inline-size}
-.fanbox{position:relative;--cw:min(150px,22cqw);height:calc(var(--cw) * 3 + 92px)}
+/* the fan is about 4.5 strips wide: size the strips so it never runs past the 24px gutter into the logo */
+.fanbox{position:relative;--cw:min(156px,calc((100cqw + 40px) / 4.5));height:calc(var(--cw) * 3 + 132px)}
 .hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
 .xlink{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
   font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
@@ -63,10 +64,10 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .ctl .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 /* ── the fan ──────────────────────── */
-.fan{position:absolute;left:50%;bottom:28px;width:0;height:0}
-.card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 180%;z-index:var(--z);
+.fan{position:absolute;left:50%;bottom:40px;width:0;height:0}
+.card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 165%;z-index:var(--z);
   transform:rotate(calc(var(--r) * var(--k,1)));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-30px);z-index:9}
+.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-44px);z-index:9}
 .card:focus-visible{outline:none}
 .card:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
 .card .strip{box-shadow:0 1px 1px rgba(16,16,16,.14),0 18px 28px -14px rgba(16,16,16,.5)}
@@ -143,7 +144,7 @@ body.dragging .drop{opacity:1}
   .sec{padding-top:88px}
   .hero-r{overflow:hidden;margin-inline:-8px}
   .fanbox{--cw:min(110px,28cqw)}
-  .card{--k:.7}
+  .card{--k:.75}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -319,7 +320,199 @@ const cr=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const 
   d+=`C${(b[0]+(c[0]-a[0])*t).toFixed(1)} ${(b[1]+(c[1]-a[1])*t).toFixed(1)} ${(c[0]-(e[0]-b[0])*t).toFixed(1)} ${(c[1]-(e[1]-b[1])*t).toFixed(1)} ${c[0]} ${c[1]}`}return d};
 const bars=(seed,x,y,w,h,col,op)=>{const r=rng(seed);let s='',cx=x;while(cx<x+w){const bw=1.5+Math.floor(r()*4)*1.5,gap=1.5+Math.floor(r()*3)*1.5;if(cx+bw>x+w)break;s+=`<rect x="${cx.toFixed(1)}" y="${y}" width="${bw}" height="${h}"/>`;cx+=bw+gap}return `<g fill="${col}" fill-opacity="${op}">${s}</g>`};
 
-/* ───────────── the five strips ───────────── */
+/* ───────────── helpers for 06 uncharted and 07 holo badge ───────────── */
+const WH='#FFFFFF';
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const FONT={m:FM,mb:`${FM} font-weight="700"`,g:FG,g6:`font-family="${GROT}" font-weight="600"`,g4:`font-family="${GROT}" font-weight="400"`};
+const T=(x,y,s,o={})=>{const {z=16,f=C.black,k='m',a='start',ls=0}=o;
+  return `<text ${FONT[k]} x="${x}" y="${y}" font-size="${z}" fill="${f}"${a!=='start'?` text-anchor="${a}"`:''}${ls?` letter-spacing="${ls}"`:''}>${esc(s)}</text>`};
+const R=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
+const arrNE=(x,y,s,c,sw)=>`<path d="M${x} ${y+s}L${x+s} ${y}M${x+s*.28} ${y}H${x+s}V${y+s*.72}" fill="none" stroke="${c}" stroke-width="${sw}"/>`;
+const aster=(cx,cy,r,c,sw)=>`<g stroke="${c}" stroke-width="${sw}">${[0,60,120].map(a=>`<path d="M${cx} ${cy-r}V${cy+r}" transform="rotate(${a} ${cx} ${cy})"/>`).join('')}</g>`;
+const brackets=(x,y,w,h,o,L,c,sw)=>{const X0=x-o,Y0=y-o,X1=x+w+o,Y1=y+h+o;
+  return `<path d="M${X0} ${Y0+L}V${Y0}H${X0+L}M${X1-L} ${Y0}H${X1}V${Y0+L}M${X1} ${Y1-L}V${Y1}H${X1-L}M${X0+L} ${Y1}H${X0}V${Y1-L}" fill="none" stroke="${c}" stroke-width="${sw}"/>`};
+// the frames are static, so they carry a sample stamp: strip no. 42, three shots on saturday night
+const SERIAL=42,SHOT_T=['23:41:07','23:41:12','23:41:17'];
+
+// terrain: the landing page landmass, top-down. seeded, so a new strip number draws a new map
+function paintTerrain({w,h,sc=1,seed=1,cell=4,int=.05,wall=14,bg=C.grey,hfn,clusters=3,per=12,spread=60,avoid=null,flatMax=.0045,minH=.12}){
+  const GW=Math.ceil(w/cell)+2,GH=Math.ceil(h/cell)+2,hf=new Float32Array(GW*GH),n=perlin(seed);
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)hf[j*GW+i]=hfn(i*cell,j*cell,n);
+  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,x/cell)),gy=Math.min(GH-1.001,Math.max(0,y/cell)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
+    return(hf[j*GW+i]*(1-fx)+hf[j*GW+i+1]*fx)*(1-fy)+(hf[(j+1)*GW+i]*(1-fx)+hf[(j+1)*GW+i+1]*fx)*fy};
+  const CW=Math.round(w*sc),CH=Math.round(h*sc),cv=canvas(CW,CH);
+  const ctx=cv.getContext('2d'),img=ctx.createImageData(CW,CH),D=img.data,last=new Int32Array(CW).fill(-1e6),WALL=wall*sc;
+  const bgc=[1,3,5].map(o=>parseInt(bg.slice(o,o+2),16)),slope=1560/cell;
+  for(let py=0;py<CH;py++){
+    const gy=py/sc/cell,j=Math.min(GH-2,gy|0),fy=gy-j;
+    for(let px=0;px<CW;px++){
+      const gx=px/sc/cell,i=Math.min(GW-2,gx|0),fx=gx-i,k=(py*CW+px)*4;
+      const a=hf[j*GW+i],b=hf[j*GW+i+1],c=hf[(j+1)*GW+i],d=hf[(j+1)*GW+i+1];
+      const hh=(a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy;
+      D[k+3]=255;
+      if(hh>0){
+        last[px]=py;
+        const band=Math.min(14,Math.floor(hh/int));
+        const dx=(b-a)*(1-fy)+(d-c)*fy,dy=(c-a)*(1-fx)+(d-b)*fx;
+        let v=26+band*2.5+(dx+dy)*slope;
+        v=v<12?12:v>66?66:v;
+        D[k]=D[k+1]=D[k+2]=v;
+      }else{
+        const dist=py-last[px];
+        if(dist<=WALL){const s=(Math.floor(dist/(3*sc))%2)?13:27;D[k]=D[k+1]=D[k+2]=Math.max(8,s-dist*.3/sc)}
+        else{D[k]=bgc[0];D[k+1]=bgc[1];D[k+2]=bgc[2]}
+      }
+    }
+  }
+  ctx.putImageData(img,0,0);
+  ctx.lineCap='round';ctx.lineJoin='round';
+  const P=cell*sc;
+  for(let L=int,idx=1;L<1.4;L+=int,idx++){
+    const major=idx%4===0;
+    ctx.beginPath();
+    marching(hf,GW,GH,L,(p,q)=>{ctx.moveTo(p[0]*P,p[1]*P);ctx.lineTo(q[0]*P,q[1]*P)});
+    ctx.strokeStyle=major?'rgba(222,222,222,.6)':'rgba(196,196,196,.3)';ctx.lineWidth=(major?1.5:1)*sc;ctx.stroke();
+  }
+  ctx.beginPath();marching(hf,GW,GH,.004,(p,q)=>{ctx.moveTo(p[0]*P,p[1]*P);ctx.lineTo(q[0]*P,q[1]*P)});
+  ctx.strokeStyle='rgba(150,150,150,.9)';ctx.lineWidth=1.8*sc;ctx.stroke();
+  // campus: clusters of buildings joined by roads
+  const r=rng(seed*7+3),grad=(x,y)=>[(at(x+3,y)-at(x-3,y))/6,(at(x,y+3)-at(x,y-3))/6],cl=[];
+  for(let t=0;t<9000&&cl.length<clusters;t++){
+    const x=14+r()*(w-28),y=14+r()*(h-28);
+    if(avoid&&avoid(x,y))continue;
+    const g=grad(x,y);
+    if(at(x,y)>minH&&Math.hypot(g[0],g[1])<flatMax&&cl.every(c=>Math.hypot(c.x-x,c.y-y)>spread*2.2))cl.push({x,y});
+  }
+  ctx.strokeStyle='rgba(120,120,120,.75)';ctx.lineWidth=2.2*sc;
+  for(let k=0;k<cl.length-1;k++){
+    const a=cl[k],b=cl[k+1],mx=(a.x+b.x)/2+(r()-.5)*spread*1.6,my=(a.y+b.y)/2+(r()-.5)*spread*1.6;
+    ctx.beginPath();ctx.moveTo(a.x*sc,a.y*sc);ctx.quadraticCurveTo(mx*sc,my*sc,b.x*sc,b.y*sc);ctx.stroke();
+  }
+  const blds=[];
+  for(const c of cl){
+    let count=0;
+    for(let t=0;t<600&&count<per;t++){
+      const ang=r()*Math.PI*2,rad=Math.sqrt(r())*spread,x=c.x+Math.cos(ang)*rad,y=c.y+Math.sin(ang)*rad;
+      if(x<8||x>w-8||y<8||y>h-8||at(x,y)<.06)continue;
+      const g=grad(x,y);if(Math.hypot(g[0],g[1])>.007)continue;
+      if(blds.some(b=>Math.hypot(b.x-x,b.y-y)<11))continue;
+      blds.push({x,y,w:4.5+r()*8,d:3+r()*4.5,a:Math.atan2(g[1],g[0])+(r()<.5?0:Math.PI/2)});count++;
+    }
+  }
+  blds.sort((a,b)=>a.y-b.y).forEach(b=>{
+    for(const [dy,col] of [[2.6,'#4a4a4a'],[0,'#c4c4c4']]){
+      ctx.save();ctx.translate(b.x*sc,(b.y+dy)*sc);ctx.rotate(b.a);
+      ctx.fillStyle=col;ctx.fillRect(-b.w*sc/2,-b.d*sc/2,b.w*sc,b.d*sc);ctx.restore();
+    }
+  });
+  return cv;
+}
+const TERR={};
+const CARDS1=[184,672,1160];
+function terrainStrip(seed){
+  if(TERR['s'+seed])return TERR['s'+seed];
+  const cv=paintTerrain({w:600,h:1800,sc:1.25,seed:seed*13+5,cell:4,int:.052,wall:15,bg:C.grey,clusters:4,per:11,spread:46,
+    avoid:(x,y)=>CARDS1.some(t=>y>t-8&&y<t+470&&x>40&&x<560),
+    hfn:(x,y,n)=>{
+      const u=x/600,v=y/600;
+      const qx=fbm(n,u*1.5+3.1,v*1.5+1.7,3),qy=fbm(n,u*1.5+7.4,v*1.5+4.2,3);
+      let h=fbm(n,u*2.3+qx*1.5,v*2.3+qy*1.5,5)*1.15;
+      const cx=300+250*Math.sin(v*2.05+.75);
+      h+=.44*Math.tanh((x-cx)/140)-.04;
+      h-=.9*(1-sm(30,140,Math.hypot((x-62)*1.1,y-70)));       // clear ground for the wordmark
+      return h;
+    }});
+  return TERR['s'+seed]=cv.toDataURL('image/jpeg',.9);
+}
+function terrainBadge(seed){
+  if(TERR['b'+seed])return TERR['b'+seed];
+  const cv=paintTerrain({w:342,h:148,sc:2.2,seed:seed*7+11,cell:2,int:.06,wall:7,bg:'#262626',clusters:2,per:10,spread:34,flatMax:.006,minH:.08,
+    hfn:(x,y,n)=>{const u=x/300,v=y/300;const q=fbm(n,u*1.8+2,v*1.8+5,3);return fbm(n,u*2.6+q*1.4,v*2.6-q,5)*1.1+.16+.12*(x/342)}});
+  return TERR['b'+seed]=cv.toDataURL('image/jpeg',.9);
+}
+
+/* QR code, byte mode, error correction level M, versions 1–3 (one RS block each). */
+const QRM=(()=>{
+  const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+  for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11D}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const rs=(data,n)=>{
+    let g=[1];
+    for(let i=0;i<n;i++){const ng=Array(g.length+1).fill(0);g.forEach((c,j)=>{ng[j]^=c;ng[j+1]^=mul(c,EXP[i])});g=ng}
+    const r=Array(n).fill(0);
+    for(const d of data){const f=d^r.shift();r.push(0);for(let j=0;j<n;j++)r[j]^=mul(g[j+1],f)}
+    return r};
+  const SPEC={1:[16,10],2:[28,16],3:[44,26]};          // [data codewords, ec codewords] at level M
+  const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);return((d<<10)|r)^0x5412};
+  const MASKS=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,
+    (x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+  function encode(text){
+    const bytes=[...new TextEncoder().encode(text)];
+    const ver=[1,2,3].find(v=>4+8+bytes.length*8<=SPEC[v][0]*8);
+    if(!ver)throw new Error('qr text too long');
+    const [nd,ne]=SPEC[ver],N=17+4*ver;
+    const bits=[];const put=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+    put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));
+    put(0,Math.min(4,nd*8-bits.length));while(bits.length%8)bits.push(0);
+    const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+    for(let p=0;data.length<nd;p++)data.push(p%2?0x11:0xEC);
+    const cw=data.concat(rs(data,ne));
+    const M=[...Array(N)].map(()=>Array(N).fill(false)),F=[...Array(N)].map(()=>Array(N).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+    for(let i=0;i<N;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+    const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const x=cx+dx,y=cy+dy;if(x<0||y<0||x>=N||y>=N)continue;
+      const d=Math.max(Math.abs(dx),Math.abs(dy));set(x,y,d!==2&&d!==4)}};
+    finder(3,3);finder(N-4,3);finder(3,N-4);
+    if(ver>1){const p=N-7;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(p+dx,p+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+    const drawFmt=mask=>{const b=fmt(mask),bit=i=>((b>>>i)&1)===1;
+      for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+      for(let i=9;i<15;i++)set(14-i,8,bit(i));
+      for(let i=0;i<8;i++)set(N-1-i,8,bit(i));
+      for(let i=8;i<15;i++)set(8,N-15+i,bit(i));
+      set(8,N-8,true)};
+    drawFmt(0);
+    let k=0;
+    for(let right=N-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let v=0;v<N;v++)for(let j=0;j<2;j++){
+        const x=right-j,up=((right+1)&2)===0,y=up?N-1-v:v;
+        if(!F[y][x]&&k<cw.length*8){M[y][x]=((cw[k>>>3]>>>(7-(k&7)))&1)===1;k++}
+      }
+    }
+    const penalty=G=>{
+      let p=0;const line=(get)=>{
+        for(let a=0;a<N;a++){let run=1;
+          for(let b=1;b<N;b++){if(get(a,b)===get(a,b-1)){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}
+          let str='0000';for(let b=0;b<N;b++)str+=get(a,b)?'1':'0';str+='0000';
+          for(let i=0;i+11<=str.length;i++){const w=str.slice(i,i+11);if(w==='10111010000'||w==='00001011101')p+=40}
+        }};
+      line((a,b)=>G[a][b]);line((a,b)=>G[b][a]);
+      for(let y=0;y<N-1;y++)for(let x=0;x<N-1;x++){const c=G[y][x];if(c===G[y][x+1]&&c===G[y+1][x]&&c===G[y+1][x+1])p+=3}
+      let dark=0;G.forEach(r=>r.forEach(c=>dark+=c));p+=10*Math.floor(Math.abs(dark*20-N*N*10)/(N*N));
+      return p};
+    let best=null;
+    for(let m=0;m<8;m++){
+      drawFmt(m);
+      const G=M.map((r,y)=>r.map((c,x)=>F[y][x]?c:c!==MASKS[m](x,y)));
+      const s=penalty(G);if(!best||s<best.s)best={s,G};
+    }
+    return best.G;
+  }
+  return {encode};
+})();
+/* point this at the booth's gallery to make the badge QR a download link; {n} becomes the strip number. empty = the strip id */
+const QR_LINK='';
+const qrText=n=>QR_LINK?QR_LINK.replace('{n}',pad(n,4)):`CXC-W27-${pad(n,4)}`;
+function qr(cx,cy,size,text,fill){
+  const G=QRM.encode(text),N=G.length,mod=Math.min(5.4,size/N),x=cx-N*mod/2,y=cy-N*mod/2;
+  let d='';
+  for(let j=0;j<N;j++){let i=0;while(i<N){if(G[j][i]){const s=i;while(i<N&&G[j][i])i++;d+=`M${(x+s*mod).toFixed(2)} ${(y+j*mod).toFixed(2)}h${((i-s)*mod).toFixed(2)}v${mod.toFixed(2)}h${(-(i-s)*mod).toFixed(2)}z`}else i++}}
+  return `<path d="${d}" fill="${fill}" shape-rendering="crispEdges"/>`;
+}
+
+/* ───────────── the seven strips ───────────── */
 const D={
 
 nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
@@ -524,8 +717,77 @@ ${logo(u,30,1688,300,C.smoke)}
 <text x="572" y="1722" ${FM} font-size="12.5" fill="${C.smoke}" fill-opacity=".8" text-anchor="end">epoch 3 · loss 0.003</text>
 <text x="572" y="1770" ${FG} font-size="40" letter-spacing="-1.4" fill="${C.smoke}" text-anchor="end">converged.</text>`};
   }},
+
+map:{no:'06',name:'uncharted',slug:'uncharted',treat:'bw',rx:0,
+  win:CARDS1.map(y=>[60,y+12,480,360]),
+  pal:['#E8E8E8','#333130','#101010','#FFFFFF','#1B66FF'],
+  desc:`the landing page hero, turned on its side. countdown cards hold the photos, and the brackets keep the second each one was taken. the terrain is generated from the strip number, so a new <code>NO.</code> draws a new map.`,
+  alt:'Uncharted strip: the landing page hero turned vertical. Generated black topographic terrain and radar rings on grey, blue CXC logo, a map scale bar, north arrow and survey height marker, three photos in white countdown cards, each with a bracketed timestamp.',
+  art(u){
+    const rings=(cx,cy,rs,c='#8d8a89')=>rs.map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${i%2?1:1.4}" opacity="${i%2?.45:.75}"${i===rs.length-1?' stroke-dasharray="3 7"':''}/>`).join('');
+    const zb=[0,1,2,3].map(k=>R(30+k*52,147,52,9,k%2?WH:C.dark)).join('');
+    const scale=`${zb}<rect x="30" y="147" width="208" height="9" fill="none" stroke="${C.dark}" stroke-width="1.4"/>
+${[[30,'0'],[134,'0.5'],[238,'1 KM']].map(([x,l])=>T(x,138,l,{z:14,f:C.dark,a:'middle',ls:.5})).join('')}
+<text ${FM} x="262" y="157" font-size="16" letter-spacing="1.5" fill="${C.dark}" stroke="${C.grey}" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SCALE 1:25 000</text>`;
+    const north=`<circle cx="576" cy="586" r="14" fill="${C.blue}"/>${T(576,592,'N',{k:'g',z:18,f:C.smoke,a:'middle'})}
+<path d="M576 610L566 692L576 682Z" fill="${C.blue}"/><path d="M576 610L586 692L576 682Z" fill="${C.smoke}" stroke="${C.blue}" stroke-width="1.2" stroke-linejoin="round"/>`;
+    const tri=(x,y)=>`M${x} ${y-11}L${x+11} ${y+8}H${x-11}Z`;
+    const trig=(x,y,h)=>`<path d="${tri(x,y)}" fill="none" stroke="${C.black}" stroke-width="4.4" stroke-linejoin="round"/><path d="${tri(x,y)}" fill="none" stroke="${C.smoke}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="${x}" cy="${y+2}" r="2.6" fill="${C.smoke}" stroke="${C.black}" stroke-width="1.2"/>
+<text ${FM} x="${x}" y="${y+32}" font-size="16" letter-spacing=".5" text-anchor="middle" fill="${C.smoke}" stroke="${C.black}" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${h}</text>`;
+    const cards=CARDS1.map((y,i)=>`${R(48,y,504,384,WH)}<path d="M286 ${y+384}h28l-14 13z" fill="${WH}"/>${R(48,y+410,504,50,WH)}${T(300,y+445,`[${SHOT_T[i]}]`,{k:'mb',z:28,f:C.dark,a:'middle',ls:1.5})}`).join('');
+    return {bg:`<rect width="600" height="1800" fill="${C.grey}"/>
+<image href="${terrainStrip(SERIAL)}" width="600" height="1800" preserveAspectRatio="none"/>
+<g>${rings(34,640,[64,104,146,190,236])}${rings(574,1210,[54,96,140,188,240,296])}${rings(520,1660,[30,52])}</g>
+${T(30,62,'UW',{k:'g',z:30,f:C.dark,ls:-.5})}${T(30,92,'DSC.',{k:'g',z:30,f:C.dark,ls:-.5})}<path d="M30 104H52" stroke="${C.dark}" stroke-width="3"/>
+${logo(u,262,40,308,C.blue)}
+${scale}${north}${trig(576,1462,347)}
+<text ${FM} x="27" y="1505" font-size="14" letter-spacing="1.6" fill="${C.dark}" stroke="${C.grey}" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" transform="rotate(-90 27 1505)">CONTOUR INTERVAL 5 M</text>
+${cards}
+<path d="M34 1692l15 10-15 10z" fill="${C.blue}"/>
+${R(60,1674,276,56,C.blue)}${T(84,1710,'WINTER 2027',{z:24,f:C.smoke,ls:2})}
+${R(384,1660,180,84,WH)}
+${T(548,1690,'43°28′N',{z:21,f:C.dark,a:'end',ls:1})}${T(548,1716,'80°32′W',{z:21,f:C.dark,a:'end',ls:1})}${T(548,1738,`NO. ${pad(SERIAL,4)}`,{z:15,f:C.mid,a:'end',ls:1.5})}`,over:''};
+  }},
+
+badge:{no:'07',name:'holo badge',slug:'holo-badge',treat:'none',rx:0,
+  /* grid: card inset 18 from the cut, content inset 24 inside the card (x 42–558), 20 between every block */
+  win:[[42,279,516,352],[42,759,516,352],[42,1176,516,352]],
+  pal:['#F5F5F5','#1B66FF','#101010','#262626','#D8CCF0'],
+  desc:`the hacker badge, stretched to six inches, with a pearl foil edge. blank lines are left for a pen. the qr is real: it scans to the strip id, or to the booth’s gallery once <code>QR_LINK</code> is set.`,
+  alt:'Holo Badge strip: the hacker badge stretched to six inches, with a pearl foil edge. Blue CXC logo, blank lines to write your team name and what you are building, three photos in blue corner brackets, a blue HACKERS bar, a QR code beside a terrain panel, and a black footer reading go make something.',
+  art(u){
+    return {bg:`<defs>
+<pattern id="bg-${u}" x="12" y="18" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#E3E3E3" stroke-width="1"/></pattern>
+<clipPath id="cl-${u}"><rect x="18" y="18" width="564" height="1764" rx="28"/></clipPath>
+<clipPath id="tp-${u}"><rect x="216" y="1560" width="342" height="148" rx="12"/></clipPath>
+<linearGradient id="ir-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8CCF0"/><stop offset=".3" stop-color="#C6DDEE"/><stop offset=".55" stop-color="#ECE6CF"/><stop offset=".8" stop-color="#CBD4EF"/><stop offset="1" stop-color="#D8CCF0"/></linearGradient>
+<linearGradient id="sh-${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0B0B" stop-opacity=".78"/><stop offset=".72" stop-color="#0B0B0B" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="600" height="1800" fill="${WH}"/>
+<g clip-path="url(#cl-${u})">
+<rect width="600" height="1800" fill="#F5F5F5"/><rect width="600" height="1800" fill="url(#bg-${u})"/>
+${logo(u,42,42,212,C.blue)}
+${T(560,64,'WINTER 2027',{z:20,f:C.dark,a:'end',ls:2})}${T(560,90,'HACKATHON / W27',{z:16,f:C.mid,a:'end',ls:2})}
+${T(42,156,'HELLO, WORLD. WE’RE',{z:18,f:C.dark,ls:3})}
+<path d="M42 227H558" stroke="${C.dark}" stroke-width="1.6"/>${T(560,249,'team name',{z:14,f:C.mid,a:'end',ls:2})}
+${R(0,657,600,76,C.blue)}${aster(61,695,19,C.smoke,4.2)}${T(96,712,'HACKERS',{k:'g',z:46,f:C.smoke,ls:.5})}
+<path d="M536 677L518 695L536 713M558 677L540 695L558 713" fill="none" stroke="${C.smoke}" stroke-width="3.6"/>
+${T(42,1150,'WE’RE BUILDING',{z:18,f:C.dark,ls:3})}<path d="M250 1150H529" stroke="${C.dark}" stroke-width="1.6"/>${arrNE(543,1135,15,C.dark,2.4)}
+<rect x="42" y="1560" width="148" height="148" rx="10" fill="${WH}"/>
+${qr(116,1626,116,qrText(SERIAL),C.black)}${T(116,1700,QR_LINK?'SCAN FOR A COPY':'SCAN · STRIP ID',{z:12,f:C.dark,a:'middle',ls:1.4})}
+<g clip-path="url(#tp-${u})"><image href="${terrainBadge(SERIAL)}" x="216" y="1560" width="342" height="148" preserveAspectRatio="none"/>
+<rect x="216" y="1560" width="342" height="148" fill="url(#sh-${u})"/></g>
+${T(236,1608,'CURIOUS MINDS.',{k:'g6',z:22,f:C.smoke,ls:.3})}${T(236,1634,'UNCHARTED TERRITORY.',{k:'g6',z:22,f:C.smoke,ls:.3})}
+${T(236,1688,'43°28′N · 80°32′W',{z:15,f:'#D2D2D2',ls:1.4})}
+${R(0,1734,600,66,C.black)}
+${T(42,1766,`CXC-W27-${pad(SERIAL,4)}`,{z:17,f:C.smoke,ls:1.6})}${T(536,1766,'GO MAKE SOMETHING.',{z:17,f:C.smoke,a:'end',ls:1.6})}${arrNE(546,1752,12,C.smoke,2.2)}
+</g>
+<rect x="18" y="18" width="564" height="1764" rx="28" fill="none" stroke="url(#ir-${u})" stroke-width="3"/>
+<rect x="21.5" y="21.5" width="557" height="1757" rx="24.5" fill="none" stroke="#D6D6D6" stroke-width="1"/>`,
+      over:this.win.map(([x,y,w,h])=>brackets(x,y,w,h,6,24,C.blue,3)).join('')+brackets(42,1560,148,148,6,18,C.blue,2.6)};
+  }},
 };
-const ORDER=['nb','film','det','git','sgd'];
+const ORDER=['nb','film','det','git','sgd','map','badge'];
 
 /* ───────────── frame svg: art with holes where the photos sit ───────────── */
 let UID=0;
@@ -549,9 +811,10 @@ function mount(el){
 
 /* ───────────── page ───────────── */
 function build(){
-  const rot=[-19,-9.5,0,9.5,19];
+  // the fan spans ±21°, with the middle strip on top and the rest stacked down to the edges
+  const mid=(ORDER.length-1)/2,step=21/mid;
   document.getElementById('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
-    return `<a class="card" href="#s-${id}" style="--r:${rot[k]}deg;--z:${k+1}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
+    return `<a class="card" href="#s-${id}" style="--r:${(k-mid)*step}deg;--z:${ORDER.length-Math.abs(k-mid)}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
   document.getElementById('main').innerHTML=ORDER.map((id,k)=>{const d=D[id];
     return `<section class="sec wrap" id="s-${id}">
 <div class="bar"><span class="no">${d.no}</span><span class="nm">${d.name}</span></div>
@@ -633,7 +896,7 @@ async function runBooth(){
     $('bmsg').textContent=i<2?`got ${i+1} of 3.`:'nice. dropping them into the strips…';
     await wait(i<2?900:700);
   }
-  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;toast('three photos loaded into all five strips');
+  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;toast('three photos loaded into all seven strips');
 }
 
 /* ───────────── export ───────────── */
