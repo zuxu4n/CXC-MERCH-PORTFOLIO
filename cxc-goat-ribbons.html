@@ -28,59 +28,41 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
 
-/* ── hero ─────────────────────────── */
-.hero{padding-top:56px}
-.hero-top{display:block}
-.hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
-.xlink{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
-  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
-.xlink:hover{background:var(--blue)}
-.xlink:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.xlinks .xlink{margin:0}
-.xlink.up{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1.5px var(--black)}
-.xlink.up:hover{background:var(--black);color:var(--smoke)}
-.hero-top .xlinks{margin-bottom:44px}
-
-.lineup{position:relative;margin-top:72px}
-.chart{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
-.herd{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2.4vw,36px);padding:0 clamp(0px,7vw,120px)}
-.suspect{position:relative;display:block;text-decoration:none;color:inherit;outline-offset:6px}
-.suspect .pic{position:relative;aspect-ratio:440/530}
-.suspect canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 96%;transition:transform .6s cubic-bezier(.34,1.56,.5,1)}
-.suspect .sh{position:absolute;left:20%;right:20%;bottom:2%;height:5%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(16,16,16,.26),rgba(16,16,16,0));transition:transform .6s cubic-bezier(.34,1.56,.5,1),opacity .6s}
-.suspect:hover canvas,.suspect:focus-visible canvas{transform:translateY(-7%) rotate(-3deg)}
-.suspect:hover .sh,.suspect:focus-visible .sh{transform:scale(.72);opacity:.55}
-.plac{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--blue);color:var(--smoke);
-  padding:5px 10px 5px 8px;font:400 10.5px/1.1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-align:right}
-.plac b{font:800 24px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--smoke)}
-.suspect:hover .plac,.suspect:focus-visible .plac{background:var(--black)}
+/* ── top: back to all merch, every merch page with this one marked, and the pdf ── */
+.top{display:flex;align-items:center;gap:8px 16px;padding-top:clamp(14px,2vw,30px);padding-bottom:8px;
+  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.home{flex:none;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 12px 0 10px;margin-left:-10px;text-decoration:none;transition:background .15s,color .15s}
+.home svg{width:58px;height:17px;fill:currentColor}
+.home:hover{background:var(--black);color:var(--smoke)}
+.tabs{position:relative;margin-left:auto;display:flex;gap:2px;min-width:0}
+.tabs>*{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 12px;text-decoration:none;white-space:nowrap}
+.tabs a{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
+.tabs a:hover{box-shadow:inset 0 0 0 1px var(--black)}
+.tabs a:focus-visible{outline-offset:-4px}
+.tabs [aria-current]{background:var(--black);color:var(--smoke)}
+.pdf{flex:none;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 12px 0 14px;background:var(--blue);color:var(--smoke);text-decoration:none;transition:background .15s}
+.pdf:hover{background:var(--black)}
+.pdf svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ── sections ─────────────────────── */
-main{padding-bottom:120px}
-.sec{padding-top:128px}
+main{padding-bottom:96px}
+.sec{padding-top:56px;container-type:inline-size}
+.sec:first-child{padding-top:16px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blue);color:var(--smoke);height:46px;padding:0 16px 0 10px;overflow:hidden}
 .bar .no{font:800 46px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px var(--smoke);transform:translateY(3px)}
 .bar .nm{font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.row{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(28px,4.4vw,72px);margin-top:28px;align-items:center}
-.row.rev .stage{order:2}
 
-.stage{position:relative;aspect-ratio:1/.74;overflow:hidden;background-color:var(--photo);border:1px solid var(--semi);
+/* as wide as the row; as tall as a 2.4 : 1 picture, but never more than 58% of the screen */
+.stage{position:relative;height:min(41.667cqw,58vh);margin-top:16px;overflow:hidden;background-color:var(--photo);border:1px solid var(--semi);
   background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.035) 1px,transparent 1px);background-size:22px 22px}
 .stage>canvas{position:absolute;left:0;top:0}
 .stage svg.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .det{position:absolute;border-radius:50%;overflow:hidden;background:var(--photo);border:1.5px solid var(--black);box-shadow:0 14px 34px -10px rgba(16,16,16,.28)}
 .det canvas{display:block;width:100%;height:100%}
 
-.desc{font:400 15.5px/1.8 var(--mono);color:var(--dark);letter-spacing:.004em;max-width:54ch}
-
-.vars{margin-top:30px;display:grid;gap:18px}
-.vgrp{display:grid;gap:9px}
-.vl{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.vars{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 24px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .vb{--ib:var(--smoke);display:flex;align-items:center;gap:9px;min-height:40px;padding:7px 13px 7px 9px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);
   font:400 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
@@ -91,24 +73,45 @@ main{padding-bottom:120px}
 .vb.col i{display:block;width:18px;height:18px;border:1px solid rgba(16,16,16,.22)}
 .vb.col[aria-pressed="true"] i{border-color:var(--smoke)}
 
-.flat{margin-top:44px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.flat{margin-top:28px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .flat canvas{display:block;width:100%}
 
+/* ── print: one ribbon per landscape Letter page, actual size (Ctrl+P, and how the PDF is made) ── */
+.print{display:none}
+@page{size:letter landscape;margin:0}
+@media print{
+  html,body{background:#fff;overflow:visible}
+  body>*:not(.print):not(.defs){display:none!important}
+  .print{display:block}
+  .sheet{width:11in;height:8.5in;display:flex;align-items:center;justify-content:center;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .sheet canvas{display:block}
+}
 
 @media (max-width:1020px){
-  .row{grid-template-columns:1fr}
-  .row.rev .stage{order:0}
+  .stage{height:min(74cqw,58vh)}
 }
-@media (max-width:640px){
-  .herd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-  .chart{display:none}
-  .plac{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 7px;font-size:8.5px;letter-spacing:.04em;text-align:left;white-space:nowrap}.plac b{font-size:18px}
-  .sec{padding-top:88px}
+@media (max-width:900px){
+  /* the page tabs get their own row, and scroll sideways when they don't fit, with the cut edge faded */
+  .top{flex-wrap:wrap}
+  .pdf{margin-left:auto}
+  .tabs{order:3;flex:1 1 100%;margin-left:0;overflow-x:auto;scrollbar-width:none;
+    --fl:32px;--fr:32px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+  .tabs.start{--fl:0px}
+  .tabs.end{--fr:0px}
+  .tabs::-webkit-scrollbar{display:none}
+}
+@media (max-width:620px){
+  .home{gap:9px;padding:0 9px;margin-left:-9px}
+  .home svg{width:44px;height:12.8px}
+  .tabs>*{padding:0 10px}
+  .sec{padding-top:44px}
   .bar .no{font-size:38px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .suspect canvas,.suspect .sh{transition:none}
 }
 </style>
 </head>
@@ -124,31 +127,29 @@ main{padding-bottom:120px}
   </defs>
 </svg>
 
-<header class="wrap hero" id="top">
-  <div class="hero-top">
-    <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <div class="xlinks" data-here="cxc-goat-ribbons.html">
-      <a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>
-      <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
-      <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <div class="lineup">
-    <svg class="chart" aria-hidden="true"></svg>
-    <nav class="herd" aria-label="Ribbon designs"></nav>
-  </div>
+<header class="top wrap" id="top">
+  <a class="home" href="index.html"><svg viewBox="0 0 559 163" aria-hidden="true"><use href="#cxc"/></svg>All merch</a>
+  <nav class="tabs" id="tabs" aria-label="Merch pages">
+    <a href="cxc-microfiber-cloths.html">Microfiber cloths</a>
+    <span aria-current="page">Goat ribbons</span>
+    <a href="cxc-photobooth-strips.html">Photobooth strips</a>
+  </nav>
+  <a class="pdf" href="cxc-goat-ribbons.pdf" download aria-label="Download PDF" title="All four ribbons at actual size, one per Letter page">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
 </header>
+<h1 class="vh">CXC goat ribbons</h1>
 <script src="pages.js"></script>
 <script>
-/* the page links come from pages.js, so a page added there is linked from here too */
+/* the page tabs come from pages.js, so a page added there is listed here too */
 (function(){
-  var P=window.CXC_PAGES,box=document.querySelector('.xlinks[data-here]');if(!Array.isArray(P)||!box)return;
-  var here=box.getAttribute('data-here'),at=-1;P.forEach(function(p,i){if(p&&p.href===here)at=i});if(at<0)return;
+  var P=window.CXC_PAGES,t=document.getElementById('tabs'),here='cxc-goat-ribbons.html';if(!Array.isArray(P)||!t)return;
   var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var h='<a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>';
-  P.forEach(function(p,i){if(!p||!p.href||i===at)return;var t=e(p.title||p.href),u=e(p.href);
-    h+=i<at?'<a class="xlink" href="'+u+'"><span aria-hidden="true">←</span> '+t+'</a>':'<a class="xlink" href="'+u+'">'+t+' <span aria-hidden="true">→</span></a>'});
-  box.innerHTML=h;
+  var h='';P.forEach(function(p){if(!p||!p.href)return;var n=e(p.title||p.href);h+=p.href===here?'<span aria-current="page">'+n+'</span>':'<a href="'+e(p.href)+'">'+n+'</a>'});
+  if(h)t.innerHTML=h;
+  // on a phone the tabs scroll sideways: start with this page's tab in view, and fade whichever edge is cut
+  var edges=function(){t.classList.toggle('start',t.scrollLeft<2);t.classList.toggle('end',t.scrollLeft>t.scrollWidth-t.clientWidth-2)};
+  var show=function(){var c=t.querySelector('[aria-current]');if(c&&t.scrollWidth>t.clientWidth)t.scrollLeft=Math.max(0,c.offsetLeft+c.offsetWidth/2-t.clientWidth/2);edges()};
+  t.addEventListener('scroll',edges,{passive:true});addEventListener('resize',edges);show();
+  if(document.fonts)document.fonts.ready.then(show);
 })();
 </script>
 
@@ -246,13 +247,11 @@ function yogSVG(k){const ic=YOG_ICONS[k];return `<svg viewBox="0 0 ${ic.w} ${ic.
   return t==='s'?`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`:`<path d="${dd}" fill="${col}"/>`}).join('')}</svg>`}
 function applyVar(d){const col=YOG_COLS[d.v.col],ic=YOG_NAMES[d.v.icon];
   Object.assign(d,{base:col.base,sheen:col.sheen,shade:col.shade,light:!!col.light});
-  d.desc=`${col.inkName} ink on ${col.name} satin. a ${ic[1]}, year of the goat and cxc · 2027.`;
   d.alt=`Goat plush wearing a ${col.name} satin bow printed in ${col.inkName} with a ${ic[1]} icon, YEAR OF THE GOAT and CXC · 2027.`}
 
 const DESIGNS=[
 {key:'blue',no:'01',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
  alt:'Goat plush wearing an electric-blue satin bow printed in white with the CXC logo, BEST IN SHOW, and a W27 rosette.',
- desc:`white ink on blue satin. cxc logo, best in show, 1st place / goat division, a w27 rosette and chevrons.`,
  paint(c,A){
    const W=22,cy=W/2,ink=C.smoke;let x=6.5;
    A.logo=x;x+=logo(c,x,cy-4.7,9.4,ink)+7.5;
@@ -272,7 +271,6 @@ const DESIGNS=[
 
 {key:'goat',no:'02',name:'Goat 0.99',w:16,base:'#141414',material:'satin',face:'single',cut:'angle',sheen:1.15,seed:8,
  alt:'Goat plush wearing a black satin bow printed like an object-detection box labelled goat 0.99, with a dashed sheep 0.01 box.',
- desc:`white and blue ink on black satin. a <code>goat 0.99</code> detection box around a pixel goat, a dashed <code>sheep 0.01</code> box, g.o.a.t., one line of code and the cxc logo.`,
  paint(c,A){
    const W=16,cy=W/2,wh=C.smoke,bl=C.blue,by=1.1,bh=W-2.2;let x=3.4;
    const bx=x;
@@ -303,7 +301,6 @@ const DESIGNS=[
 
 {key:'terrain',no:'03',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
- desc:`blue and white on black satin. contour lines, peaks labelled 0206, 0207 and 0208 (the event dates), a pixel goat on the last peak, waterloo coordinates and the cxc logo.`,
  paint(c,A){
    const R=164,W=16,st=.2,GW=Math.round(R/st)+1,GH=Math.round(W/st)+1,f=new Float32Array(GW*GH);
    const pk=[[24,8.6,.92,11,5],[80,7.2,1.12,12.5,5.6],[134,8.4,1.42,11.5,5.2]];
@@ -553,7 +550,6 @@ function renderFlat(cv,d){
   c.font=`400 10.5px ${MONO}`;c.letterSpacing='1.2px';c.textBaseline='middle';c.textAlign='center';
   const lab=`REPEAT · ${d.R} MM`,lw=c.measureText(lab).width+16,lx=(ax+bx)/2;
   c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(lx-lw/2,dy-8,lw,16);c.fillStyle=ink;c.fillText(lab,lx,dy+1);
-  if(x0+2*R<len){c.textAlign='left';c.fillStyle=mid;c.fillText('↻ REPEATS',x0+R+10,dy+1)}
   // width dimension
   const wx=x0+len+30;c.strokeStyle=ink;c.beginPath();c.moveTo(wx+.5,top);c.lineTo(wx+.5,top+rH);c.moveTo(wx-5,top+.5);c.lineTo(wx+6,top+.5);c.moveTo(wx-5,top+rH-.5);c.lineTo(wx+6,top+rH-.5);c.stroke();
   c.save();c.translate(wx+14,top+rH/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillStyle=ink;c.fillText(`${d.w} MM`,0,0);c.restore();
@@ -567,23 +563,20 @@ function renderFlat(cv,d){
 }
 
 /* ───────── page ───────── */
-const herd=document.querySelector('.herd'),mainEl=document.getElementById('designs');
+const mainEl=document.getElementById('designs');
+const slug=d=>d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function buildDOM(){
-  herd.innerHTML=DESIGNS.map(d=>`<a class="suspect" href="#d${d.no}" aria-label="${d.no} ${d.name}">
-    <div class="pic"><div class="sh"></div><canvas data-hero="${d.key}" aria-hidden="true"></canvas></div>
-    <span class="plac"><b>${d.no}</b>${d.name}</span></a>`).join('');
-  mainEl.innerHTML=DESIGNS.map((d,i)=>`<section class="sec wrap" id="d${d.no}" aria-label="${d.no} ${d.name}">
+  // a ribbon picked on the main page (#year-of-the-goat) comes first, and the page opens at its top
+  let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const pick=DESIGNS.find(d=>slug(d)===k||'d'+d.no===k);
+  const list=pick?[pick,...DESIGNS.filter(d=>d!==pick)]:DESIGNS;
+  mainEl.innerHTML=list.map(d=>`<section class="sec wrap" id="d${d.no}" aria-label="${d.no} ${d.name}">
   <div class="bar"><span class="no">${d.no}</span><span class="nm">${d.name}</span></div>
-  <div class="row${i%2?' rev':''}">
-    <figure class="stage" data-stage="${d.key}">
-      <svg class="ov" aria-hidden="true"></svg>
-      <canvas class="main" role="img" aria-label="${d.alt}"></canvas>
-      <div class="det"><canvas aria-hidden="true"></canvas></div>
-    </figure>
-    <div class="info">
-      <p class="desc">${d.desc}</p>${d.v?varsHTML(d):''}
-    </div>
-  </div>
+  <figure class="stage" data-stage="${d.key}">
+    <svg class="ov" aria-hidden="true"></svg>
+    <canvas class="main" role="img" aria-label="${d.alt}"></canvas>
+    <div class="det"><canvas aria-hidden="true"></canvas></div>
+  </figure>${d.v?varsHTML(d):''}
   <div class="flat"><canvas data-flat="${d.key}" role="img" aria-label="Flat print repeat of the ${d.name} ribbon with a millimetre ruler."></canvas></div>
 </section>`).join('');
 }
@@ -591,8 +584,8 @@ const byKey=k=>DESIGNS.find(d=>d.key===k);
 function varsHTML(d){
   const btn=(k,v,on,inner)=>`<button type="button" class="vb ${k==='col'?'col':'ico'}" data-k="${k}" data-v="${v}" aria-pressed="${on}">${inner}</button>`;
   return `<div class="vars" data-vars="${d.key}">
-    <div class="vgrp"><span class="vl" id="vl-${d.key}-i">Goat</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-i">${Object.entries(YOG_NAMES).map(([k,[n]])=>btn('icon',k,d.v.icon===k,`${yogSVG(k)}<span>${n}</span>`)).join('')}</div></div>
-    <div class="vgrp"><span class="vl" id="vl-${d.key}-c">Colour</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-c">${Object.entries(YOG_COLS).map(([k,c])=>btn('col',k,d.v.col===k,`<i style="background:${c.base}"></i><span>${c.label}</span>`)).join('')}</div></div>
+    <div class="vgrp"><span class="vh" id="vl-${d.key}-i">Goat</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-i">${Object.entries(YOG_NAMES).map(([k,[n]])=>btn('icon',k,d.v.icon===k,`${yogSVG(k)}<span>${n}</span>`)).join('')}</div></div>
+    <div class="vgrp"><span class="vh" id="vl-${d.key}-c">Colour</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-c">${Object.entries(YOG_COLS).map(([k,c])=>btn('col',k,d.v.col===k,`<i style="background:${c.base}"></i><span>${c.label}</span>`)).join('')}</div></div>
   </div>`;
 }
 mainEl.addEventListener('click',e=>{
@@ -600,34 +593,22 @@ mainEl.addEventListener('click',e=>{
   const box=b.closest('[data-vars]'),d=byKey(box.dataset.vars),k=b.dataset.k;if(d.v[k]===b.dataset.v)return;
   d.v[k]=b.dataset.v;applyVar(d);buildTextures(d);
   box.querySelectorAll(`.vb[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  const sec=box.closest('section');sec.querySelector('.desc').innerHTML=d.desc;sec.querySelector('canvas.main').setAttribute('aria-label',d.alt);
-  renderStage(sec.querySelector('[data-stage]'));renderFlat(sec.querySelector('[data-flat]'),d);renderHero();
+  const sec=box.closest('section');sec.querySelector('canvas.main').setAttribute('aria-label',d.alt);
+  renderStage(sec.querySelector('[data-stage]'));renderFlat(sec.querySelector('[data-flat]'),d);
 });
-
-function renderHero(){
-  const cvs=[...document.querySelectorAll('[data-hero]')];
-  cvs.forEach(cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=Math.round(w*DPR());cv.height=Math.round(h*DPR());renderScene(cv,byKey(cv.dataset.hero),{x0:0,y0:0,sc:w/440})});
-  // height chart
-  const svg=document.querySelector('.chart'),lu=document.querySelector('.lineup');
-  if(!cvs[0]||getComputedStyle(svg).display==='none')return;
-  const lr=lu.getBoundingClientRect(),r=cvs[0].getBoundingClientRect(),s=r.width/440,floor=r.top-lr.top+510*s,mm=GEO.S*s,W=lr.width;
-  svg.setAttribute('viewBox',`0 0 ${W} ${floor+2}`);svg.style.height=(floor+2)+'px';
-  let g='';for(let v=0;v<=250;v+=25){const y=floor-v*mm,maj=v%50===0;
-    g+=`<line x1="${maj?0:W-14}" x2="${W}" y1="${y}" y2="${y}" stroke="${v===0?'#101010':maj?'#C9C9C9':'#D6D6D6'}" stroke-width="${v===0?1:1}"/>`;
-    if(maj&&v)g+=`<text x="0" y="${y-6}" font-family="${MONO.replace(/"/g,"'")}" font-size="10.5" letter-spacing="1" fill="#757271">${v} MM</text>`}
-  svg.innerHTML=g;
-}
 
 function renderStage(fig){
   const d=byKey(fig.dataset.stage),W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
   const dpr=DPR(),cv=fig.querySelector('canvas.main');
-  const sc=H*.93/530,left=W*.02,top=H*.045;
+  // a wide stage puts the goat and its magnifier side by side in the middle; a squarer one keeps the goat at the left
+  const sc=H*.93/530,top=H*.045,D=Math.min(W*.34,H*.5),wide=W/H>1.6,gap=Math.max(24,W*.04);
+  const left=wide?(W-(440*sc+gap+D))/2:W*.02;
   cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   const view={x0:-left/sc,y0:-top/sc,sc};
   renderScene(cv,d,view);
   const toCss=p=>[(p[0]-view.x0)*sc,(p[1]-view.y0)*sc];
   const kSrc=srcOf([0,6]),kc=toCss(kSrc);
-  const D=Math.min(W*.34,H*.5),dc=[W*.8,H*.4],mag=2.2,rs=D/2/mag;
+  const dc=[wide?left+440*sc+gap+D/2:W*.8,H*.4],mag=2.2,rs=D/2/mag;
   const det=fig.querySelector('.det'),dcv=det.querySelector('canvas');
   Object.assign(det.style,{left:(dc[0]-D/2)+'px',top:(dc[1]-D/2)+'px',width:D+'px',height:D+'px'});
   dcv.width=Math.round(D*dpr);dcv.height=Math.round(D*dpr);
@@ -653,9 +634,25 @@ function renderStage(fig){
 }
 
 function renderAll(){
-  renderHero();
   document.querySelectorAll('[data-stage]').forEach(renderStage);
   document.querySelectorAll('[data-flat]').forEach(cv=>renderFlat(cv,byKey(cv.dataset.flat)));
+}
+
+// print sheets, built when the page is printed (and for the PDF): each ribbon flat at actual size, as many whole
+// repeats as fit in 254 mm, just the print on the ribbon's colour, without the satin sheen or the cut ends.
+// 24 px per mm is about 610 dpi.
+function buildPrint(){
+  const PPM=24;let box=document.querySelector('.print');
+  if(!box){box=document.createElement('div');box.className='print';document.body.appendChild(box)}
+  box.textContent='';
+  DESIGNS.forEach(d=>{
+    const n=Math.max(1,Math.floor(254/d.R)),L=n*d.R,cv=mk(L*PPM,d.w*PPM),c=cv.getContext('2d');
+    c.fillStyle=d.base;c.fillRect(0,0,cv.width,cv.height);
+    for(let i=0;i<n;i++){c.save();c.scale(PPM,PPM);c.translate(i*d.R,0);d.paint(c,{});c.restore()}
+    cv.setAttribute('role','img');cv.setAttribute('aria-label',`${d.name} ribbon print at actual size, ${d.w} by ${L} mm`);
+    cv.style.width=L+'mm';cv.style.height=d.w+'mm';
+    const s=document.createElement('section');s.className='sheet';s.appendChild(cv);box.appendChild(s);
+  });
 }
 
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
@@ -665,11 +662,11 @@ async function init(){
   DESIGNS.forEach(d=>{if(d.v)applyVar(d);buildTextures(d)});
   buildDOM();
   renderAll();
-  // sections are built here, after load, so jump to a #dNN link ourselves
-  const target=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(target)target.scrollIntoView({behavior:'instant',block:'start'});
-  let lastW=innerWidth,tid=0;
-  addEventListener('resize',()=>{clearTimeout(tid);tid=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;renderAll()}},160)});
+  addEventListener('beforeprint',buildPrint);
+  // draw again when the width changes, or when a taller or shorter window changes the stage's height
+  const stageH=()=>{const st=document.querySelector('.stage');return st?st.clientHeight:0};
+  let lastW=innerWidth,lastH=stageH(),tid=0;
+  addEventListener('resize',()=>{clearTimeout(tid);tid=setTimeout(()=>{if(innerWidth!==lastW||stageH()!==lastH){lastW=innerWidth;lastH=stageH();renderAll()}},160)});
 }
 init();
 })();

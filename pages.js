@@ -9,29 +9,30 @@
      title    what the page is called, which is also its button's label (required)
      designs  one entry per design, dealt as a fan of cards on the page's button:
                 name   its name, shown when you point at its card
-                href   its anchor on the page, like '#d1'
+                href   which design it is on its page, like '#runtime': the page opens at its top with that design
+                       first. Use a name no element on the page has as its id, or the browser jumps down to it
                 img    a picture of it on a transparent background, in assets/index/ (without one, it gets a blank card) */
 window.CXC_PAGES = [
   {
     href: 'cxc-microfiber-cloths.html',
     title: 'Microfiber cloths',
     designs: [
-      { name: 'Terrain',     href: '#d1', img: 'assets/index/cloth-terrain.webp' },
-      { name: 'Spec sheet',  href: '#d2', img: 'assets/index/cloth-spec.webp' },
-      { name: 'Clear cache', href: '#d3', img: 'assets/index/cloth-cache.webp' },
-      { name: 'Runtime',     href: '#d4', img: 'assets/index/cloth-runtime.webp' },
-      { name: 'Inference',   href: '#d5', img: 'assets/index/cloth-inference.webp' },
-      { name: 'Descent',     href: '#d6', img: 'assets/index/cloth-descent.webp' }
+      { name: 'Terrain',     href: '#terrain',   img: 'assets/index/cloth-terrain.webp' },
+      { name: 'Spec sheet',  href: '#spec',      img: 'assets/index/cloth-spec.webp' },
+      { name: 'Clear cache', href: '#cache',     img: 'assets/index/cloth-cache.webp' },
+      { name: 'Runtime',     href: '#runtime',   img: 'assets/index/cloth-runtime.webp' },
+      { name: 'Inference',   href: '#inference', img: 'assets/index/cloth-inference.webp' },
+      { name: 'Descent',     href: '#descent',   img: 'assets/index/cloth-descent.webp' }
     ]
   },
   {
     href: 'cxc-goat-ribbons.html',
     title: 'Goat ribbons',
     designs: [
-      { name: 'Blue Ribbon',      href: '#d01', img: 'assets/index/goat-blue.webp' },
-      { name: 'Goat 0.99',        href: '#d02', img: 'assets/index/goat-goat.webp' },
-      { name: 'Uncharted',        href: '#d03', img: 'assets/index/goat-terrain.webp' },
-      { name: 'Year of the Goat', href: '#d04', img: 'assets/index/goat-yog.webp' }
+      { name: 'Blue Ribbon',      href: '#blue-ribbon',      img: 'assets/index/goat-blue.webp' },
+      { name: 'Goat 0.99',        href: '#goat-0-99',        img: 'assets/index/goat-goat.webp' },
+      { name: 'Uncharted',        href: '#uncharted',        img: 'assets/index/goat-terrain.webp' },
+      { name: 'Year of the Goat', href: '#year-of-the-goat', img: 'assets/index/goat-yog.webp' }
     ]
   },
   {

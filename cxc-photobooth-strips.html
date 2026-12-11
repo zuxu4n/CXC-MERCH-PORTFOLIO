@@ -1417,16 +1417,11 @@ async function init(){
   document.querySelectorAll('.mini .strip>svg').forEach(s=>{s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')});
   bind();
   const h=idFromHash();select(h||ORDER[0],{feed:false,hash:!!h});
-  // a link to one strip, on a screen too short for the whole page, lands on the strips
-  const jump=()=>{$('line').scrollIntoView({block:'start'});return scrollY};
-  let landed=h?jump():null;
   // the strip on the bench prints the first time you see it
   if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;io.disconnect();
     const s=$('feed').firstElementChild;if(s){s.classList.remove('in');void s.offsetWidth;s.classList.add('in')}},{threshold:.4});io.observe($('bench'))}
   if(document.fonts)await document.fonts.ready;
   showTab();
-  // the fonts can move things a little: land again, unless you have scrolled away since
-  if(landed!==null&&Math.abs(scrollY-landed)<2)jump();
   document.body.classList.remove('loading');
   GOATS=await goatShots();await setPhotos(GOATS,'goat');
 }
