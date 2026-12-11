@@ -10,7 +10,7 @@
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE   nerdy, playful, print-shop precise: the cxc merch system applied to a photobooth
-   IDEA    five 2 × 6 strips taped to a grid wall, each one a data-science artifact in disguise
+   IDEA    five 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
    PICTURE the strips themselves, live: your own three photos drop into all five at once
    COLOUR  smoke, grey grid, cxc blue #1B66FF, navy, black
    TYPE    Atkinson Hyperlegible Mono for labels, Inter Tight 800 for display */
@@ -37,7 +37,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
 
 /* ── hero ─────────────────────────── */
-.hero{padding-top:56px}
+.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.hero-r{container-type:inline-size}
+.fanbox{position:relative;--cw:min(116px,19.5cqw);height:calc(var(--cw) * 3 + 92px)}
 .hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
 .xlink{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
   font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
@@ -59,19 +61,17 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .jump a{font:800 22px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--smoke);text-decoration:none;padding:8px 7px}
 .jump a:hover{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
 
-/* ── the wall ─────────────────────── */
-.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,3.6vw,60px);padding:84px clamp(4px,4.5vw,84px) 0}
-.pin{position:relative;display:block;text-decoration:none;transform:rotate(var(--r,0deg));transform-origin:50% 0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pin:hover,.pin:focus-visible{transform:rotate(0deg) translateY(-10px)}
-.pin:focus-visible{outline:none}
-.pin .strip{box-shadow:0 1px 1px rgba(16,16,16,.14),0 26px 36px -18px rgba(16,16,16,.55)}
-.tape{position:absolute;z-index:3;left:50%;top:-15px;width:62%;height:32px;transform:translateX(-50%) rotate(var(--tr,-4deg));
-  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(236,236,236,.66));box-shadow:0 1px 3px rgba(16,16,16,.14);
-  clip-path:polygon(2% 0,98% 0,100% 14%,97% 30%,100% 48%,97% 66%,100% 84%,98% 100%,2% 100%,0 86%,3% 68%,0 50%,3% 32%,0 16%)}
-.plac{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--blue);color:var(--smoke);
-  padding:5px 10px 5px 8px;font:400 11px/1.1 var(--mono);letter-spacing:.04em;text-align:right;overflow:hidden}
-.plac b{font:800 24px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--smoke)}
-.pin:hover .plac,.pin:focus-visible .plac{background:var(--black)}
+/* ── the fan ──────────────────────── */
+.fan{position:absolute;left:50%;bottom:28px;width:0;height:0}
+.card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 180%;z-index:var(--z);
+  transform:rotate(calc(var(--r) * var(--k,1)));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-30px);z-index:9}
+.card:focus-visible{outline:none}
+.card:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
+.card .strip{box-shadow:0 1px 1px rgba(16,16,16,.14),0 18px 28px -14px rgba(16,16,16,.5)}
+.card .lbl{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);font:400 12px/1 var(--mono);letter-spacing:.06em;
+  background:var(--blue);color:var(--smoke);padding:6px 9px;display:none;white-space:nowrap;pointer-events:none}
+.card:hover .lbl,.card:focus-visible .lbl{display:block}
 
 /* ── a strip: photo windows under an svg frame ── */
 .strip{position:relative;aspect-ratio:1/3;background:#D6D6D6;overflow:hidden;isolation:isolate}
@@ -130,11 +130,8 @@ main{padding-bottom:120px}
 body.dragging .drop{opacity:1}
 .loading .strip>svg{opacity:0}
 
-@media (max-width:1040px){
-  .wall{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding:72px 24px 32px;gap:28px}
-  .pin{scroll-snap-align:center}
-}
 @media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr)}
   .row,.row.rev{grid-template-columns:minmax(0,1fr)}
   .row.rev .stage{order:0}
   .info{position:static}
@@ -146,10 +143,13 @@ body.dragging .drop{opacity:1}
   .ctl-in>.lb{display:none}
   .btn{padding:0 10px}
   .sec{padding-top:88px}
+  .hero-r{overflow:hidden;margin-inline:-8px}
+  .fanbox{--cw:min(92px,25cqw)}
+  .card{--k:.7}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .pin,.toast{transition:none}
+  .card,.toast{transition:none}
   .fl.go{animation:none}
 }
 </style>
@@ -176,11 +176,14 @@ body.dragging .drop{opacity:1}
 </svg>
 
 <header class="wrap hero">
-  <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-  <div class="xlinks">
-    <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
-    <a class="xlink" href="cxc-goat-ribbons.html"><span aria-hidden="true">←</span> Goat ribbons</a>
+  <div class="hero-l">
+    <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
+    <div class="xlinks">
+      <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
+      <a class="xlink" href="cxc-goat-ribbons.html"><span aria-hidden="true">←</span> Goat ribbons</a>
+    </div>
   </div>
+  <div class="hero-r"><div class="fanbox"><div class="fan" id="fan"></div></div></div>
 </header>
 
 <nav class="wrap ctl" aria-label="Photo controls">
@@ -196,8 +199,6 @@ body.dragging .drop{opacity:1}
     <div class="jump" id="jump"></div>
   </div>
 </nav>
-
-<section class="wall" id="wall" aria-label="All five strips"></section>
 
 <main id="main"></main>
 
@@ -552,9 +553,9 @@ function mount(el){
 
 /* ───────────── page ───────────── */
 function build(){
-  const rot=[-2.2,1.6,-1,2.4,-1.6],tr=[-5,3,-2,4,-3];
-  document.getElementById('wall').innerHTML=ORDER.map((id,k)=>{const d=D[id];
-    return `<a class="pin" href="#s-${id}" style="--r:${rot[k]}deg;--tr:${tr[k]}deg" aria-label="${d.no} ${d.name}"><span class="tape"></span><div class="strip" data-d="${id}"></div><span class="plac"><b>${d.no}</b>${d.name}</span></a>`}).join('');
+  const rot=[-22,-11,0,11,22];
+  document.getElementById('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
+    return `<a class="card" href="#s-${id}" style="--r:${rot[k]}deg;--z:${k+1}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
   document.getElementById('jump').innerHTML=ORDER.map(id=>`<a href="#s-${id}" aria-label="${D[id].name}">${D[id].no}</a>`).join('');
   document.getElementById('main').innerHTML=ORDER.map((id,k)=>{const d=D[id];
     return `<section class="sec wrap" id="s-${id}">
