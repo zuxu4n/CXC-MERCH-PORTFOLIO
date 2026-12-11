@@ -136,13 +136,18 @@ body.raw .strip .win img{filter:none}
 .exports{display:flex;flex-wrap:wrap;gap:6px}
 .exp{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:0 18px;background:var(--black);color:var(--smoke);
   transition:background .15s,color .15s}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
 .exp b{font:800 20px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
-.exp i{font:800 20px/1 var(--grot);font-style:normal}
+.exp small{font:400 12px/1 var(--mono);letter-spacing:.1em;opacity:.78}
+.exp .dl{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
 .exp:hover{background:var(--blue)}
 .exp.pri{background:var(--blue)}
 .exp.pri:hover{background:var(--blue-d)}
 .exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
 .exp.ghost:hover{background:var(--black);color:var(--smoke)}
+/* the four downloads: one row when there is room, two by two when not, one column when narrower still */
+@container (max-width:779px){.exports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:439px){.exports{grid-template-columns:1fr}}
 
 /* ── camera booth ─────────────────── */
 .booth{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(16,16,16,.95)}
@@ -213,9 +218,6 @@ body.dragging .drop{opacity:1}
   .switch{order:1}
   .chips{order:2;flex:1 1 100%}
   .chip{flex:1;justify-content:center;padding:0 8px}
-  .exports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .exp{gap:10px;padding:0 12px}
-  .exp b,.exp i{font-size:17px}
 }
 @media (max-width:520px){
   .slot{width:52px;height:39px}
@@ -225,7 +227,6 @@ body.dragging .drop{opacity:1}
 @media (max-width:360px){
   .home .ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .slot{width:44px;height:33px}
-  .exp b,.exp i{font-size:16px}
 }
 @media (hover:none){.loupe{display:none}}
 @media (prefers-reduced-motion:reduce){
@@ -293,12 +294,12 @@ body.dragging .drop{opacity:1}
     </div>
   </div>
   <div class="detail" id="detail" role="tabpanel" aria-labelledby="d-name">
-    <h2 class="d-name" id="d-name"></h2>
+    <h2 class="d-name" id="d-name">download<span class="vh" id="d-which"></span></h2>
     <div class="exports" id="exports">
-      <button class="exp pri" data-x="overlay" title="1200 × 3600 PNG with see-through frames, for the booth software"><b>Overlay</b><i aria-hidden="true">↓</i></button>
-      <button class="exp" data-x="strip" title="1200 × 3600 PNG with your photos in it"><b>Mockup</b><i aria-hidden="true">↓</i></button>
-      <button class="exp" data-x="json" title="Copy the frame positions as JSON"><b>Frames</b><i aria-hidden="true">⧉</i></button>
-      <button class="exp ghost" data-x="zip" title="Every strip's overlay and frames.json in one ZIP"><b>All overlays</b><i aria-hidden="true">↓</i></button>
+      <button class="exp pri" data-x="overlay" aria-label="Download overlay, PNG" title="This strip as a 1200 × 3600 PNG with see-through frames, for the booth software"><span class="lbl"><b>Overlay</b><small>PNG</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp" data-x="strip" aria-label="Download mockup, PNG" title="This strip as a 1200 × 3600 PNG with your photos in it"><span class="lbl"><b>Mockup</b><small>PNG</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp" data-x="json" aria-label="Download frames, JSON" title="Where this strip's three photos sit, as JSON"><span class="lbl"><b>Frames</b><small>JSON</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp ghost" data-x="zip" aria-label="Download all overlays, ZIP" title="All nine overlays and frames.json in one ZIP"><span class="lbl"><b>All overlays</b><small>ZIP</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
     </div>
   </div>
 </main>
@@ -1170,7 +1171,7 @@ function select(id,{feed=true,hash=true,say=false}={}){
     const el=document.createElement('div');el.className='strip';el.dataset.d=id;mount(el);
     if(feed&&!RM)el.classList.add('in');
     $('feed').replaceChildren(el);LP=null;$('lens').replaceChildren();$('loupe').classList.remove('on');
-    $('d-name').textContent=d.name;
+    $('d-which').textContent=' '+d.name;
     if(say)$('live').textContent=d.name;
   }
   document.querySelectorAll('.mini').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
@@ -1315,9 +1316,8 @@ async function exportPNG(id,mode){
   try{save(await renderPNG(id,mode),name);toast('Saved')}catch(e){toast('Export failed')}
 }
 const frameData=id=>{const d=D[id];return {strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx,treatment:d.treat}};
-async function copyJSON(id){
-  const j=JSON.stringify(frameData(id));
-  try{await navigator.clipboard.writeText(j);toast('Copied')}catch(e){toast(j)}
+function saveJSON(id){
+  const d=D[id];save(new Blob([JSON.stringify(frameData(id),null,2)],{type:'application/json'}),`cxc-w27-strip-${d.no}-${d.slug}-frames.json`);toast('Saved');
 }
 // every overlay plus frames.json in one zip (stored, since png is already compressed)
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -1373,7 +1373,7 @@ function bind(){
   $('b-prev').onclick=()=>stepBy(-1);
   $('b-next').onclick=()=>stepBy(1);
   $('exports').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x||!CUR)return;
-    const k=x.dataset.x;k==='zip'?zipAll():k==='json'?copyJSON(CUR):exportPNG(CUR,k)});
+    const k=x.dataset.x;k==='zip'?zipAll():k==='json'?saveJSON(CUR):exportPNG(CUR,k)});
   // one photo at a time: click a slot, or drop an image on it
   const slots=$('slots'),slotOf=e=>e.target.closest('.slot');
   slots.addEventListener('click',e=>{const s=slotOf(e);if(!s)return;SLOT=+s.dataset.i;$('file1').click()});
