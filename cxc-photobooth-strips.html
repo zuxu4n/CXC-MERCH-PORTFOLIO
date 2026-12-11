@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Photobooth Strips</title>
-<meta name="description" content="Seven photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three photo frames, built on the CXC merch design system.">
+<meta name="description" content="Nine photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three photo frames, built on the CXC merch design system.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE   nerdy, playful, print-shop precise: the cxc merch system applied to a photobooth
-   IDEA    seven 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
-   PICTURE the strips themselves, live: your own three photos drop into all seven at once
+   IDEA    nine 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
+   PICTURE the strips themselves, live: your own three photos drop into all nine at once
    COLOUR  smoke, grey grid, cxc blue #1B66FF, navy, black
    TYPE    Atkinson Hyperlegible Mono for labels, Inter Tight 800 for display */
 :root{
@@ -512,7 +512,73 @@ function qr(cx,cy,size,text,fill){
   return `<path d="${d}" fill="${fill}" shape-rendering="crispEdges"/>`;
 }
 
-/* ───────────── the seven strips ───────────── */
+/* ───────────── helpers for 08 circuit and 09 field survey ───────────── */
+// text with o = {s size, w weight, ls tracking, c fill, a anchor, op opacity, tr transform, f family}
+const TS=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||MONO}" font-size="${o.s||12}"${o.w?` font-weight="${o.w}"`:''}${o.ls!=null?` letter-spacing="${o.ls}"`:''} fill="${o.c||C.black}"${o.a?` text-anchor="${o.a}"`:''}${o.op!=null?` fill-opacity="${o.op}"`:''}${o.tr?` transform="${o.tr}"`:''}>${esc(s)}</text>`;
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+function boxBlur(src,w,h,r){
+  let a=Float32Array.from(src);const b=new Float32Array(w*h),R=Math.max(1,Math.round(r)),D=2*R+1;
+  for(let pass=0;pass<3;pass++){
+    for(let y=0;y<h;y++){const o=y*w;let s=0;for(let x=-R;x<=R;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];
+      for(let x=0;x<w;x++){b[o+x]=s/D;s+=a[o+Math.min(w-1,x+R+1)]-a[o+Math.max(0,x-R)]}}
+    for(let x=0;x<w;x++){let s=0;for(let y=-R;y<=R;y++)s+=b[Math.min(h-1,Math.max(0,y))*w+x];
+      for(let y=0;y<h;y++){a[y*w+x]=s/D;s+=b[Math.min(h-1,y+R+1)*w+x]-b[Math.max(0,y-R)*w+x]}}
+  }
+  return a;
+}
+// the pixel goat from the goat ribbons, 16 × 13. one path with one run per row, so the pixels butt without seams;
+// sink = how far the hooves reach below the last row
+const GOATPX=[
+'.........#......',
+'..........#.....',
+'..........##....',
+'.........#####..',
+'..........######',
+'.#........####..',
+'..###########.#.',
+'..###########...',
+'..###########...',
+'...#########....',
+'...#.#....#.#...',
+'...#.#....#.#...',
+'...#.#....#.#...'];
+function pixGoat(x,y,p,fill,sink=0){let d='';const n=GOATPX.length,f=v=>+v.toFixed(2);
+  GOATPX.forEach((r,j)=>{for(let i=0;i<r.length;){if(r[i]!=='#'){i++;continue}let k=i;while(r[k]==='#')k++;
+    d+=`M${f(x+i*p)} ${f(y+j*p)}h${f((k-i)*p)}v${f(p+(j===n-1?sink:0))}h${f(-(k-i)*p)}z`;i=k}});
+  return `<path d="${d}" fill="${fill}"/>`}
+// 09: the logo sits at the foot of the sheet and is raised into the terrain, so the contours ring it
+const LOGO9={x:80,y:1572,w:440};
+function paintTopo(){
+  const CELL=3,GW=201,GH=601,N=GW*GH,n=perlin(2027),L=LOGO9,k=L.w/559;
+  const mc=canvas(GW,GH),mx=mc.getContext('2d');
+  mx.setTransform(k/CELL,0,0,k/CELL,L.x/CELL,L.y/CELL);
+  // the logo glyphs from the page symbol, at their 0 / 193 / 386 offsets
+  [...document.querySelectorAll('#cxc path')].forEach((p,g)=>{mx.save();mx.translate(g*193,0);mx.fill(new Path2D(p.getAttribute('d')));mx.restore()});
+  const md=mx.getImageData(0,0,GW,GH).data,M=new Float32Array(N);for(let i=0;i<N;i++)M[i]=md[i*4+3]/255;
+  const b1=boxBlur(M,GW,GH,1),b2=boxBlur(M,GW,GH,4),b3=boxBlur(M,GW,GH,12),b4=boxBlur(M,GW,GH,34);
+  const hf=new Float32Array(N);let lo=1e9,hi=-1e9;
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const q=j*GW+i,x=i*CELL,y=j*CELL;
+    const qx=fbm(n,x/430+3.1,y/430+1.7,3),qy=fbm(n,x/430+7.4,y/430+4.2,3);
+    const h=fbm(n,x/320+qx*.8,y/320+qy*.8,3)*.5+.25*b1[q]+.5*b2[q]+.7*b3[q]+1.05*b4[q];
+    hf[q]=h;if(h<lo)lo=h;if(h>hi)hi=h}
+  const sh=canvas(GW,GH),sx=sh.getContext('2d'),im=sx.createImageData(GW,GH),PX=im.data,dk=[4,26,80],nv=[8,43,113],lt=[18,66,168];
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const q=j*GW+i;
+    const dx=hf[j*GW+Math.min(GW-1,i+1)]-hf[j*GW+Math.max(0,i-1)],dy=hf[Math.min(GH-1,j+1)*GW+i]-hf[Math.max(0,j-1)*GW+i];
+    let s=.5+(-dx*.75-dy*.55)*6;s=s<0?0:s>1?1:s;
+    let col=s<.5?mix(dk,nv,s*2):mix(nv,lt,(s-.5)*2);col=mix(col,[14,73,192],sm(.4,2.1,hf[q])*.42);
+    PX[q*4]=col[0];PX[q*4+1]=col[1];PX[q*4+2]=col[2];PX[q*4+3]=255}
+  sx.putImageData(im,0,0);
+  const cv=canvas(1200,3600),x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sh,0,0,1200,3600);
+  x.strokeStyle='rgba(247,247,247,.07)';x.lineWidth=1.5;x.beginPath();
+  for(let g=150;g<600;g+=150){x.moveTo(g*2,0);x.lineTo(g*2,3600)}for(let g=150;g<1800;g+=150){x.moveTo(0,g*2);x.lineTo(1200,g*2)}x.stroke();
+  x.lineCap='round';x.lineJoin='round';const P=CELL*2,INT=.045;
+  for(let idx=Math.ceil(lo/INT);idx*INT<hi;idx++){const major=idx%5===0;
+    x.beginPath();marching(hf,GW,GH,idx*INT,(p,q)=>{x.moveTo(p[0]*P,p[1]*P);x.lineTo(q[0]*P,q[1]*P)});
+    x.strokeStyle=major?'rgba(168,198,255,.8)':'rgba(84,148,255,.5)';x.lineWidth=major?2.8:1.6;x.stroke()}
+  return cv.toDataURL('image/jpeg',.94);
+}
+
+/* ───────────── the nine strips ───────────── */
 const D={
 
 nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
@@ -786,8 +852,166 @@ ${T(42,1766,`CXC-W27-${pad(SERIAL,4)}`,{z:17,f:C.smoke,ls:1.6})}${T(536,1766,'GO
 <rect x="21.5" y="21.5" width="557" height="1757" rx="24.5" fill="none" stroke="#D6D6D6" stroke-width="1"/>`,
       over:this.win.map(([x,y,w,h])=>brackets(x,y,w,h,6,24,C.blue,3)).join('')+brackets(42,1560,148,148,6,18,C.blue,2.6)};
   }},
+pcb:{no:'08',name:'circuit',slug:'circuit',treat:'none',rx:0,
+  win:[232,652,1072].map(t=>[72,t+50,456,320]),
+  pal:['#181818','#C4C4C4','#EEEEEE','#1B66FF'],
+  desc:`the booth as a circuit board. a camera in a ring of twelve blue leds up top, three display modules showing your frames, and the cxc logo laser-marked on <code>U1</code>, the chip that runs them. matte black, silver pads, white silkscreen.`,
+  alt:'Circuit strip: a matte black circuit board. At the top, a camera lens inside a ring of twelve glowing blue LEDs, between a silkscreened title block and a barcode sticker. Three photos sit on blue display modules labelled DS1 to DS3, wired by bundles of traces that climb both edges of the board. At the bottom, a large chip with silver leads, laser-marked with the CXC logo, above a row of edge-connector fingers.',
+  art(u){
+    const f=v=>+v.toFixed(2),AG=`url(#ag-${u})`,SN=pad(SERIAL,4),DATE='2027.02.06';
+    const POUR='#181818',GAP='#0C0C0C',TRC='#2C2C2C',SK='#EEEEEE',LIT='#8FB4FF';
+    // module tops, bundle pitch, chamfer step that keeps nested 45° bends at constant pitch
+    const MT=this.win.map(w=>w[1]-50),P=4.4,K=2-Math.SQRT2;
+    const XL=i=>11+i*P,TX=j=>300+(j-6.5)*24,PX=j=>300+(j-3.5)*24,CX=300,CY=110;
+    // polyline → path with a chamfer at each corner (one size per corner)
+    const route=(pts,ds)=>{let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
+      for(let i=1;i<pts.length-1;i++){const [ax,ay]=pts[i-1],[px,py]=pts[i],[bx,by]=pts[i+1],l1=Math.hypot(px-ax,py-ay),l2=Math.hypot(bx-px,by-py);
+        const k=Math.min(ds[i-1],i===1?l1:l1/2,i===pts.length-2?l2:l2/2);
+        d+=`L${f(px-(px-ax)/l1*k)} ${f(py-(py-ay)/l1*k)}L${f(px+(bx-px)/l2*k)} ${f(py+(by-py)/l2*k)}`}
+      const z=pts[pts.length-1];return d+`L${f(z[0])} ${f(z[1])}`};
+    const mir=pts=>pts.map(([x,y])=>[600-x,y]);
+
+    /* wiring: an 8-trace bundle climbs each edge from U1. two traces peel off into each display's
+       header, innermost first, and the last two run into the led ring. mirrored on the right. */
+    const RT=[],VIA=[];
+    for(let i=0;i<8;i++){
+      const x=XL(i);let pts,ds;
+      if(i<5){const ys=1641-i*24;pts=[[98,ys],[x,ys]];ds=[9]}
+      else{const lx=TX(i-5),yh=1490-(i-5)*P;pts=[[lx,1500],[lx,yh],[x,yh]];ds=[5,5+(7-i)*K*P]}
+      if(i>1){const k=(i-2)>>1,inn=i&1,gy=MT[k]-12+(inn?P/2:-P/2),px=PX(inn?0:1);pts.push([x,gy],[px,gy],[px,MT[k]+3]);ds.push(inn?6:6+K*P,6)}
+      else{const a=(i?120:150)*Math.PI/180,tx=CX+66*Math.cos(a),ty=CY+66*Math.sin(a),gy=i?180:180-P;pts.push([x,gy],[tx-(gy-ty),gy],[tx,ty]);ds.push(i?6:6+K*P,4)}
+      RT.push(route(pts,ds),route(mir(pts),ds));
+    }
+    for(let j=3;j<=10;j++){RT.push(`M${TX(j)} 1500V1466`);if(j%2)VIA.push([TX(j),1483])}
+    for(let j=0;j<14;j++){RT.push(`M${TX(j)} 1686V1762`);VIA.push([TX(j),j%2?1738:1716])}
+    MT.forEach(t=>{for(let j=2;j<=5;j++){RT.push(`M${PX(j)} ${t-12}V${t+3}`);VIA.push([PX(j),t-12])}});
+
+    const d=`<linearGradient id="ag-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F6F6"/><stop offset=".48" stop-color="#C6C6C6"/><stop offset=".52" stop-color="#ABABAB"/><stop offset="1" stop-color="#DCDCDC"/></linearGradient>`
+      +`<radialGradient id="lc-${u}"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#DCE8FF"/><stop offset="1" stop-color="#6F9BFF"/></radialGradient>`
+      +`<radialGradient id="ln-${u}"><stop offset="0" stop-color="#03060E"/><stop offset=".5" stop-color="#071538"/><stop offset=".74" stop-color="#11409F"/><stop offset=".88" stop-color="#2D74FF"/><stop offset=".96" stop-color="#9CBBFF"/><stop offset="1" stop-color="#0B1020"/></radialGradient>`
+      +`<linearGradient id="gz-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+      +`<filter id="gl-${u}" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter>`
+      +`<filter id="gw-${u}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>`
+      +`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#000" flood-opacity=".85"/></filter>`
+      +`<pattern id="ht-${u}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#1E1E1E" stroke-width="1.3"/></pattern>`;
+
+    // board: hatched ground pour, clearance gaps, traces, then bare metal
+    let o=`<rect width="600" height="1800" fill="${POUR}"/><rect width="600" height="1800" fill="url(#ht-${u})"/>`
+      +`<g fill="none" stroke="${GAP}" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">${RT.map(p=>`<path d="${p}"/>`).join('')}</g>`
+      +`<g fill="${GAP}">${VIA.map(([x,y])=>`<circle cx="${f(x)}" cy="${y}" r="7.4"/>`).join('')}</g>`
+      +`<g fill="none" stroke="${TRC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${RT.map(p=>`<path d="${p}"/>`).join('')}</g>`
+      +VIA.map(([x,y])=>`<circle cx="${f(x)}" cy="${y}" r="4.6" fill="${AG}"/><circle cx="${f(x)}" cy="${y}" r="1.9" fill="#040404"/>`).join('');
+
+    // edge connector J2
+    for(let j=0;j<14;j++)o+=`<rect x="${f(TX(j)-9)}" y="1754" width="18" height="60" rx="4" fill="${GAP}"/><rect x="${f(TX(j)-7)}" y="1758" width="14" height="56" rx="3" fill="${AG}"/>`;
+
+    // U1, the controller, with the logo laser-marked on top
+    for(let j=0;j<14;j++){const x=TX(j);
+      o+=`<rect x="${f(x-5.5)}" y="1495" width="11" height="21" rx="1.5" fill="${AG}" opacity=".5"/><rect x="${f(x-4.25)}" y="1500" width="8.5" height="18" rx="1" fill="${AG}"/>`
+        +`<rect x="${f(x-5.5)}" y="1670" width="11" height="21" rx="1.5" fill="${AG}" opacity=".5"/><rect x="${f(x-4.25)}" y="1668" width="8.5" height="18" rx="1" fill="${AG}"/>`}
+    for(let j=0;j<5;j++){const y=1593+(j-2)*24;
+      o+=`<rect x="93" y="${y-5.5}" width="21" height="11" rx="1.5" fill="${AG}" opacity=".5"/><rect x="98" y="${y-4.25}" width="18" height="8.5" rx="1" fill="${AG}"/>`
+        +`<rect x="486" y="${y-5.5}" width="21" height="11" rx="1.5" fill="${AG}" opacity=".5"/><rect x="484" y="${y-4.25}" width="18" height="8.5" rx="1" fill="${AG}"/>`}
+    o+=`<rect x="116" y="1518" width="368" height="150" rx="4" fill="#0A0A0A"/>`
+      +`<rect x="120" y="1522" width="360" height="142" rx="2.5" fill="none" stroke="#fff" stroke-opacity=".05"/>`
+      +`<path d="M121 1518.8H479" stroke="#fff" stroke-opacity=".14"/>`
+      +`<circle cx="134" cy="1536" r="5.2" fill="#040404" stroke="#1E1E1E"/>`
+      +logo(u,165,1536,270,'#D4D4D4')
+      +TS(300,1641,'PHOTOBOOTH CTRL',{s:11.5,w:700,ls:2.6,c:'#BDBDBD',a:'middle'})
+      +TS(300,1657,`2705 · ${SN} · WATERLOO`,{s:9.5,ls:1.6,c:'#858585',a:'middle'})
+      +TS(77,1531,'U1',{s:10,w:700,c:SK})+`<circle cx="104" cy="1508" r="2.4" fill="${SK}"/>`;
+
+    // passives and the power led
+    const smd=(x,y,body,lab)=>`<rect x="${x-10}" y="${y-4.5}" width="7" height="9" rx="1" fill="${AG}"/><rect x="${x+3}" y="${y-4.5}" width="7" height="9" rx="1" fill="${AG}"/><rect x="${x-4}" y="${y-3.5}" width="8" height="7" rx=".8" fill="${body}"/>`+TS(x,y-9,lab,{s:7.5,c:SK,a:'middle'});
+    o+=smd(80,1686,'#A39684','C1')+smd(108,1686,'#A39684','C2')+smd(484,1686,'#1A1A1A','R1')
+      +`<circle cx="516" cy="1686" r="10" fill="${LIT}" filter="url(#gl-${u})"/><rect x="507" y="1681.5" width="18" height="9" rx="1.4" fill="#EEF1F6"/><rect x="511" y="1683" width="10" height="6" rx="1" fill="url(#lc-${u})"/>`+TS(516,1677,'PWR',{s:7.5,c:SK,a:'middle'});
+
+    // three display modules, DS1–DS3
+    const PIN=['GND','VCC','SCL','SDA','RES','DC','CS','BL'];
+    MT.forEach((t,k)=>{
+      o+=`<rect x="44" y="${t}" width="512" height="396" rx="9" fill="${C.blue}" filter="url(#ds-${u})"/>`
+        +`<rect x="45" y="${t+1}" width="510" height="394" rx="8" fill="none" stroke="#fff" stroke-opacity=".2"/>`;
+      [[54,t+16],[546,t+16],[54,t+386],[546,t+386]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="6.8" fill="${AG}"/><circle cx="${x}" cy="${y}" r="3.6" fill="${POUR}"/>`);
+      PIN.forEach((p,j)=>{const x=PX(j);
+        o+=(j?`<circle cx="${x}" cy="${t+15}" r="6" fill="${AG}"/>`:`<rect x="${x-6}" y="${t+9}" width="12" height="12" rx="1" fill="${AG}"/>`)
+          +`<rect x="${x-2.2}" y="${t+12.8}" width="4.4" height="4.4" fill="#8E8E8E"/>`+TS(x,t+33,p,{s:7.4,w:700,ls:.3,c:'#fff',a:'middle'})});
+      o+=TS(70,t+26,`DS${k+1}`,{s:10,w:700,ls:1.2,c:'#fff'})+TS(530,t+26,SHOT_T[k],{s:10,ls:1,c:'#fff',a:'end'})
+        +`<rect x="64" y="${t+42}" width="472" height="336" rx="4" fill="#070707"/>`
+        +TS(300,t+391,`IPS 320×240 · SPI · CXC-DISP-0${k+1}`,{s:7,w:700,ls:1.2,c:'#fff',op:.72,a:'middle'});
+    });
+
+    // the camera, inside a ring of twelve leds
+    let bloom='',glow='',leds='';
+    for(let k=0;k<12;k++){const a=-75+30*k,r=a*Math.PI/180,x=f(CX+56.5*Math.cos(r)),y=f(CY+56.5*Math.sin(r));
+      bloom+=`<circle cx="${x}" cy="${y}" r="16" fill="${C.blue}"/>`;glow+=`<circle cx="${x}" cy="${y}" r="10.5" fill="${LIT}"/>`;
+      leds+=`<g transform="translate(${x} ${y}) rotate(${a+90})"><rect x="-6.5" y="-6.5" width="13" height="13" rx="1.8" fill="#EEF1F6"/><path d="M-6.5 3.2L-3.2 6.5H-6.5Z" fill="#B4BCC9"/><circle r="4.3" fill="url(#lc-${u})"/></g>`}
+    o+=`<g filter="url(#gw-${u})" opacity=".75">${bloom}</g>`
+      +`<path d="M${CX-70} ${CY}a70 70 0 1 0 140 0a70 70 0 1 0-140 0ZM${CX-43} ${CY}a43 43 0 1 1 86 0a43 43 0 1 1-86 0Z" fill="${C.blue}" fill-rule="evenodd" filter="url(#ds-${u})"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="69.4" fill="none" stroke="#fff" stroke-opacity=".2"/><circle cx="${CX}" cy="${CY}" r="43.6" fill="none" stroke="${C.blueD}" stroke-width="1.4"/>`
+      +[150,120,60,30].map(a=>{const r=a*Math.PI/180;return `<circle cx="${f(CX+66*Math.cos(r))}" cy="${f(CY+66*Math.sin(r))}" r="3.8" fill="${AG}"/>`}).join('')
+      +`<g filter="url(#gl-${u})" opacity=".85">${glow}</g>`+leds
+      +`<rect x="${CX-28}" y="${CY-28}" width="56" height="56" rx="7" fill="#0B0B0B" stroke="#2A2A2A"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="25" fill="#111" stroke="#303030" stroke-width="1.5"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="22.3" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="1.3 1.6"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="18" fill="url(#ln-${u})"/><circle cx="${CX}" cy="${CY}" r="8.5" fill="none" stroke="#0B1D4A"/>`
+      +`<ellipse cx="${CX-6.5}" cy="${CY-7}" rx="5.6" ry="3.2" transform="rotate(-40 ${CX-6.5} ${CY-7})" fill="#fff" opacity=".85"/><circle cx="${CX+6}" cy="${CY+6.5}" r="1.7" fill="#fff" opacity=".55"/>`
+      +`<path d="M300 185l4.2 6.5h-8.4z" fill="${SK}"/>`+TS(300,203,'LOOK HERE',{s:8.5,w:700,ls:2.2,c:SK,a:'middle'});
+
+    // mounting holes, title block, serial sticker, fab marks
+    const hole=(x,y)=>`<circle cx="${x}" cy="${y}" r="19.5" fill="none" stroke="${SK}" stroke-width="1.2" stroke-dasharray="2.2 3"/><circle cx="${x}" cy="${y}" r="13" fill="${AG}"/><circle cx="${x}" cy="${y}" r="7.6" fill="#050505"/>`;
+    const rb=rng(97+SERIAL);let bc='',bx=404;
+    while(bx<544){const w=[1.4,2.8,4.2][rb()*3|0];bc+=`<rect x="${f(bx)}" y="82" width="${w}" height="36"/>`;bx+=w+(rb()<.5?1.4:2.8)}
+    o+=hole(40,40)+hole(560,40)+hole(40,1676)+hole(560,1676)
+      +TS(36,86,'CXC PHOTOBOOTH',{s:13.5,w:700,ls:1.9,c:SK})
+      +`<path d="M36 96H206" stroke="${SK}" stroke-width="1.2"/>`
+      +TS(36,113,'REV W27 · 0206—0208',{s:9.5,ls:1.1,c:SK,op:.85})
+      +TS(36,128,`${DATE} · Nº ${SN}`,{s:9.5,ls:1.1,c:SK,op:.85})
+      +TS(36,143,'STC · WATERLOO, ON',{s:9.5,ls:1.1,c:SK,op:.85})
+      +`<rect x="392" y="72" width="168" height="74" rx="3" fill="#F1F1EE"/><g fill="${C.black}">${bc}</g>`
+      +TS(476,137,`SN W27-${SN}`,{s:9,w:700,ls:1.6,c:C.black,a:'middle'})
+      +TS(30,1722,'J2 · CXC BUS',{s:10,w:700,ls:1.4,c:SK})+TS(30,1737,'94V-0 · ROHS',{s:9,ls:1.1,c:SK,op:.8})+TS(30,1751,'DC 2705',{s:9,ls:1.1,c:SK,op:.8})
+      +TS(570,1722,`Nº ${SN}`,{s:10,w:700,ls:1.4,c:SK,a:'end'})+TS(570,1737,'MADE AT CXC',{s:9,ls:1.1,c:SK,op:.8,a:'end'})+TS(570,1751,'WATERLOO, ON',{s:9,ls:1.1,c:SK,op:.8,a:'end'});
+    // screen glare sits over the photos, so it rides in the overlay
+    const over=MT.map(t=>`<rect x="72" y="${t+50}" width="456" height="320" fill="url(#gz-${u})"/>`).join('');
+    return {bg:`<defs>${d}</defs>${o}`,over};
+  }},
+
+survey:{no:'09',name:'field survey',slug:'field-survey',treat:'none',rx:0,
+  win:[[106,262,458,340],[36,676,458,340],[106,1090,458,340]],
+  pal:['#082B71','#1B66FF','#F7F7F7'],
+  desc:`a navy survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
+  alt:'Field survey strip: a navy topographic map where the CXC logo rises as a landform ringed by contour lines. Three photos sit staggered on the map with a dotted switchback trail running between them through numbered waypoints to a blue summit flag on the first C of the logo, and a white pixel-art goat stands astride the notch of the X. Header reads Curious minds. Uncharted territory.',
+  art(u){
+    const S=C.smoke,L=LOGO9,SN=pad(SERIAL,4),P=this.win.map(([x,y])=>({x:x-6,y:y-6}));
+    const d=`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#020C26" flood-opacity=".65"/></filter>`;
+    let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
+    o+=TS(32,60,'FIELD SURVEY · SHEET W27',{s:10.5,w:700,ls:1.8,c:S})
+      +`<g transform="translate(560 30)">${TS(0,9,'N',{s:11,w:700,c:S,a:'middle'})}<path d="M0 15L7 42L0 36Z" fill="${S}"/><path d="M0 15L-7 42L0 36Z" fill="none" stroke="${S}" stroke-width="1" stroke-linejoin="round"/></g>`
+      +TS(28,138,'Curious minds.',{f:GROT,s:52,w:800,ls:-2.2,c:S})
+      +TS(28,194,'Uncharted territory.',{f:GROT,s:52,w:800,ls:-2.2,c:S});
+    const tr='M50 230V598C50 626 64 640 92 640H508C536 640 550 654 550 682V1012C550 1040 536 1054 508 1054H92C64 1054 50 1068 50 1096V1446C50 1520 100 1566 154 1569';
+    o+=`<path d="${tr}" fill="none" stroke="${C.navy}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75"/>`
+      +`<path d="${tr}" fill="none" stroke="${S}" stroke-width="3.6" stroke-dasharray=".1 9" stroke-linecap="round"/>`
+      +`<circle cx="50" cy="230" r="6.5" fill="${S}"/>`+TS(66,234,'TRAILHEAD · 0206',{s:10,w:700,ls:1.4,c:S});
+    const WP=[[50,432],[550,846],[50,1260]],geo=['43°28′14″N 80°32′41″W','43°28′09″N 80°32′36″W','43°28′03″N 80°32′44″W'];
+    P.forEach((p,i)=>{
+      const [wx,wy]=WP[i],left=wx<300;
+      o+=`<rect x="${p.x}" y="${p.y}" width="470" height="352" fill="${S}" filter="url(#ds-${u})"/>`
+        +`<circle cx="${wx}" cy="${wy}" r="17" fill="${C.navy}" stroke="${S}" stroke-width="2.5"/>`+TS(wx,wy+5,i+1,{s:14,w:700,c:S,a:'middle'})
+        +TS(0,0,`WP ${pad(i+1)} · ${SHOT_T[i]} · ${geo[i]}`,{s:10,ls:1.2,c:S,op:.9,tr:`translate(${left?84:516} ${left?p.y+344:p.y+8}) rotate(${left?-90:90})`});
+    });
+    const GP=8,GX0=236.5,GY0=L.y-13*GP;
+    o+=`<g filter="url(#ds-${u})">${logo(u,L.x,L.y,L.w,S)}${pixGoat(GX0,GY0,GP,S,1)}</g>`
+      +`<path d="M160 1574V1492" stroke="${S}" stroke-width="2.6" stroke-linecap="round"/><path d="M161.3 1493l20 7.5-20 7.5z" fill="${C.blue}" stroke="${S}" stroke-width="1.6" stroke-linejoin="round"/>`
+      +TS(GX0+16*GP+14,GY0+5*GP,'SUMMIT · CXC 2027',{s:10.5,w:700,ls:1.6,c:S})
+      +`<g transform="translate(32 1724)" fill="none" stroke="${S}" stroke-width="1"><rect width="120" height="5"/><rect width="30" height="5" fill="${S}"/><rect x="60" width="30" height="5" fill="${S}"/></g>`
+      +TS(160,1729.5,'500 M',{s:9,ls:1,c:S,op:.85})
+      +TS(32,1756,'43°28′N · 80°32′W · STC, WATERLOO',{s:10.5,ls:1.4,c:S,op:.9})
+      +TS(568,1756,`0206—0208 · Nº ${SN}`,{s:10.5,ls:1.4,c:S,op:.9,a:'end'});
+    return {bg:`<defs>${d}</defs>${o}`,over:''};
+  }},
 };
-const ORDER=['nb','film','det','git','sgd','map','badge'];
+const ORDER=['nb','film','det','git','sgd','map','badge','pcb','survey'];
 
 /* ───────────── frame svg: art with holes where the photos sit ───────────── */
 let UID=0;
@@ -896,7 +1120,7 @@ async function runBooth(){
     $('bmsg').textContent=i<2?`got ${i+1} of 3.`:'nice. dropping them into the strips…';
     await wait(i<2?900:700);
   }
-  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;toast('three photos loaded into all seven strips');
+  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;toast('three photos loaded into all nine strips');
 }
 
 /* ───────────── export ───────────── */
@@ -972,7 +1196,7 @@ function bind(){
 }
 
 async function init(){
-  BM.dither=paintDither();BM.loss=paintLoss();
+  BM.dither=paintDither();BM.loss=paintLoss();BM.topo=paintTopo();
   build();
   document.querySelectorAll('.strip[data-d]').forEach(mount);
   bind();
