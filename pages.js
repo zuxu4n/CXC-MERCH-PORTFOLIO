@@ -29,10 +29,10 @@ window.CXC_PAGES = [
     href: 'cxc-goat-ribbons.html',
     title: 'Goat ribbons',
     designs: [
+      { name: 'Year of the Goat', href: '#year-of-the-goat', img: 'assets/index/goat-yog.webp' },
       { name: 'Blue Ribbon',      href: '#blue-ribbon',      img: 'assets/index/goat-blue.webp' },
       { name: 'Goat 0.99',        href: '#goat-0-99',        img: 'assets/index/goat-goat.webp' },
-      { name: 'Uncharted',        href: '#uncharted',        img: 'assets/index/goat-terrain.webp' },
-      { name: 'Year of the Goat', href: '#year-of-the-goat', img: 'assets/index/goat-yog.webp' }
+      { name: 'Uncharted',        href: '#uncharted',        img: 'assets/index/goat-terrain.webp' }
     ]
   },
   {

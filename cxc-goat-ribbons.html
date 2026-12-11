@@ -337,7 +337,22 @@ function applyVar(d){const col=YOG_COLS[d.v.col],ic=YOG_NAMES[d.v.icon];
   d.alt=`Goat plush wearing a ${col.name} satin bow printed in ${col.inkName} with a ${ic[1]} icon, YEAR OF THE GOAT and CXC · 2027.`}
 
 const DESIGNS=[
-{key:'blue',no:'01',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
+{key:'yog',no:'01',name:'Year of the Goat',w:22,material:'satin',face:'single',cut:'v',seed:27,v:{icon:'fluffy',col:'blue'},
+ paint(c,A){
+   // just the goat block, once per 120 mm: drawn in hundredths of the ribbon's width, slid left so it starts the repeat
+   const s=this.w/100,col=YOG_COLS[this.v.col],ink=col.ink,bg=col.base,ic=YOG_ICONS[this.v.icon],X=453.75;
+   c.save();c.scale(s,s);c.translate(-X,0);
+   yogIcon(c,this.v.icon,ink,bg);
+   T(c,'YEAR OF THE GOAT',572,40.3+capH(MONO,700,20)/2,{wt:700,sz:20,fill:ink});
+   logo(c,572,59,22,ink);
+   T(c,'· 2027',656,72+capH(MONO,700,21)/2,{wt:700,sz:21,fill:ink});
+   c.restore();
+   A.icon=(ic.x-X)*s;A.mid=(ic.x+ic.w/2-X)*s;A.year=(572-X)*s;
+   return 120;
+ },
+ bow:A=>({loopL:A.year-3,loopR:A.year+19.5,tailL:A.year-3,tailR:A.year+19.5,knot:A.mid-.98*22/2,band:A.year})},
+
+{key:'blue',no:'02',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
  alt:'Goat plush wearing an electric-blue satin bow printed in white with the CXC logo, BEST IN SHOW, and a W27 rosette.',
  paint(c,A){
    const W=22,cy=W/2,ink=C.smoke;let x=6.5;
@@ -356,7 +371,7 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.logo-2.5,loopR:A.best-1.5,tailL:A.place-2,tailR:A.chev-3,knot:A.badge+7.6-10.8,band:A.best+30})},
 
-{key:'goat',no:'02',name:'Goat 0.99',w:16,base:'#141414',material:'satin',face:'single',cut:'angle',sheen:1.15,seed:8,
+{key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#141414',material:'satin',face:'single',cut:'angle',sheen:1.15,seed:8,
  alt:'Goat plush wearing a black satin bow printed like an object-detection box labelled goat 0.99, with a dashed sheep 0.01 box.',
  paint(c,A){
    const W=16,cy=W/2,wh=C.smoke,bl=C.blue,by=1.1,bh=W-2.2;let x=3.4;
@@ -386,7 +401,7 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.goat-14,loopR:A.big-1,tailL:A.code-1.5,tailR:A.sheep-1,knot:A.logo-1,band:A.code})},
 
-{key:'terrain',no:'03',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
+{key:'terrain',no:'04',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
  paint(c,A){
    const R=164,W=16,st=.2,GW=Math.round(R/st)+1,GH=Math.round(W/st)+1,f=new Float32Array(GW*GH);
@@ -416,22 +431,7 @@ const DESIGNS=[
    A.logo=148.6;ko(147.7,9.6,14.8,5.4);logo(c,148.6,10.5,3.8,C.blue);
    return R;
  },
- bow:A=>({loopL:A.p2-17,loopR:A.p3-4,tailL:A.txt-2,tailR:A.coord-3,knot:A.p1-6,band:A.logo-10})},
-
-{key:'yog',no:'04',name:'Year of the Goat',w:22,material:'satin',face:'single',cut:'v',seed:27,v:{icon:'fluffy',col:'blue'},
- paint(c,A){
-   // just the goat block, once per 120 mm: drawn in hundredths of the ribbon's width, slid left so it starts the repeat
-   const s=this.w/100,col=YOG_COLS[this.v.col],ink=col.ink,bg=col.base,ic=YOG_ICONS[this.v.icon],X=453.75;
-   c.save();c.scale(s,s);c.translate(-X,0);
-   yogIcon(c,this.v.icon,ink,bg);
-   T(c,'YEAR OF THE GOAT',572,40.3+capH(MONO,700,20)/2,{wt:700,sz:20,fill:ink});
-   logo(c,572,59,22,ink);
-   T(c,'· 2027',656,72+capH(MONO,700,21)/2,{wt:700,sz:21,fill:ink});
-   c.restore();
-   A.icon=(ic.x-X)*s;A.mid=(ic.x+ic.w/2-X)*s;A.year=(572-X)*s;
-   return 120;
- },
- bow:A=>({loopL:A.year-3,loopR:A.year+19.5,tailL:A.year-3,tailR:A.year+19.5,knot:A.mid-.98*22/2,band:A.year})}
+ bow:A=>({loopL:A.p2-17,loopR:A.p3-4,tailL:A.txt-2,tailR:A.coord-3,knot:A.p1-6,band:A.logo-10})}
 ];
 
 /* ───────── textures ───────── */
