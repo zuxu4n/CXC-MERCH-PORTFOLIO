@@ -37,9 +37,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
 
 /* ── hero ─────────────────────────── */
-.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:center}
 .hero-r{container-type:inline-size}
-.fanbox{position:relative;--cw:min(116px,19.5cqw);height:calc(var(--cw) * 3 + 92px)}
+.fanbox{position:relative;--cw:min(150px,22cqw);height:calc(var(--cw) * 3 + 92px)}
 .hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
 .xlink{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
   font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
@@ -144,7 +144,7 @@ body.dragging .drop{opacity:1}
   .btn{padding:0 10px}
   .sec{padding-top:88px}
   .hero-r{overflow:hidden;margin-inline:-8px}
-  .fanbox{--cw:min(92px,25cqw)}
+  .fanbox{--cw:min(110px,28cqw)}
   .card{--k:.7}
 }
 @media (prefers-reduced-motion:reduce){
@@ -553,7 +553,7 @@ function mount(el){
 
 /* ───────────── page ───────────── */
 function build(){
-  const rot=[-22,-11,0,11,22];
+  const rot=[-19,-9.5,0,9.5,19];
   document.getElementById('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
     return `<a class="card" href="#s-${id}" style="--r:${rot[k]}deg;--z:${k+1}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
   document.getElementById('jump').innerHTML=ORDER.map(id=>`<a href="#s-${id}" aria-label="${D[id].name}">${D[id].no}</a>`).join('');
