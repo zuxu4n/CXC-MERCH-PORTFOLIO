@@ -39,6 +39,11 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 /* ── hero ─────────────────────────── */
 .hero{padding-top:56px}
 .hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
+.xlink{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
+  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
+.xlink:hover{background:var(--blue)}
+.xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
+.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 
 /* ── controls ─────────────────────── */
 .ctl{position:sticky;top:0;z-index:30;margin-top:44px}
@@ -171,7 +176,12 @@ body.dragging .drop{opacity:1}
 </svg>
 
 <header class="wrap hero">
-  <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg></header>
+  <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
+  <div class="xlinks">
+    <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
+    <a class="xlink" href="cxc-goat-ribbons.html"><span aria-hidden="true">←</span> Goat ribbons</a>
+  </div>
+</header>
 
 <nav class="wrap ctl" aria-label="Photo controls">
   <div class="ctl-in">

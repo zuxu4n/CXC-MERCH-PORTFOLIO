@@ -40,7 +40,9 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .xlink:hover{background:var(--blue)}
 .xlink:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.hero-top .xlink{margin-bottom:44px}
+.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.xlinks .xlink{margin:0}
+.hero-top .xlinks{margin-bottom:44px}
 
 .lineup{position:relative;margin-top:72px}
 .chart{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
@@ -124,7 +126,10 @@ main{padding-bottom:120px}
 <header class="wrap hero" id="top">
   <div class="hero-top">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
+    <div class="xlinks">
+      <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
+      <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
+    </div>
   </div>
   <div class="lineup">
     <svg class="chart" aria-hidden="true"></svg>

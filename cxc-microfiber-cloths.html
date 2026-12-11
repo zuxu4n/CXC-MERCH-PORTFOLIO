@@ -39,6 +39,8 @@ a{color:inherit}
 .xlink:hover{background:var(--blue)}
 .xlink:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
+.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.xlinks .xlink{margin:0}
 .hero-r{position:relative;min-height:430px}
 .fan{position:absolute;left:50%;bottom:24px;width:0;height:0}
 .card{position:absolute;left:-132px;bottom:0;width:264px;display:block;transform-origin:50% 200%;z-index:var(--z);
@@ -125,7 +127,10 @@ main section{padding-top:120px}
 <header class="wrap hero" id="top">
   <div class="hero-l">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <a class="xlink" href="cxc-goat-ribbons.html">Goat ribbons <span aria-hidden="true">→</span></a>
+    <div class="xlinks">
+      <a class="xlink" href="cxc-goat-ribbons.html">Goat ribbons <span aria-hidden="true">→</span></a>
+      <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
+    </div>
   </div>
   <div class="hero-r">
     <div class="fan">
