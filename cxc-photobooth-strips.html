@@ -48,18 +48,19 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 
 /* ── controls ─────────────────────── */
-.ctl{position:sticky;top:0;z-index:30;margin-top:44px}
-.ctl-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--black);color:var(--smoke);padding:6px 6px 6px 16px}
-.lb{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9C9998}
-.seg{display:flex;flex-wrap:wrap;gap:3px}
+.ctl{position:sticky;top:12px;z-index:30;margin-top:44px;pointer-events:none}
+.ctl-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 13px;background:#262524;color:var(--smoke);
   font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .15s;white-space:nowrap}
 .btn:hover{background:#3B3938}
 .btn[aria-pressed=true]{background:var(--blue)}
 .btn .k{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.jump{margin-left:auto;display:flex}
-.jump a{font:800 22px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--smoke);text-decoration:none;padding:8px 7px}
-.jump a:hover{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
+.ctl .btn{min-height:46px;padding:0 18px;font-size:12px;background:var(--black);box-shadow:0 12px 24px -14px rgba(16,16,16,.6)}
+.ctl .btn:hover{background:var(--dark)}
+.ctl .btn[aria-pressed=true]{background:var(--blue)}
+.ctl .btn[aria-pressed=true]:hover{background:var(--blueD)}
+.ctl .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 /* ── the fan ──────────────────────── */
 .fan{position:absolute;left:50%;bottom:28px;width:0;height:0}
@@ -136,12 +137,9 @@ body.dragging .drop{opacity:1}
   .row.rev .stage{order:0}
   .info{position:static}
   .stage .strip{height:min(78vh,900px)}
-  .jump{display:none}
 }
 @media (max-width:520px){
-  .ctl-in{padding:6px}
-  .ctl-in>.lb{display:none}
-  .btn{padding:0 10px}
+  .btn,.ctl .btn{padding:0 11px}
   .sec{padding-top:88px}
   .hero-r{overflow:hidden;margin-inline:-8px}
   .fanbox{--cw:min(110px,28cqw)}
@@ -188,7 +186,6 @@ body.dragging .drop{opacity:1}
 
 <nav class="wrap ctl" aria-label="Photo controls">
   <div class="ctl-in">
-    <span class="lb">photos</span>
     <div class="seg" role="group" aria-label="Photo source">
       <button class="btn" id="b-goat" aria-pressed="true">goat</button>
       <button class="btn" id="b-cam" aria-pressed="false">take photos <span class="k" aria-hidden="true">◉</span></button>
@@ -196,7 +193,6 @@ body.dragging .drop{opacity:1}
       <input type="file" id="file" accept="image/*" multiple hidden>
     </div>
     <div class="seg"><button class="btn" id="b-tr" aria-pressed="true">treatment on</button></div>
-    <div class="jump" id="jump"></div>
   </div>
 </nav>
 
@@ -556,7 +552,6 @@ function build(){
   const rot=[-19,-9.5,0,9.5,19];
   document.getElementById('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
     return `<a class="card" href="#s-${id}" style="--r:${rot[k]}deg;--z:${k+1}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
-  document.getElementById('jump').innerHTML=ORDER.map(id=>`<a href="#s-${id}" aria-label="${D[id].name}">${D[id].no}</a>`).join('');
   document.getElementById('main').innerHTML=ORDER.map((id,k)=>{const d=D[id];
     return `<section class="sec wrap" id="s-${id}">
 <div class="bar"><span class="no">${d.no}</span><span class="nm">${d.name}</span></div>
