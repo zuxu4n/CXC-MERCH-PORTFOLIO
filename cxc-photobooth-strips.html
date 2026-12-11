@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Photobooth Strips</title>
-<meta name="description" content="Nine photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three photo frames: load your own photos into all of them, then export one for the booth.">
+<meta name="description" content="Nine photobooth strip drafts for CXC W27, 2 × 6 in with three photo frames each.">
+<meta name="author" content="Jason Li">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
 <style>
-/* VOICE   nerdy, playful, print-shop precise: the cxc merch system applied to a photobooth
-   IDEA    a booth console: load three photos once, feed any of the nine strips out of the print slot, export it for the booth
-   PICTURE the strips themselves, live: your own three photos drop into all nine at once
+/* IDEA    a booth console on one screen: the strip feeds out of the print slot, and the photos, the nine strips and the exports sit beside it
+   TEXT    buttons and the strip's name, nothing else
    COLOUR  smoke, grey grid, cxc blue #1B66FF, navy, black
-   TYPE    Atkinson Hyperlegible Mono for labels, Inter Tight 800 for display */
+   TYPE    Atkinson Hyperlegible Mono for buttons, Inter Tight 800 for the strip's name */
 :root{
   --smoke:#F7F7F7;--grey:#E8E8E8;--grid:#DBDBDB;--semi:#CECECE;--mid:#757271;--dark:#333130;--black:#101010;
-  --blue:#1B66FF;--blue-d:#0E49C0;--navy:#082B71;
+  --blue:#1B66FF;--blue-d:#0E49C0;--navy:#082B71;--ink2:#5E5B5A;
   --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;
   --grot:'Alte Haas Grotesk','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);--ink2:#5E5B5A;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:clamp(14px,2vw,30px);        /* page margin */
+  --row:clamp(14px,2.2vh,26px);      /* gap between the rows beside the strip */
+  --mw:58px;                         /* a strip on the line */
+  --sh:clamp(340px,62vh,560px);      /* the strip on the bench */
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+html{-webkit-text-size-adjust:100%}
 body{
   background-color:var(--grey);color:var(--black);font-family:var(--grot);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -31,53 +35,30 @@ body{
   background-size:88px 88px;
 }
 svg.defs{position:absolute;width:0;height:0;overflow:hidden}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{cursor:progress;opacity:.6}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ── top bar ──────────────────────── */
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding-top:16px;padding-bottom:16px;
+/* ── top: back to all merch, and every merch page with this one marked ── */
+.top{display:flex;align-items:center;gap:8px 16px;padding-top:var(--pad);padding-bottom:calc(var(--pad) * .6);
   font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.home{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 12px 0 10px;margin-left:-10px;text-decoration:none;transition:background .15s,color .15s}
-.home svg{width:42px;height:12.25px;fill:currentColor}
+.home{flex:none;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 12px 0 10px;margin-left:-10px;text-decoration:none;transition:background .15s,color .15s}
+.home svg{width:58px;height:17px;fill:currentColor}
 .home:hover{background:var(--black);color:var(--smoke)}
-.here{color:var(--ink2)}
-.sib{margin-left:auto;display:flex;flex-wrap:wrap;gap:2px}
-.sib a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;text-decoration:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
-.sib a:hover{box-shadow:inset 0 0 0 1px var(--black)}
-
-/* ── hero ─────────────────────────── */
-.hero{padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero-r{container-type:inline-size}
-/* the fan is about 4.5 strips wide: size the strips so it never runs past the 24px gutter into the logo */
-.fanbox{position:relative;--cw:min(156px,calc((100cqw + 40px) / 4.5));height:calc(var(--cw) * 3 + 132px)}
-.hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
-.h1{margin-top:36px;font:800 clamp(46px,5.8vw,86px)/.9 var(--grot);letter-spacing:-.045em;max-width:9ch}
-.h1 .tag{display:inline-block;vertical-align:top;margin:.2em 0 0 .25em;padding:6px 8px;background:var(--blue);color:var(--smoke);
-  font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.lede{margin-top:22px;max-width:47ch;font:400 16px/1.75 var(--mono);color:var(--dark)}
+.tabs{position:relative;margin-left:auto;display:flex;gap:2px;min-width:0}
+.tabs>*{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 12px;text-decoration:none;white-space:nowrap}
+.tabs a{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
+.tabs a:hover{box-shadow:inset 0 0 0 1px var(--black)}
+.tabs a:focus-visible{outline-offset:-4px}
+.tabs [aria-current]{background:var(--black);color:var(--smoke)}
 
 /* ── buttons ──────────────────────── */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;background:var(--black);color:var(--smoke);
   font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .15s,color .15s}
 .btn:hover{background:var(--blue)}
-.btn .k{font-family:var(--grot);font-size:16px;letter-spacing:0}
-
-/* ── the fan ──────────────────────── */
-.fan{position:absolute;left:50%;bottom:40px;width:0;height:0}
-.card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 165%;z-index:var(--z);
-  transform:rotate(calc(var(--r) * var(--k,1)));transition:transform .55s var(--ease)}
-.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-44px);z-index:20}
-.card:focus-visible{outline:none}
-.card:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
-.card .strip{box-shadow:0 1px 1px rgba(16,16,16,.14),0 18px 28px -14px rgba(16,16,16,.5)}
-.card .lbl{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);font:400 12px/1 var(--mono);letter-spacing:.06em;
-  background:var(--blue);color:var(--smoke);padding:6px 9px;display:none;white-space:nowrap;pointer-events:none}
-.card:hover .lbl,.card:focus-visible .lbl{display:block}
 
 /* ── a strip: photo windows under an svg frame ── */
 .strip{position:relative;aspect-ratio:1/3;background:#D6D6D6;overflow:hidden;isolation:isolate}
@@ -92,15 +73,10 @@ body.raw .strip .win img{filter:none}
 .strip .win img.dev{animation:dev 1.1s ease-out both}
 @keyframes dev{from{opacity:0}to{opacity:1}}
 
-/* ── photo dock: pinned while you browse ── */
-.dockwrap{position:sticky;top:12px;z-index:30;margin-top:40px;pointer-events:none}
-.dock{pointer-events:auto;display:flex;align-items:center;gap:6px 12px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;
-  padding:6px;background:var(--smoke);box-shadow:0 0 0 1px rgba(16,16,16,.1),0 18px 34px -20px rgba(16,16,16,.6)}
-.dock::-webkit-scrollbar{display:none}
-.dock .lb{flex:none;padding:0 4px 0 10px;font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+/* ── photos ───────────────────────── */
+.dock{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px;background:var(--smoke);box-shadow:0 0 0 1px var(--semi)}
 .slots{flex:none;display:flex;gap:4px}
 .slot{position:relative;flex:none;width:62px;height:46px;background:#C9C9C9 center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(16,16,16,.12)}
-.slot>span{position:absolute;left:0;top:0;padding:3px 4px;background:var(--black);color:var(--smoke);font:400 9.5px/1 var(--mono);letter-spacing:.06em}
 .slot::after{content:"↑";position:absolute;inset:0;display:grid;place-items:center;background:rgba(27,102,255,.85);color:var(--smoke);
   font:800 20px/1 var(--grot);opacity:0;transition:opacity .15s}
 .slot:hover::after,.slot.over::after,.slot:focus-visible::after{opacity:1}
@@ -111,7 +87,7 @@ body.raw .strip .win img{filter:none}
 .chip[aria-pressed=true]{background:var(--blue)}
 .chip[aria-pressed=true]:hover{background:var(--blue-d)}
 .chip .k{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.switch{flex:none;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 12px 0 8px;cursor:pointer;user-select:none;
+.switch{flex:none;margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 12px 0 8px;cursor:pointer;user-select:none;
   font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .switch input{position:absolute;opacity:0;width:1px;height:1px}
 .switch .sw{flex:none;position:relative;width:36px;height:20px;background:var(--semi);transition:background .15s}
@@ -120,101 +96,53 @@ body.raw .strip .win img{filter:none}
 .switch input:checked+.sw::after{transform:translateX(16px)}
 .switch input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:3px}
 
-/* ── the viewer: print slot on the left, the line of strips and the details on the right ── */
-.viewer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:start;margin-top:28px}
-.bench{--sh:clamp(420px,calc(100vh - 230px),860px);position:sticky;top:84px;display:grid;justify-items:center;touch-action:pan-y;
-  padding:0 clamp(22px,3vw,44px) 18px;background-color:var(--smoke);box-shadow:0 0 0 1px var(--semi);
-  background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.035) 1px,transparent 1px);background-size:22px 22px}
-/* the print slot: strips feed out of it, bottom edge first */
-.slotbar{position:relative;z-index:2;width:calc(var(--sh) / 3 + 30px);height:18px;margin-top:26px;background:var(--black);
-  box-shadow:0 8px 12px -6px rgba(16,16,16,.55)}
-.slotbar::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:3px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.14)}
-.slotbar span{position:absolute;left:9px;top:3px;font:400 7.5px/1 var(--mono);letter-spacing:.16em;color:#8C8988}
-.feed{position:relative;width:calc(var(--sh) / 3);height:var(--sh);clip-path:inset(0 -60px -60px -60px)}
-.feed .strip{position:absolute;inset:0;cursor:crosshair;box-shadow:0 1px 1px rgba(16,16,16,.12),0 30px 46px -22px rgba(16,16,16,.5)}
-.feed .strip.in{animation:feed 1.05s var(--ease) both}
-@keyframes feed{from{transform:translateY(-101%)}to{transform:none}}
-.bnav{display:flex;align-items:center;gap:6px;margin-top:22px}
-.arw{width:46px;height:46px;display:grid;place-items:center;background:var(--black);color:var(--smoke);font:800 20px/1 var(--grot);transition:background .15s}
-.arw:hover{background:var(--blue)}
-.count{min-width:92px;text-align:center;font:400 13px/1 var(--mono);letter-spacing:.12em}
-.hint{margin-top:12px;font:400 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-/* the loupe: 2.6× of whatever is under the pointer */
-.loupe{position:absolute;left:0;top:0;z-index:6;width:220px;height:220px;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--ease)}
-.loupe.on{opacity:1;transform:none}
-.lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#D6D6D6;box-shadow:0 0 0 2px var(--black),0 0 0 7px rgba(247,247,247,.85),0 26px 40px -16px rgba(16,16,16,.65)}
-.lens .strip{position:absolute;left:0;top:0;transform-origin:0 0}
-.lrd{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);padding:4px 7px;background:var(--black);color:var(--smoke);
-  font:400 10px/1 var(--mono);letter-spacing:.08em;white-space:nowrap}
-
-.side{display:grid;gap:34px;min-width:0}
-/* the line: nine strips hanging from a wire, one clip each */
-.line{position:relative;display:flex;gap:12px;padding:24px 4px 30px;overflow-x:auto;scrollbar-width:thin;
+/* ── the nine strips, hanging from a wire, one clip each ── */
+.line{position:relative;display:flex;justify-content:space-between;gap:12px;padding:24px 4px 30px;overflow-x:auto;scrollbar-width:thin;
   background:linear-gradient(var(--black),var(--black)) 0 13px/100% 2px no-repeat local}
-.mini{position:relative;flex:none;width:58px;display:grid;justify-items:center;gap:12px;transform-origin:50% -12px;transition:transform .45s var(--ease)}
+.mini{position:relative;flex:none;width:var(--mw);display:grid;justify-items:center;transform-origin:50% -12px;transition:transform .45s var(--ease)}
+.mini::before{content:"";position:absolute;z-index:2;left:50%;top:-23px;width:10px;height:10px;margin-left:-5px;border:1.5px solid var(--black);border-bottom:0;border-radius:4px 4px 0 0}
 .mini .strip{width:100%;box-shadow:0 1px 1px rgba(16,16,16,.14),0 10px 16px -10px rgba(16,16,16,.55);transition:transform .35s var(--ease)}
 .mini .clip{position:absolute;z-index:2;left:50%;top:-15px;width:18px;height:12px;margin-left:-9px;background:var(--black);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
-.mini::before{content:"";position:absolute;z-index:2;left:50%;top:-23px;width:10px;height:10px;margin-left:-5px;border:1.5px solid var(--black);border-bottom:0;border-radius:4px 4px 0 0}
-.mini[aria-selected=true]::before{border-color:var(--blue)}
-.mini .no{font:400 11px/1 var(--mono);letter-spacing:.08em;color:var(--ink2);transition:transform .35s var(--ease)}
 .mini:hover{transform:rotate(-3deg)}
 .mini:focus-visible{outline:none}
 .mini:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
 .mini[aria-selected=true] .strip{transform:translateY(6px);outline:2px solid var(--blue);outline-offset:3px}
 .mini[aria-selected=true] .clip{background:var(--blue)}
-.mini[aria-selected=true] .no{color:var(--black);font-weight:700;transform:translateY(6px)}
+.mini[aria-selected=true]::before{border-color:var(--blue)}
 
-.detail{position:relative;isolation:isolate;display:grid;gap:22px;align-content:start}
-.d-no{position:absolute;z-index:-1;right:-4px;top:-26px;font:800 clamp(120px,13vw,200px)/.8 var(--grot);letter-spacing:-.06em;
-  color:transparent;-webkit-text-stroke:1.5px rgba(16,16,16,.14);pointer-events:none;user-select:none}
-.d-kick{font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--blue-d)}
-.d-name{font:800 clamp(40px,4.6vw,66px)/.95 var(--grot);letter-spacing:-.04em;overflow-wrap:anywhere}
-.desc{font:400 16px/1.75 var(--mono);color:var(--dark);letter-spacing:.004em;max-width:54ch}
-.spec{display:grid;border-top:1px solid var(--semi)}
-.spec>div{display:grid;grid-template-columns:148px minmax(0,1fr);gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--semi);font:400 13.5px/1.5 var(--mono)}
-.spec dt{padding-top:2px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.spec dd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.swatch{width:24px;height:24px;box-shadow:inset 0 0 0 1px rgba(16,16,16,.16)}
-.hex{font-size:11.5px;letter-spacing:.04em;color:var(--ink2)}
-.spec em{font-style:normal;color:var(--blue-d)}
-.exports{display:grid;gap:6px}
-.exp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 18px;padding:15px 20px;text-align:left;background:var(--black);color:var(--smoke);transition:background .15s}
-.exp b{font:800 21px/1.05 var(--grot);letter-spacing:-.015em}
-.exp span{grid-column:1;font:400 11.5px/1.45 var(--mono);letter-spacing:.05em;color:#B9B6B5;transition:color .15s}
-.exp i{grid-column:2;grid-row:1/3;font:800 24px/1 var(--grot);font-style:normal}
+/* ── the bench: the strip feeds out of the print slot ── */
+.bench{position:relative;align-self:start;display:grid;justify-items:center;touch-action:pan-y;
+  padding:0 clamp(18px,2.4vw,40px) 18px;background-color:var(--smoke);box-shadow:0 0 0 1px var(--semi);
+  background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.035) 1px,transparent 1px);background-size:22px 22px}
+.slotbar{position:relative;z-index:2;width:calc(var(--sh) / 3 + 30px);height:18px;margin-top:22px;background:var(--black);
+  box-shadow:0 8px 12px -6px rgba(16,16,16,.55)}
+.slotbar::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:3px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.14)}
+.feed{position:relative;width:calc(var(--sh) / 3);height:var(--sh);clip-path:inset(0 -60px -60px -60px)}
+.feed .strip{position:absolute;inset:0;cursor:crosshair;box-shadow:0 1px 1px rgba(16,16,16,.12),0 30px 46px -22px rgba(16,16,16,.5)}
+.feed .strip.in{animation:feed 1.05s var(--ease) both}
+@keyframes feed{from{transform:translateY(-101%)}to{transform:none}}
+.bnav{display:flex;gap:6px;margin-top:18px}
+.arw{width:46px;height:46px;display:grid;place-items:center;background:var(--black);color:var(--smoke);font:800 20px/1 var(--grot);transition:background .15s}
+.arw:hover{background:var(--blue)}
+/* the loupe: 2.6× of whatever is under the pointer */
+.loupe{position:absolute;left:0;top:0;z-index:6;width:220px;height:220px;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--ease)}
+.loupe.on{opacity:1;transform:none}
+.lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#D6D6D6;box-shadow:0 0 0 2px var(--black),0 0 0 7px rgba(247,247,247,.85),0 26px 40px -16px rgba(16,16,16,.65)}
+.lens .strip{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* ── the strip's name and what you can take away ── */
+.detail{display:grid;gap:clamp(12px,1.8vh,18px);align-content:end;min-width:0;container-type:inline-size}
+.d-name{font:800 clamp(34px,min(8cqi,9vh),112px)/.92 var(--grot);letter-spacing:-.045em;overflow-wrap:anywhere}
+.exports{display:flex;flex-wrap:wrap;gap:6px}
+.exp{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:0 18px;background:var(--black);color:var(--smoke);
+  transition:background .15s,color .15s}
+.exp b{font:800 20px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
+.exp i{font:800 20px/1 var(--grot);font-style:normal}
 .exp:hover{background:var(--blue)}
-.exp:hover span{color:var(--smoke)}
 .exp.pri{background:var(--blue)}
-.exp.pri span{color:var(--smoke)}
 .exp.pri:hover{background:var(--blue-d)}
-.allzip{justify-self:start;font:400 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--dark);text-decoration:underline;text-underline-offset:4px;padding:4px 0}
-.allzip:hover{color:var(--blue)}
-.pn{display:flex;justify-content:space-between;gap:16px;padding-top:16px;border-top:2px solid var(--black);font:400 12px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.pn a{text-decoration:none;max-width:48%}
-.pn a:last-child{text-align:right}
-.pn a:hover{color:var(--blue)}
-
-/* ── at the booth ─────────────────── */
-.how{margin-top:clamp(88px,10vw,140px);background:var(--blue);color:var(--smoke)}
-.how-in{display:grid;gap:44px;padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,72px)}
-.how-h{font:800 clamp(44px,6vw,92px)/.9 var(--grot);letter-spacing:-.045em}
-.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none}
-.how-steps li{display:grid;gap:12px;align-content:start;padding-top:16px;border-top:2px solid var(--smoke)}
-.how-steps b{font:800 54px/1 var(--grot);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px var(--smoke)}
-.how-steps h3{font:800 26px/1.05 var(--grot);letter-spacing:-.02em}
-.how-steps p{font:400 14px/1.7 var(--mono);color:var(--smoke);max-width:40ch}
-.how-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:22px;border-top:1px solid rgba(247,247,247,.45)}
-.specs{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.btn.zip{background:var(--smoke);color:var(--blue)}
-.btn.zip:hover{background:var(--black);color:var(--smoke)}
-
-/* ── footer ───────────────────────── */
-.foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:56px;padding-bottom:44px}
-.foot-logo{width:min(100%,300px);aspect-ratio:559/163;fill:var(--dark)}
-.foot-r{display:grid;gap:12px;justify-items:end;font:400 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}
-.foot-nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;background:var(--black);color:var(--smoke);text-decoration:none;transition:background .15s}
-.foot-nav a:hover{background:var(--blue)}
+.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.exp.ghost:hover{background:var(--black);color:var(--smoke)}
 
 /* ── camera booth ─────────────────── */
 .booth{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(16,16,16,.95)}
@@ -233,10 +161,9 @@ body.raw .strip .win img{filter:none}
 .fl.go{animation:flash .55s ease-out}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.shot{aspect-ratio:4/3;background:#1C1B1B center/cover no-repeat;border:1px solid #333;position:relative}
-.shot span{position:absolute;left:6px;top:6px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--smoke);background:var(--black);padding:4px 6px}
-.booth-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--smoke);font:400 12.5px/1.5 var(--mono);letter-spacing:.03em}
-.booth-ft .btn{background:#262524}
+.shot{aspect-ratio:4/3;background:#1C1B1B center/cover no-repeat;border:1px solid #333}
+.booth-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--smoke);font:400 12.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.booth-ft .btn{margin-left:auto;background:#262524}
 .booth-ft .btn:hover{background:var(--blue)}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
@@ -247,43 +174,62 @@ body.raw .strip .win img{filter:none}
 body.dragging .drop{opacity:1}
 .loading .strip>svg{opacity:0}
 
-@media (max-width:1060px){
-  .viewer{grid-template-columns:minmax(0,1fr)}
-  .bench{position:relative;top:auto;--sh:clamp(360px,64vh,640px);order:2}
-  .side{display:contents}
-  .line{order:1}
-  .detail{order:3}
+/* ── layouts ──────────────────────── */
+.viewer{display:grid;row-gap:var(--row);padding-bottom:var(--pad)}
+.dock{grid-area:dock}.line{grid-area:line}.bench{grid-area:bench}.detail{grid-area:detail}
+
+/* desktop, and any screen wider than a phone but short: one screen. the strip takes the height, everything else sits beside it */
+@media (min-width:900px),(min-width:621px) and (max-height:699px){
+  :root{--sh:clamp(340px,calc(100vh - 2.6 * var(--pad) - 162px),920px)}
+  @supports (height:100dvh){:root{--sh:clamp(340px,calc(100dvh - 2.6 * var(--pad) - 162px),920px)}}
+  .viewer{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;
+    grid-template-areas:"bench dock" "bench line" "bench detail";column-gap:clamp(24px,3.6vw,64px)}
+  .line{container-type:inline-size}
+  /* as wide as the line allows, but short enough that the name and the exports still fit under it */
+  .mini{width:clamp(48px,min(calc((100cqi - 96px) / 9),calc(29vh - .87 * var(--pad) - 78px)),104px)}
 }
-@media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .how-steps{grid-template-columns:minmax(0,1fr)}
+/* tablets standing up: photos and the nine strips on top, the strip and its exports side by side below */
+@media (min-width:621px) and (max-width:899px) and (min-height:700px){
+  :root{--mw:clamp(48px,calc((100vw - 2 * var(--pad) - 104px) / 9),84px);
+    --sh:clamp(340px,calc(100vh - 2.6 * var(--pad) - 2 * var(--row) - 3 * var(--mw) - 274px),640px)}
+  @supports (height:100dvh){:root{--sh:clamp(340px,calc(100dvh - 2.6 * var(--pad) - 2 * var(--row) - 3 * var(--mw) - 274px),640px)}}
+  .viewer{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"dock dock" "line line" "bench detail";column-gap:clamp(20px,3vw,32px)}
+  .line{container-type:inline-size}
+  .mini{width:clamp(48px,calc((100cqi - 96px) / 9),84px)}
 }
+/* phones: one column, and the page tabs scroll sideways */
 @media (max-width:620px){
-  /* phones: the dock wraps so every control shows, and stays put instead of covering the strip */
-  .dockwrap{position:static;margin-top:28px}
-  .dock{flex-wrap:wrap;width:auto;overflow:visible}
-  .dock .lb{display:none}
-  .switch{margin-left:auto;order:1}
+  .viewer{grid-template-areas:"dock" "line" "bench" "detail";row-gap:16px}
+  .home{gap:9px;padding:0 9px;margin-left:-9px}
+  .home svg{width:44px;height:12.8px}
+  .tabs{overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);
+    /* a cut tab fades out at the edge it is cut by */
+    --fl:32px;--fr:32px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
+  .tabs.start{--fl:0px}
+  .tabs.end{--fr:0px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs>*{padding:0 10px}
+  .switch{order:1}
   .chips{order:2;flex:1 1 100%}
   .chip{flex:1;justify-content:center;padding:0 8px}
+  .exports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exp{gap:10px;padding:0 12px}
+  .exp b,.exp i{font-size:17px}
 }
 @media (max-width:520px){
-  .top .here{display:none}
-  .sib{margin-left:-12px;width:100%}
   .slot{width:52px;height:39px}
   .chip,.switch{min-height:40px;padding:0 11px}
-  .hero-r{overflow:hidden;margin-inline:-8px}
-  .fanbox{--cw:min(110px,28cqw)}
-  .card{--k:.75}
-  .spec>div{grid-template-columns:minmax(0,1fr)}
-  .exp{padding:13px 16px}
-  .foot-r{justify-items:start}
-  .foot-nav{justify-content:flex-start}
+  .exp{min-height:50px}
 }
-@media (hover:none){.hint .mag{display:none}.loupe{display:none}}
+@media (max-width:360px){
+  .home .ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .slot{width:44px;height:33px}
+  .exp b,.exp i{font-size:16px}
+}
+@media (hover:none){.loupe{display:none}}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .card,.toast,.mini,.mini .strip{transition:none}
+  .toast,.mini,.mini .strip{transition:none}
   .fl.go,.feed .strip.in,.strip .win img.dev{animation:none}
 }
 </style>
@@ -310,96 +256,61 @@ body.dragging .drop{opacity:1}
 </svg>
 
 <header class="top wrap">
-  <a class="home" href="index.html"><svg viewBox="0 0 559 163" aria-hidden="true"><use href="#cxc"/></svg>All merch</a>
-  <span class="here" aria-current="page">/ Photobooth strips</span>
-  <nav class="sib" id="sib" aria-label="Other merch pages">
+  <a class="home" href="index.html"><svg viewBox="0 0 559 163" aria-hidden="true"><use href="#cxc"/></svg><span class="ht">All merch</span></a>
+  <nav class="tabs" id="tabs" aria-label="Merch pages">
     <a href="cxc-microfiber-cloths.html">Microfiber cloths</a>
     <a href="cxc-goat-ribbons.html">Goat ribbons</a>
+    <span aria-current="page">Photobooth strips</span>
   </nav>
 </header>
 
-<section class="hero wrap" aria-labelledby="h1">
-  <div class="hero-l">
-    <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <h1 class="h1" id="h1">Photobooth strips<span class="tag" id="tag">9 drafts</span></h1>
-    <p class="lede">Drafts for the W27 booth, 2 × 6 in, each one a data-science artifact in disguise. Add three photos and they land in every strip. Pick one, look closer, then export it for the booth.</p>
-  </div>
-  <div class="hero-r"><div class="fanbox"><div class="fan" id="fan"></div></div></div>
-</section>
-
-<div class="dockwrap wrap">
+<main class="wrap viewer" id="viewer">
+  <h1 class="vh">CXC photobooth strips</h1>
   <div class="dock" role="group" aria-label="Photos in the strips">
-    <span class="lb" aria-hidden="true">Photos</span>
     <div class="slots" id="slots">
-      <button class="slot" data-i="0" title="Replace photo 1 (or drop an image here)"><span>01</span><b class="vh">Replace photo 1</b></button>
-      <button class="slot" data-i="1" title="Replace photo 2 (or drop an image here)"><span>02</span><b class="vh">Replace photo 2</b></button>
-      <button class="slot" data-i="2" title="Replace photo 3 (or drop an image here)"><span>03</span><b class="vh">Replace photo 3</b></button>
+      <button class="slot" data-i="0" title="Replace photo 1"><b class="vh">Replace photo 1</b></button>
+      <button class="slot" data-i="1" title="Replace photo 2"><b class="vh">Replace photo 2</b></button>
+      <button class="slot" data-i="2" title="Replace photo 3"><b class="vh">Replace photo 3</b></button>
     </div>
     <div class="chips">
-      <button class="chip" id="b-up" aria-pressed="false" title="Choose up to three photos">Upload <span class="k" aria-hidden="true">↑</span></button>
-      <button class="chip" id="b-cam" aria-pressed="false" title="Take three photos with your camera">Camera <span class="k" aria-hidden="true">◉</span></button>
-      <button class="chip" id="b-goat" aria-pressed="true" title="Go back to the goat plush stand-ins">Goats</button>
+      <button class="chip" id="b-up" aria-pressed="false">Upload <span class="k" aria-hidden="true">↑</span></button>
+      <button class="chip" id="b-cam" aria-pressed="false">Camera <span class="k" aria-hidden="true">◉</span></button>
+      <button class="chip" id="b-goat" aria-pressed="true" title="Goat stand-ins">Goats</button>
     </div>
-    <label class="switch" title="Some strips print their photos in black and white or duotone. Turn this off to see your photos as they are."><input type="checkbox" id="b-tr" checked><span class="sw" aria-hidden="true"></span>Treatments</label>
+    <label class="switch" title="Black and white or duotone, as each strip prints"><input type="checkbox" id="b-tr" checked><span class="sw" aria-hidden="true"></span>Filters</label>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <input type="file" id="file1" accept="image/*" hidden>
   </div>
-</div>
-
-<main class="wrap viewer" id="viewer">
-  <h2 class="vh">The strips</h2>
+  <div class="line" id="line" role="tablist" aria-label="Strips"></div>
   <div class="bench" id="bench">
-    <div class="slotbar" aria-hidden="true"><span>CXC · W27 · 2×6</span></div>
+    <div class="slotbar" aria-hidden="true"></div>
     <div class="feed" id="feed"></div>
-    <div class="loupe" id="loupe" aria-hidden="true"><div class="lens" id="lens"></div><span class="lrd" id="lrd"></span></div>
+    <div class="loupe" id="loupe" aria-hidden="true"><div class="lens" id="lens"></div></div>
     <div class="bnav">
       <button class="arw" id="b-prev" aria-label="Previous strip">←</button>
-      <span class="count" id="count" aria-live="polite">01 / 09</span>
       <button class="arw" id="b-next" aria-label="Next strip">→</button>
+      <span class="vh" id="live" aria-live="polite"></span>
     </div>
-    <p class="hint"><span class="mag">hover to magnify · </span>← → to flip</p>
   </div>
-  <div class="side">
-    <div class="line" id="line" role="tablist" aria-label="Choose a strip"></div>
-    <article class="detail" id="detail" role="tabpanel" aria-labelledby="d-name"></article>
+  <div class="detail" id="detail" role="tabpanel" aria-labelledby="d-name">
+    <h2 class="d-name" id="d-name"></h2>
+    <div class="exports" id="exports">
+      <button class="exp pri" data-x="overlay" title="1200 × 3600 PNG with see-through frames, for the booth software"><b>Overlay</b><i aria-hidden="true">↓</i></button>
+      <button class="exp" data-x="strip" title="1200 × 3600 PNG with your photos in it"><b>Mockup</b><i aria-hidden="true">↓</i></button>
+      <button class="exp" data-x="json" title="Copy the frame positions as JSON"><b>Frames</b><i aria-hidden="true">⧉</i></button>
+      <button class="exp ghost" data-x="zip" title="Every strip's overlay and frames.json in one ZIP"><b>All overlays</b><i aria-hidden="true">↓</i></button>
+    </div>
   </div>
 </main>
 
-<section class="how" aria-labelledby="how-h">
-  <div class="wrap how-in">
-    <h2 class="how-h" id="how-h">At the booth</h2>
-    <ol class="how-steps">
-      <li><b>01</b><h3>Pick a strip</h3><p>flip through the strips above with your own photos in them. hover a strip to check the small print.</p></li>
-      <li><b>02</b><h3>Export its overlay</h3><p>a 1200 × 3600 png, so 2 × 6 in at 600 dpi. the three frames are see-through, and the booth's photos show through them.</p></li>
-      <li><b>03</b><h3>Load it into the booth</h3><p>set the png as the booth software's strip template. the frame json gives each frame's x, y, width and height on a 600 × 1800 grid, which is 300 dpi.</p></li>
-    </ol>
-    <div class="how-ft">
-      <ul class="specs"><li>2 × 6 in</li><li>1200 × 3600 px</li><li>600 dpi</li><li>see-through frames</li><li>3 frames a strip</li></ul>
-      <button class="btn zip" id="b-zip">Every overlay, one zip <span class="k" aria-hidden="true">↓</span></button>
-    </div>
-  </div>
-</section>
-
-<footer class="foot wrap">
-  <svg class="foot-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-  <div class="foot-r">
-    <p>CXC W27 · Feb 6–8, 2027 · STC, Waterloo</p>
-    <nav class="foot-nav" id="foot-nav" aria-label="Merch pages">
-      <a href="index.html">All merch</a>
-      <a href="cxc-microfiber-cloths.html">Microfiber cloths</a>
-      <a href="cxc-goat-ribbons.html">Goat ribbons</a>
-    </nav>
-  </div>
-</footer>
-
-<div class="booth" id="booth" hidden role="dialog" aria-modal="true" aria-label="Photobooth camera">
+<div class="booth" id="booth" hidden role="dialog" aria-modal="true" aria-label="Camera">
   <div class="booth-in">
     <div class="cam"><video id="vid" playsinline muted></video><div class="cd" id="cd"></div><div class="fl" id="fl"></div></div>
-    <div class="shots" id="shots"><div class="shot"><span>01</span></div><div class="shot"><span>02</span></div><div class="shot"><span>03</span></div></div>
-    <div class="booth-ft"><span id="bmsg">look at the camera. three shots, three seconds each.</span><button class="btn" id="b-x">cancel</button></div>
+    <div class="shots" id="shots"><div class="shot"></div><div class="shot"></div><div class="shot"></div></div>
+    <div class="booth-ft"><span id="bmsg" role="status"></span><button class="btn" id="b-x">Cancel</button></div>
   </div>
 </div>
-<div class="drop" aria-hidden="true"><span>Drop up to three photos</span></div>
+<div class="drop" aria-hidden="true"><span>Drop photos</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="pages.js"></script>
@@ -1231,52 +1142,27 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N=ORDER.length;
 const BY_SLUG=Object.fromEntries(ORDER.map(id=>[D[id].slug,id]));
-const TREAT={none:'full colour',bw:'black and white',duo:'duotone: navy, blue and smoke'};
+const HERE='cxc-photobooth-strips.html';
 let CUR=null;
 
 function build(){
-  // the fan spans ±21°, with the middle strip on top and the rest stacked down to the edges
-  const mid=(N-1)/2,step=21/mid;
-  $('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
-    return `<a class="card" href="#${d.slug}" data-go="${id}" style="--r:${(k-mid)*step}deg;--z:${N-Math.abs(k-mid)}" aria-label="${d.no} ${esc(d.name)}"><span class="lbl">${d.no} ${esc(d.name)}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
-  $('line').innerHTML=ORDER.map(id=>{const d=D[id];
-    return `<button class="mini" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" aria-controls="detail" tabindex="-1"><span class="clip" aria-hidden="true"></span><div class="strip" data-d="${id}"></div><span class="no" aria-hidden="true">${d.no}</span><span class="vh">${d.no} ${esc(d.name)}</span></button>`}).join('');
-  $('tag').textContent=`${N} drafts`;
+  $('line').innerHTML=ORDER.map(id=>`<button class="mini" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" aria-controls="detail" tabindex="-1"><span class="clip" aria-hidden="true"></span><div class="strip" data-d="${id}"></div><span class="vh">${esc(D[id].name)}</span></button>`).join('');
 }
-// the other merch pages, from pages.js
+// every merch page, from pages.js, with this one marked
 function pages(){
-  const P=Array.isArray(window.CXC_PAGES)?window.CXC_PAGES:null;if(!P)return;
-  const others=P.filter(p=>p&&p.href&&p.href!=='cxc-photobooth-strips.html'),a=p=>`<a href="${esc(p.href)}">${esc(p.title||p.href)}</a>`;
-  $('sib').innerHTML=others.map(a).join('');
-  $('foot-nav').innerHTML='<a href="index.html">All merch</a>'+others.map(a).join('');
+  const P=Array.isArray(window.CXC_PAGES)?window.CXC_PAGES.filter(p=>p&&p.href):[];if(!P.length)return;
+  $('tabs').innerHTML=P.map(p=>p.href===HERE?`<span aria-current="page">${esc(p.title||p.href)}</span>`:`<a href="${esc(p.href)}">${esc(p.title||p.href)}</a>`).join('');
 }
+// on a phone the page tabs scroll sideways: start with this page's tab in view
+function showTab(){
+  const t=$('tabs'),c=t.querySelector('[aria-current]');
+  if(c&&t.scrollWidth>t.clientWidth)t.scrollLeft=Math.max(0,c.offsetLeft+c.offsetWidth-t.clientWidth+parseFloat(getComputedStyle(t).paddingRight||0));
+  edges();
+}
+function edges(){const t=$('tabs');t.classList.toggle('start',t.scrollLeft<2);t.classList.toggle('end',t.scrollLeft>t.scrollWidth-t.clientWidth-2)}
 
 /* ───────────── the selected strip ───────────── */
-const treatText=d=>TREAT[d.treat]+(d.treat!=='none'&&document.body.classList.contains('raw')?' <em>(treatments are off, so you see the raw photos)</em>':'');
-function frameText(d){
-  const s=d.win.map(([,,w,h])=>`${w*2} × ${h*2}`);
-  return `${d.win.length} frames, `+(s.every(v=>v===s[0])?`${s[0]} px each`:s.join(', ')+' px')+(d.rx?`, corners rounded ${d.rx*2} px`:', square corners');
-}
-function renderDetail(id){
-  const d=D[id],k=ORDER.indexOf(id),P=ORDER[(k+N-1)%N],Q=ORDER[(k+1)%N];
-  $('detail').innerHTML=`<span class="d-no" aria-hidden="true">${d.no}</span>
-<p class="d-kick">Strip ${d.no} of ${pad(N)}</p>
-<h3 class="d-name" id="d-name" tabindex="-1">${esc(d.name)}</h3>
-<p class="desc">${d.desc}</p>
-<dl class="spec">
-  <div><dt>Photos print in</dt><dd id="d-tr">${treatText(d)}</dd></div>
-  <div><dt>Frames</dt><dd>${frameText(d)}</dd></div>
-  <div><dt>Palette</dt><dd>${d.pal.map(c=>`<span class="swatch" style="background:${c}" title="${c}"></span>`).join('')}<span class="hex">${d.pal.join(' · ')}</span></dd></div>
-</dl>
-<div class="exports">
-  <button class="exp pri" data-x="overlay" data-d="${id}"><b>Booth overlay</b><span>png · 1200 × 3600 · see-through frames, for the booth software</span><i aria-hidden="true">↓</i></button>
-  <button class="exp" data-x="strip" data-d="${id}"><b>Strip with these photos</b><span>png · 1200 × 3600 · what the print will look like</span><i aria-hidden="true">↓</i></button>
-  <button class="exp" data-x="json" data-d="${id}"><b>Frame positions</b><span>json · copied to your clipboard</span><i aria-hidden="true">⧉</i></button>
-</div>
-<button class="allzip" data-x="zip">or get every strip's overlay in one zip</button>
-<nav class="pn" aria-label="Neighbouring strips"><a href="#${D[P].slug}" data-go="${P}">← ${D[P].no} ${esc(D[P].name)}</a><a href="#${D[Q].slug}" data-go="${Q}">${D[Q].no} ${esc(D[Q].name)} →</a></nav>`;
-}
-function select(id,{feed=true,hash=true}={}){
+function select(id,{feed=true,hash=true,say=false}={}){
   if(!D[id])return;const d=D[id];
   if(id!==CUR){
     CUR=id;
@@ -1284,15 +1170,15 @@ function select(id,{feed=true,hash=true}={}){
     const el=document.createElement('div');el.className='strip';el.dataset.d=id;mount(el);
     if(feed&&!RM)el.classList.add('in');
     $('feed').replaceChildren(el);LP=null;$('lens').replaceChildren();$('loupe').classList.remove('on');
-    renderDetail(id);
+    $('d-name').textContent=d.name;
+    if(say)$('live').textContent=d.name;
   }
   document.querySelectorAll('.mini').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
-  $('count').textContent=`${d.no} / ${pad(N)}`;
   if(hash)history.replaceState(null,'','#'+d.slug);
   const m=$('tab-'+id),ln=$('line');
-  if(m&&ln.scrollWidth>ln.clientWidth)ln.scrollTo({left:m.offsetLeft-(ln.clientWidth-m.offsetWidth)/2,behavior:RM?'auto':'smooth'});
+  if(m&&ln.scrollWidth>ln.clientWidth)ln.scrollTo({left:m.offsetLeft-(ln.clientWidth-m.offsetWidth)/2,behavior:RM||!feed?'auto':'smooth'});
 }
-const stepBy=n=>select(ORDER[(ORDER.indexOf(CUR)+n+N)%N]);
+const stepBy=n=>select(ORDER[(ORDER.indexOf(CUR)+n+N)%N],{say:true});
 function idFromHash(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return null;
   if(BY_SLUG[h])return BY_SLUG[h];if(D[h])return h;
@@ -1314,7 +1200,6 @@ function loupe(e){
   LP.el.style.transform=`translate(${RAD-x*K}px,${RAD-y*K}px)`;
   const b=$('bench').getBoundingClientRect();
   L.style.left=(e.clientX-b.left-RAD)+'px';L.style.top=(e.clientY-b.top-RAD)+'px';
-  $('lrd').textContent=`x ${Math.round(x/r.width*600)} · y ${Math.round(y/r.height*1800)}`;
   L.classList.add('on');
 }
 
@@ -1357,7 +1242,7 @@ async function goatShots(){
   });
 }
 
-/* ───────────── camera booth ───────────── */
+/* ───────────── camera booth: a countdown, a flash, three shots ───────────── */
 let stream=null,abort=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('vid').srcObject=null}
@@ -1365,12 +1250,11 @@ function closeBooth(){abort=true;stopCam();$('booth').hidden=true;$('cd').textCo
 async function runBooth(){
   abort=false;$('booth').hidden=false;$('b-x').focus();
   const shots=[...document.querySelectorAll('.shot')];shots.forEach(s=>s.style.backgroundImage='');
-  $('bmsg').textContent='asking for the camera…';
+  $('bmsg').textContent='';
   try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:960},facingMode:'user'},audio:false})}
-  catch(e){$('bmsg').textContent='camera blocked or missing. use upload instead, or allow the camera and try again.';return}
+  catch(e){$('bmsg').textContent='No camera access';return}
   if(abort){stopCam();return}
   const v=$('vid');v.srcObject=stream;try{await v.play()}catch(e){}
-  $('bmsg').textContent='look at the camera. three shots, three seconds each.';
   await wait(700);
   const out=[];
   for(let i=0;i<3;i++){
@@ -1380,10 +1264,9 @@ async function runBooth(){
     const vw=v.videoWidth,vh=v.videoHeight,a=4/3;let sw=vw,sh=vh;if(vw/vh>a)sw=vh*a;else sh=vw/a;
     const cv=canvas(1200,900),x=cv.getContext('2d');x.translate(1200,0);x.scale(-1,1);x.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,1200,900);
     const url=cv.toDataURL('image/jpeg',.92);out.push(url);shots[i].style.backgroundImage=`url("${url}")`;
-    $('bmsg').textContent=i<2?`got ${i+1} of 3.`:'nice. dropping them into the strips…';
     await wait(i<2?900:700);
   }
-  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;$('b-cam').focus();toast('three photos loaded into every strip');
+  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;$('b-cam').focus();
 }
 
 /* ───────────── export ───────────── */
@@ -1427,14 +1310,14 @@ async function renderPNG(id,mode){
   return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('no blob')),'image/png'));
 }
 async function exportPNG(id,mode){
-  const d=D[id],name=`cxc-w27-strip-${d.no}-${d.slug}-${mode}.png`;
-  toast('rendering '+(mode==='strip'?'strip':'overlay')+'…');
-  try{save(await renderPNG(id,mode),name);toast('saved '+name)}catch(e){toast('export failed in this browser')}
+  const d=D[id],name=`cxc-w27-strip-${d.no}-${d.slug}-${mode==='strip'?'mockup':mode}.png`;
+  toast('Rendering…');
+  try{save(await renderPNG(id,mode),name);toast('Saved')}catch(e){toast('Export failed')}
 }
 const frameData=id=>{const d=D[id];return {strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx,treatment:d.treat}};
 async function copyJSON(id){
   const j=JSON.stringify(frameData(id));
-  try{await navigator.clipboard.writeText(j);toast('frame json copied')}catch(e){toast(j)}
+  try{await navigator.clipboard.writeText(j);toast('Copied')}catch(e){toast(j)}
 }
 // every overlay plus frames.json in one zip (stored, since png is already compressed)
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -1454,28 +1337,28 @@ function zipBlob(files){
 }
 let ZIPPING=false;
 async function zipAll(){
-  if(ZIPPING)return;ZIPPING=true;const btns=()=>document.querySelectorAll('#b-zip,.allzip');btns().forEach(b=>b.disabled=true);
+  if(ZIPPING)return;ZIPPING=true;const btns=document.querySelectorAll('[data-x="zip"]');btns.forEach(b=>b.disabled=true);
   try{
     const files=[];
-    for(let k=0;k<N;k++){const id=ORDER[k],d=D[id];toast(`rendering overlay ${k+1} of ${N}…`);
+    for(let k=0;k<N;k++){const id=ORDER[k],d=D[id];toast(`Rendering ${k+1} / ${N}`);
       files.push({name:`cxc-w27-strip-${d.no}-${d.slug}-overlay.png`,data:new Uint8Array(await (await renderPNG(id,'overlay')).arrayBuffer())})}
     files.push({name:'frames.json',data:new TextEncoder().encode(JSON.stringify(ORDER.map(frameData),null,2))});
-    const name='cxc-w27-strip-overlays.zip';save(zipBlob(files),name);toast(`saved ${name}: ${N} overlays and frames.json`);
-  }catch(e){toast('could not build the zip in this browser')}
-  finally{ZIPPING=false;btns().forEach(b=>b.disabled=false)}
+    save(zipBlob(files),'cxc-w27-strip-overlays.zip');toast('Saved');
+  }catch(e){toast('Zip failed')}
+  finally{ZIPPING=false;btns.forEach(b=>b.disabled=false)}
 }
 let tt=0;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ───────────── wire up ───────────── */
 async function useFiles(list){
-  const fs=[...list].filter(f=>f.type.startsWith('image/')).slice(0,3);if(!fs.length){toast('no images in that drop');return}
+  const fs=[...list].filter(f=>f.type.startsWith('image/')).slice(0,3);if(!fs.length){toast('No images');return}
   const urls=fs.map(f=>URL.createObjectURL(f));while(urls.length<3)urls.push(urls[urls.length%fs.length]);
-  try{await setPhotos(urls,'upload');toast(fs.length===3?'three photos loaded into every strip':`${fs.length} photo${fs.length>1?'s':''} loaded, repeated to fill three frames`)}catch(e){toast('could not read those images')}
+  try{await setPhotos(urls,'upload')}catch(e){toast('Could not open those images')}
 }
 async function useOne(i,f){
-  if(!f||!f.type.startsWith('image/')){toast('that file is not an image');return}
-  try{await setPhoto(i,URL.createObjectURL(f));toast(`photo ${i+1} swapped in every strip`)}catch(e){toast('could not read that image')}
+  if(!f||!f.type.startsWith('image/')){toast('Not an image');return}
+  try{await setPhoto(i,URL.createObjectURL(f))}catch(e){toast('Could not open that image')}
 }
 let dc=0,SLOT=0,sx=null,sy=0;
 function bind(){
@@ -1485,12 +1368,12 @@ function bind(){
   $('b-up').onclick=()=>$('file').click();
   $('file').onchange=e=>{useFiles(e.target.files);e.target.value=''};
   $('file1').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)useOne(SLOT,f)};
-  $('b-tr').onchange=e=>{
-    document.body.classList.toggle('raw',!e.target.checked);const t=$('d-tr');if(t&&CUR)t.innerHTML=treatText(D[CUR]);
-    toast(e.target.checked?'treatments on: photos print the way each strip prints them':'treatments off: raw photos in every strip')};
+  $('b-tr').onchange=e=>document.body.classList.toggle('raw',!e.target.checked);
+  $('tabs').addEventListener('scroll',edges,{passive:true});
   $('b-prev').onclick=()=>stepBy(-1);
   $('b-next').onclick=()=>stepBy(1);
-  $('b-zip').onclick=zipAll;
+  $('exports').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x||!CUR)return;
+    const k=x.dataset.x;k==='zip'?zipAll():k==='json'?copyJSON(CUR):exportPNG(CUR,k)});
   // one photo at a time: click a slot, or drop an image on it
   const slots=$('slots'),slotOf=e=>e.target.closest('.slot');
   slots.addEventListener('click',e=>{const s=slotOf(e);if(!s)return;SLOT=+s.dataset.i;$('file1').click()});
@@ -1503,23 +1386,13 @@ function bind(){
   $('line').addEventListener('keydown',e=>{const k=ORDER.indexOf(CUR);let n=null;
     if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(k+1)%N;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(k-1+N)%N;else if(e.key==='Home')n=0;else if(e.key==='End')n=N-1;
     if(n==null)return;e.preventDefault();select(ORDER[n]);$('tab-'+ORDER[n]).focus()});
-  // fan cards and the previous / next links pick a strip; the fan also brings you down to it
-  document.addEventListener('click',e=>{
-    const g=e.target.closest('[data-go]');
-    if(g){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();
-      const side=g.closest('.pn')?(g.nextElementSibling?0:1):-1;select(g.dataset.go);
-      if(g.classList.contains('card'))$('viewer').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});
-      if(side>=0)document.querySelectorAll('.pn a')[side]?.focus();return}
-    const x=e.target.closest('[data-x]');if(!x)return;
-    const k=x.dataset.x;k==='zip'?zipAll():k==='json'?copyJSON(x.dataset.d):exportPNG(x.dataset.d,k);
-  });
   addEventListener('hashchange',()=>{const id=idFromHash();if(id&&id!==CUR)select(id,{hash:false})});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!$('booth').hidden){closeBooth();return}
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
     if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!$('booth').hidden)return;
     if(e.target.closest?.('input,textarea,select,[contenteditable],[role=tablist]'))return;
-    const r=$('viewer').getBoundingClientRect();if(r.bottom<140||r.top>innerHeight*.7)return;
+    const r=$('bench').getBoundingClientRect();if(r.bottom<140||r.top>innerHeight*.7)return;
     e.preventDefault();stepBy(e.key==='ArrowRight'?1:-1);
   });
   // magnify on hover, swipe on touch
@@ -1538,20 +1411,21 @@ function bind(){
 
 async function init(){
   BM.dither=paintDither();BM.loss=paintLoss();BM.topo=paintTopo();
-  build();pages();
+  build();pages();showTab();
   document.querySelectorAll('.strip[data-d]').forEach(mount);
-  // the fan and the line are pickers: their strips are pictures of buttons, not images to describe
-  document.querySelectorAll('.card .strip>svg,.mini .strip>svg').forEach(s=>{s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')});
+  // the line is a picker: its strips are pictures of buttons, not images to describe
+  document.querySelectorAll('.mini .strip>svg').forEach(s=>{s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')});
   bind();
   const h=idFromHash();select(h||ORDER[0],{feed:false,hash:!!h});
-  // a link to one strip lands on the viewer at once: no smooth scroll from the top of the page
-  const jump=()=>{const r=document.documentElement,b=r.style.scrollBehavior;r.style.scrollBehavior='auto';$('viewer').scrollIntoView({block:'start'});r.style.scrollBehavior=b;return scrollY};
+  // a link to one strip, on a screen too short for the whole page, lands on the strips
+  const jump=()=>{$('line').scrollIntoView({block:'start'});return scrollY};
   let landed=h?jump():null;
-  // the strip on the bench prints the first time you reach it
+  // the strip on the bench prints the first time you see it
   if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;io.disconnect();
     const s=$('feed').firstElementChild;if(s){s.classList.remove('in');void s.offsetWidth;s.classList.add('in')}},{threshold:.4});io.observe($('bench'))}
   if(document.fonts)await document.fonts.ready;
-  // the fonts can move the viewer a little: land again, unless you have scrolled away since
+  showTab();
+  // the fonts can move things a little: land again, unless you have scrolled away since
   if(landed!==null&&Math.abs(scrollY-landed)<2)jump();
   document.body.classList.remove('loading');
   GOATS=await goatShots();await setPhotos(GOATS,'goat');
