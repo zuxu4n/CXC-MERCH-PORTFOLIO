@@ -1,7 +1,9 @@
 /* CXC W27 merch: every page in this folder, in the order they should be listed.
 
-   index.html builds its contents and its cutting mat from this list, and the photobooth strips page builds its
-   page links from it. To add a page, put its .html file next to this one and add an entry at the end.
+   index.html builds its contents and its cutting mat from this list, and every merch page builds its links to the
+   other pages from it, so a page listed here is linked from everywhere. To add a page, put its .html file next to
+   this one and add an entry at the end. To give the new page those links too, load this file in it and build them
+   the way cxc-microfiber-cloths.html does (look for data-here).
 
    Only href and title are required. Leave anything else out and the index simply doesn't show it.
      href     the page file
