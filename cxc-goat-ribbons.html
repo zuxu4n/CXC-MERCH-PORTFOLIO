@@ -42,6 +42,8 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
 .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .xlinks .xlink{margin:0}
+.xlink.up{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1.5px var(--black)}
+.xlink.up:hover{background:var(--black);color:var(--smoke)}
 .hero-top .xlinks{margin-bottom:44px}
 
 .lineup{position:relative;margin-top:72px}
@@ -126,7 +128,8 @@ main{padding-bottom:120px}
 <header class="wrap hero" id="top">
   <div class="hero-top">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <div class="xlinks">
+    <div class="xlinks" data-here="cxc-goat-ribbons.html">
+      <a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>
       <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
       <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
     </div>
@@ -136,6 +139,19 @@ main{padding-bottom:120px}
     <nav class="herd" aria-label="Ribbon designs"></nav>
   </div>
 </header>
+<script src="pages.js"></script>
+<script>
+/* the page links come from pages.js, so a page added there is linked from here too */
+(function(){
+  var P=window.CXC_PAGES,box=document.querySelector('.xlinks[data-here]');if(!Array.isArray(P)||!box)return;
+  var here=box.getAttribute('data-here'),at=-1;P.forEach(function(p,i){if(p&&p.href===here)at=i});if(at<0)return;
+  var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var h='<a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>';
+  P.forEach(function(p,i){if(!p||!p.href||i===at)return;var t=e(p.title||p.href),u=e(p.href);
+    h+=i<at?'<a class="xlink" href="'+u+'"><span aria-hidden="true">←</span> '+t+'</a>':'<a class="xlink" href="'+u+'">'+t+' <span aria-hidden="true">→</span></a>'});
+  box.innerHTML=h;
+})();
+</script>
 
 <main id="designs"></main>
 

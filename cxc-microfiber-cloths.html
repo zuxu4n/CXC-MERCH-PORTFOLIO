@@ -41,6 +41,8 @@ a{color:inherit}
 .xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
 .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 .xlinks .xlink{margin:0}
+.xlink.up{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1.5px var(--black)}
+.xlink.up:hover{background:var(--black);color:var(--smoke)}
 .hero-r{position:relative;min-height:430px}
 .fan{position:absolute;left:50%;bottom:24px;width:0;height:0}
 .card{position:absolute;left:-132px;bottom:0;width:264px;display:block;transform-origin:50% 200%;z-index:var(--z);
@@ -127,7 +129,8 @@ main section{padding-top:120px}
 <header class="wrap hero" id="top">
   <div class="hero-l">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <div class="xlinks">
+    <div class="xlinks" data-here="cxc-microfiber-cloths.html">
+      <a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>
       <a class="xlink" href="cxc-goat-ribbons.html">Goat ribbons <span aria-hidden="true">→</span></a>
       <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
     </div>
@@ -143,6 +146,19 @@ main section{padding-top:120px}
     </div>
   </div>
 </header>
+<script src="pages.js"></script>
+<script>
+/* the page links come from pages.js, so a page added there is linked from here too */
+(function(){
+  var P=window.CXC_PAGES,box=document.querySelector('.xlinks[data-here]');if(!Array.isArray(P)||!box)return;
+  var here=box.getAttribute('data-here'),at=-1;P.forEach(function(p,i){if(p&&p.href===here)at=i});if(at<0)return;
+  var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var h='<a class="xlink up" href="index.html"><span aria-hidden="true">↑</span> All merch</a>';
+  P.forEach(function(p,i){if(!p||!p.href||i===at)return;var t=e(p.title||p.href),u=e(p.href);
+    h+=i<at?'<a class="xlink" href="'+u+'"><span aria-hidden="true">←</span> '+t+'</a>':'<a class="xlink" href="'+u+'">'+t+' <span aria-hidden="true">→</span></a>'});
+  box.innerHTML=h;
+})();
+</script>
 
 <main>
 <!-- 01 ─────────────────────────────── -->
