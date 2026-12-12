@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC Goat Ribbons">
 <meta property="og:description" content="Four printed satin ribbons for the CXC W27 goat plushies.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-goat-ribbons.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=4">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The CXC W27 merch page: microfiber cloths, goat ribbons and photobooth strips.">
@@ -212,7 +212,8 @@ const C={smoke:'#F7F7F7',grey:'#E8E8E8',grid:'#DBDBDB',semi:'#CECECE',mid:'#7572
 const MONO="'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace";
 const GROT="'Alte Haas Grotesk', 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif";
 const TPPM=14;                       // texture px per mm
-const GEO={K:[191,290],S:2.4,th:-5*Math.PI/180};   // knot centre (src px), src px per mm, bow tilt
+// knot centre (src px); src px per mm for the bow, and for the neck band's path (laid out to hug the neck in the photo); bow tilt
+const GEO={K:[191,290],S:1.3,SN:2.4,th:-5*Math.PI/180};
 const DPR=()=>Math.min(2,window.devicePixelRatio||1);
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -536,15 +537,17 @@ function renderScene(cv,d,view){
   const cs=Math.cos(GEO.th),sn=Math.sin(GEO.th),S=GEO.S,K=GEO.K;
   const map=p=>{const lx=p[0]*S,ly=p[1]*S;return[(K[0]+lx*cs-ly*sn-view.x0)*sc,(K[1]+lx*sn+ly*cs-view.y0)*sc]};
   const MP=P=>P.map(map),k=S*sc,B=bowGeo(d.w),off=d.offs,sheen=d.sheen;
+  // the band keeps the neck's size in the photo; its middle stays at the same depth under the knot, whatever the bow's size
+  const f=GEO.SN/S,bP=B.band.P,my=(bP[0][1]+3*bP[1][1]+3*bP[2][1]+bP[3][1])/8,band=bP.map(([x,y])=>[x*f,my+(y-my)*f]);
   const base={wmm:d.w,k,sheen,shade:d.shade??1};
   const layer=()=>{const c=mk(W,H),x=c.getContext('2d');x.imageSmoothingQuality='high';return x};
 
   // neck band, tucked into the wool at both ends
   const lb=layer();
-  ribbon(lb,MP(B.band.P),{...base,tex:d.tex,s0:off.band,width:B.band.width,light:B.band.light});
+  ribbon(lb,MP(band),{...base,tex:d.tex,s0:off.band,width:B.band.width,light:B.band.light});
   goatOn(lb,'destination-in');
   const lf=layer();
-  for(const e of[B.band.P[0],B.band.P[3]]){const p=map(e),r=10*k,g=lf.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
+  for(const e of[band[0],band[3]]){const p=map(e),r=10*k,g=lf.createRadialGradient(p[0],p[1],0,p[0],p[1],r);
     g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.42,'rgba(0,0,0,.92)');g.addColorStop(1,'rgba(0,0,0,0)');lf.fillStyle=g;lf.fillRect(p[0]-r,p[1]-r,2*r,2*r)}
   goatOn(lf,'source-in');
   ctx.save();ctx.shadowColor='rgba(40,28,16,.34)';ctx.shadowBlur=1.3*k;ctx.shadowOffsetY=.7*k;ctx.drawImage(lb.canvas,0,0);ctx.restore();
