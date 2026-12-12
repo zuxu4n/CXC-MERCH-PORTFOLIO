@@ -45,7 +45,7 @@ button{font:inherit;color:inherit}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ── the shop: the ribbon's name, the goat wearing it, the rolls on the shelf, and the counter. One screen on a computer ── */
-.shop{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(0,1.75fr) minmax(176px,.6fr);grid-template-rows:minmax(0,1fr) auto;
+.shop{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.8fr) minmax(150px,.5fr);grid-template-rows:minmax(0,1fr) auto;
   grid-template-areas:"info stage rack" "counter counter counter";column-gap:clamp(16px,2.4vw,44px);padding-bottom:clamp(10px,1.8vh,20px);
   overflow-x:clip;transition:opacity .5s}
 .loading .shop{opacity:0}
@@ -56,41 +56,39 @@ button{font:inherit;color:inherit}
 
 /* name, goat options, downloads */
 .info{grid-area:info;display:flex;flex-direction:column;min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
-.name{font:800 clamp(40px,min(6vw,10.5vh),132px)/.88 var(--grot);letter-spacing:-.05em;text-transform:uppercase}
+.name{font:800 clamp(28px,min(2.9vw,5.6vh),56px)/.92 var(--grot);letter-spacing:-.045em;text-transform:uppercase}
 .name .w{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;padding:0 .07em;margin:0 -.07em}
 .name .w>span{display:inline-block}
-.opts{margin-top:clamp(16px,3vh,32px);display:flex;flex-wrap:wrap;gap:8px 14px}
+.opts{margin-top:clamp(12px,2vh,20px);display:flex;flex-wrap:wrap;gap:6px 12px}
 .opts[hidden]{display:none}
 .seg{display:flex;gap:6px}
-.vb{--ib:var(--smoke);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);cursor:pointer;
+.vb{--ib:var(--smoke);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);cursor:pointer;
   transition:background .15s,border-color .15s,color .15s}
 .vb:hover{border-color:var(--black)}
 .vb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vb[aria-pressed="true"]{--ib:var(--blue);background:var(--blue);border-color:var(--blue);color:var(--smoke)}
-.vb svg{display:block;width:26px;height:26px;overflow:visible}
-.vb i{display:block;width:22px;height:22px;border:1px solid rgba(16,16,16,.22)}
+.vb svg{display:block;width:21px;height:21px;overflow:visible}
+.vb i{display:block;width:16px;height:16px;border:1px solid rgba(16,16,16,.22)}
 .vb[aria-pressed="true"] i{border-color:var(--smoke);box-shadow:0 0 0 2px var(--blue),0 0 0 3px var(--smoke)}
-.dls{margin-top:auto;padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.dls h3{grid-column:1/-1;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
-.dls .wide{grid-column:1/-1}
-.exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:clamp(42px,5.4vh,52px);padding:0 14px 0 16px;border:0;
-  background:var(--black);color:var(--smoke);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
-.exp .lbl{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
-.exp b{font:800 18px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
-.exp small{font:400 11.5px/1 var(--mono);letter-spacing:.1em;opacity:.78}
-.exp svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.dls{margin-top:clamp(14px,2.4vh,24px);display:flex;flex-wrap:wrap;gap:6px}
+.exp{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 13px 0 15px;border:0;background:var(--black);color:var(--smoke);
+  font:400 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;
+  transition:background .15s,color .15s,opacity .15s}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:7px}
+.exp b{font-weight:400}
+.exp small{font-size:inherit;opacity:.6}
+.exp svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
 .exp:hover{background:var(--blue)}
 .exp.pri{background:var(--blue)}
-.exp.pri:hover{background:var(--blue-d)}
-.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.exp.pri:hover{background:var(--black)}
+.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
 .exp.ghost:hover{background:var(--black);color:var(--smoke)}
 .exp[disabled]{opacity:.55;cursor:progress}
 
-/* the goat, in a spotlight, in front of its number */
+/* the goat, in a spotlight */
 .stage{grid-area:stage;position:relative;min-height:0;margin:0;container-type:size}
-.spot{position:absolute;left:50%;top:50%;width:min(118cqw,112cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+.spot{position:absolute;left:50%;top:50%;width:min(104cqw,98cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 42%,rgba(255,255,255,0))}
-.numeral{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .floor{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(16,16,16,.34),rgba(16,16,16,.12) 55%,rgba(16,16,16,0))}
 .stage canvas.goat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
 .stage canvas.goat.off{opacity:0}
@@ -101,21 +99,21 @@ button{font:inherit;color:inherit}
 .stage.zoom{cursor:none}
 
 /* the shelf: a roll of every ribbon. The one out on the counter leaves its ring behind */
-.rack{grid-area:rack;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));row-gap:clamp(4px,1vh,10px);min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
+.rack{grid-area:rack;display:grid;grid-template-rows:repeat(4,minmax(0,clamp(72px,12.5vh,112px)));align-content:center;row-gap:clamp(6px,1.6vh,14px);min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
 .roll{position:relative;display:block;width:100%;min-height:0;border:0;background:none;cursor:pointer;text-align:left}
-.roll canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 24px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.roll::before{content:'';position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--black);transition:background .2s}
-.tag{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:8px;max-width:100%;height:22px;padding:0 8px;overflow:hidden;
-  background:var(--black);color:var(--smoke);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .2s}
-.tag b{font-weight:700}
-.roll:hover canvas{transform:translateY(-7px)}
+.roll canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tag{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:7px;max-width:100%;height:16px;overflow:hidden;
+  color:var(--mid);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.tag b{font-weight:700;color:var(--black);transition:color .2s}
+.roll:hover canvas{transform:translateY(-5px)}
+.roll:hover .tag{color:var(--black)}
 .roll[aria-checked="true"]{cursor:default}
 .roll[aria-checked="true"] canvas{transform:none}
-.roll[aria-checked="true"]::before,.roll[aria-checked="true"] .tag{background:var(--blue)}
+.roll[aria-checked="true"] .tag,.roll[aria-checked="true"] .tag b{color:var(--blue)}
 .roll:focus-visible{outline-offset:5px}
 
-/* the counter: the ribbon pulled off its roll, over a ruler */
-.counter{grid-area:counter;position:relative;height:clamp(150px,25vh,236px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+/* the counter: the ribbon pulled off its roll (its sizes are in the tooltip) */
+.counter{grid-area:counter;position:relative;height:clamp(96px,12vh,116px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .counter canvas{display:block}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
@@ -126,25 +124,25 @@ button{font:inherit;color:inherit}
 @media (max-width:1000px) and (min-width:621px) and (min-height:521px){
   .shop{grid-template-columns:minmax(0,1fr) minmax(130px,170px);grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:"info info" "stage rack" "counter counter"}
-  .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);grid-template-areas:"name dls" "opts dls";column-gap:24px;align-items:end;padding:10px 0 4px}
-  .exp{gap:10px;padding:0 12px 0 14px}
-  .name{grid-area:name;font-size:clamp(34px,6.4vw,60px)}
-  .opts{grid-area:opts;margin-top:14px}
-  .dls{grid-area:dls;margin-top:0;padding-top:0}
+  .info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name dls" "opts dls";column-gap:24px;align-items:end;padding:10px 0 4px}
+  .name{grid-area:name;font-size:clamp(26px,4.2vw,40px)}
+  .opts{grid-area:opts;margin-top:12px}
+  .dls{grid-area:dls;margin-top:0;justify-content:flex-end;max-width:330px}
   .rack{padding-top:16px}
 }
 /* ── phone, and a phone on its side: one column, the shelf as a row ── */
 @media (max-width:620px),(max-width:1000px) and (max-height:520px){
-  .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "stage" "rack" "opts" "counter" "dls";padding-bottom:28px}
+  .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "dls" "stage" "rack" "opts" "counter";padding-bottom:28px}
   .info{display:contents}
-  .name{grid-area:name;padding-top:14px;font-size:clamp(34px,11vw,52px)}
-  .stage{height:min(100vw,62svh)}
-  .spot{width:min(100cqw,112cqh)}
-  .rack{grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;height:118px;padding:4px 0 0}
+  .name{grid-area:name;padding-top:14px;font-size:clamp(28px,8.5vw,38px)}
+  .dls{grid-area:dls;margin-top:12px}
+  .stage{height:min(92vw,56svh)}
+  .spot{width:min(100cqw,104cqh)}
+  .rack{grid-template-rows:minmax(0,1fr);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;height:96px;padding:4px 0 0}
+  .tag{right:auto;left:0}
   .tag .tn{display:none}
-  .opts{grid-area:opts;margin-top:20px}
-  .counter{height:176px;margin-top:18px}
-  .dls{grid-area:dls;padding-top:22px;grid-template-columns:minmax(0,1fr)}
+  .opts{grid-area:opts;margin-top:16px}
+  .counter{height:118px;margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
   .shop,.roll canvas,.stage canvas.goat,.toast,.loupe{transition:none}
@@ -187,22 +185,21 @@ button{font:inherit;color:inherit}
     <h2 class="name" id="r-name">Ribbon</h2>
     <div class="opts" id="opts" hidden></div>
     <div class="dls" id="dls">
-      <h3>download<span class="vh" id="dl-which"></span></h3>
-      <button type="button" class="exp pri" data-x="art" aria-label="Download artwork, PNG" title="One repeat of this ribbon's print at actual size, 600 dpi, for the printer"><span class="lbl"><b>Artwork</b><small>PNG</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
-      <button type="button" class="exp" data-x="mock" aria-label="Download mockup, PNG" title="The goat wearing this bow, on a see-through background"><span class="lbl"><b>Mockup</b><small>PNG</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
-      <a class="exp ghost wide" href="cxc-goat-ribbons.pdf" download aria-label="Download all ribbons, PDF" title="All four ribbons at actual size, one per Letter page"><span class="lbl"><b>All ribbons</b><small>PDF</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
+      <h3 class="vh">Download<span id="dl-which"></span></h3>
+      <button type="button" class="exp pri" data-x="art" aria-label="Download artwork, PNG" title="One repeat of this ribbon's print at actual size, 600 dpi, for the printer"><span class="lbl"><b>Artwork</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button type="button" class="exp" data-x="mock" aria-label="Download mockup, PNG" title="The goat wearing this bow, on a see-through background"><span class="lbl"><b>Mockup</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <a class="exp ghost wide" href="cxc-goat-ribbons.pdf" download aria-label="Download all ribbons, PDF" title="All four ribbons at actual size, one per Letter page"><span class="lbl"><b>PDF</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
     </div>
   </section>
   <figure class="stage" id="stage" role="img" aria-label="Goat plush wearing a ribbon bow.">
     <div class="spot" aria-hidden="true"></div>
-    <canvas class="numeral" id="numeral" aria-hidden="true"></canvas>
     <div class="floor" id="floor" aria-hidden="true"></div>
     <canvas class="goat" aria-hidden="true"></canvas>
     <canvas class="goat off" aria-hidden="true"></canvas>
     <div class="loupe" id="loupe" aria-hidden="true"><canvas></canvas></div>
   </figure>
   <div class="rack" id="rack" role="radiogroup" aria-label="Ribbon"></div>
-  <div class="counter" id="counterbox"><canvas id="counter" role="img" aria-label="The ribbon pulled off its roll, over a millimetre ruler."></canvas></div>
+  <div class="counter" id="counterbox"><canvas id="counter" role="img" aria-label="The ribbon pulled off its roll."></canvas></div>
 </main>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
@@ -720,28 +717,17 @@ function drawStrip(c,d,o){
 }
 
 /* ── the stage: the goat in a spotlight, wearing the bow ── */
-const stage=$('stage'),goatCv=[...stage.querySelectorAll('canvas.goat')],numEl=$('numeral');
+const stage=$('stage'),goatCv=[...stage.querySelectorAll('canvas.goat')];
 let front=0,SV=null;
 function stageView(){
   const W=stage.clientWidth,H=stage.clientHeight;if(W<40||H<40)return null;
-  const gw=GB.x1-GB.x0,gh=GB.y1-GB.y0,sc=Math.min(H*.9/gh,W*.84/gw);
-  return{W,H,sc,x0:(GB.x0+GB.x1)/2-W/2/sc,y0:GB.y1-H*.955/sc};
+  // no taller than 580 px on a big screen, and then in the middle of the stage
+  const gw=GB.x1-GB.x0,gh=GB.y1-GB.y0,sc=Math.min(H*.8/gh,W*.76/gw,580/gh),feet=Math.min(H*.92,(H+gh*sc)/2+H*.03);
+  return{W,H,sc,x0:(GB.x0+GB.x1)/2-W/2/sc,y0:GB.y1-feet/sc};
 }
 function paintGoat(cv,d,v){
   const dpr=DPR();cv.width=Math.round(v.W*dpr);cv.height=Math.round(v.H*dpr);
   renderScene(cv,d,{x0:v.x0,y0:v.y0,sc:v.sc});
-}
-// the number behind the goat, as an outline drawn round the filled figures, so no overlaps inside the font's shapes show
-function drawNumeral(d){
-  const W=stage.clientWidth,H=stage.clientHeight,dpr=DPR();if(W<40||H<40)return;
-  const cv=numEl,w=Math.round(W*dpr),h=Math.round(H*dpr);cv.width=w;cv.height=h;
-  const c=cv.getContext('2d'),fs=Math.min(H*.96,W*.66)*dpr,ls=-.07*fs,sh=mk(w,h),s=sh.getContext('2d');
-  s.font=`800 ${fs}px ${GROT}`;s.letterSpacing=`${ls}px`;s.textAlign='left';s.textBaseline='alphabetic';
-  const tw=s.measureText(d.no).width-ls;s.fillStyle='#000';s.fillText(d.no,(w-tw)/2,h*.47+capH(GROT,800,fs)/2);
-  const sw=2*dpr;for(let i=0;i<16;i++){const a=i/16*2*Math.PI;c.drawImage(sh,Math.cos(a)*sw,Math.sin(a)*sw)}
-  c.globalCompositeOperation='destination-out';c.drawImage(sh,0,0);
-  c.globalCompositeOperation='source-in';c.fillStyle=C.blue;c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';
-  cv.dataset.no=d.no;
 }
 function drawStage(d,fade){
   const v=stageView();if(!v)return;SV=v;
@@ -749,7 +735,6 @@ function drawStage(d,fade){
   Object.assign($('floor').style,{left:((fx0+fx1)/2-w/2)+'px',top:(fy-h*.52)+'px',width:w+'px',height:h+'px'});
   if(fade&&!RM.matches){const nx=1-front;paintGoat(goatCv[nx],d,v);goatCv[nx].classList.remove('off');goatCv[front].classList.add('off');front=nx}
   else{paintGoat(goatCv[front],d,v);goatCv[front].classList.remove('off');goatCv[1-front].classList.add('off')}
-  drawNumeral(d);
   stage.setAttribute('aria-label',d.alt);
 }
 
@@ -781,7 +766,7 @@ function drawRack(){
   const cv0=bs[0].querySelector('canvas'),W=cv0.clientWidth,H=cv0.clientHeight;if(W<24||H<24)return;
   // one scale for all four, so the 16 mm ribbons stand shorter than the 22 mm ones; a short end hangs off where there is room
   const RR=26,TL=.34,tail=W/H>1.45?RR*1.05:0;
-  const k=Math.min((H-8)/(2*TL*RR+22+1),(W-6)/(2*RR+tail)),rx=RR*k,ry=rx*TL,dpr=DPR(),gw=2*rx+tail*k,left=(W-gw)/2;
+  const k=Math.min(1.5,(H-8)/(2*TL*RR+22+1),(W-6)/(2*RR+tail)),rx=RR*k,ry=rx*TL,dpr=DPR(),ext=Math.max(rx,tail*k),left=PHONE.matches?(W-rx-ext)/2:W-2-rx-ext;
   bs.forEach(b=>{
     const d=byKey(b.dataset.k),cv=b.querySelector('canvas'),c=cv.getContext('2d');
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
@@ -792,23 +777,23 @@ function drawRack(){
   });
 }
 
-/* ── the counter: the ribbon off its roll, over a ruler ── */
+/* ── the counter: the ribbon off its roll ── */
 const cbox=$('counterbox'),ccv=$('counter');
 let CT=null,tiles=null;
 function counterLayout(){
   // as tall as the page allows (the same sizes as the CSS); when the width is what limits the ribbon, only as tall as it needs
   const W=cbox.clientWidth;if(W<60)return null;
-  const RR=28,TL=.3,TOP=6,RUL=30,DIMS=46,phone=PHONE.matches,Rmax=Math.max(...DESIGNS.map(d=>d.R)),right=58;
-  const Hmax=phone?176:Math.max(150,Math.min(236,innerHeight*.25));
-  let k=(Hmax-TOP-RUL-DIMS)/(2*TL*RR+22);
+  const RR=28,TL=.3,TOP=6,BOT=16,phone=PHONE.matches,Rmax=Math.max(...DESIGNS.map(d=>d.R)),right=12;
+  const Hmax=phone?118:Math.max(96,Math.min(116,innerHeight*.12));
+  let k=(Hmax-TOP-BOT)/(2*TL*RR+22);
   if(!phone)k=Math.min(k,(W-right-4)/(RR+Rmax*1.04));
-  k=Math.max(phone?2.2:1.6,Math.min(5.2,k));
-  cbox.style.height=Math.min(Hmax,Math.ceil(TOP+(2*TL*RR+22)*k+DIMS+RUL))+'px';
-  const H=cbox.clientHeight;if(H<60)return null;
+  k=Math.max(phone?1.9:1.4,Math.min(4,k));
+  cbox.style.height=Math.min(Hmax,Math.ceil(TOP+(2*TL*RR+22)*k+BOT))+'px';
+  const H=cbox.clientHeight;if(H<50)return null;
   const rx=RR*k,ry=rx*TL,cx=rx+2,cy=TOP+ry,yS=cy+ry;
   let Lfull=(W-right-cx)/k,CW=W;
   if(phone&&cur){Lfull=Math.max(Lfull,cur.R*1.08);CW=Math.ceil(cx+Lfull*k+right)}
-  return{W:CW,H,k,rx,ry,cx,cy,yS,Lfull,dpr:DPR(),RUL};
+  return{W:CW,H,k,rx,ry,cx,cy,yS,Lfull,dpr:DPR()};
 }
 let L=0,uEnd=0;
 function sizeCounter(){
@@ -816,39 +801,13 @@ function sizeCounter(){
   ccv.style.width=CT.W+'px';ccv.style.height=CT.H+'px';ccv.width=Math.round(CT.W*CT.dpr);ccv.height=Math.round(CT.H*CT.dpr);
   tiles=tileStrip(cur,CT.k*CT.dpr,CT.Lfull+cur.R);
   if(phase==='idle'){L=CT.Lfull;uEnd=CT.Lfull}
-  ccv.setAttribute('aria-label',`${cur.name} ribbon, ${cur.w} mm wide, pulled off its roll over a millimetre ruler. The print repeats every ${cur.R} mm.`);
+  ccv.setAttribute('aria-label',`${cur.name} ribbon, ${cur.w} mm wide, pulled off its roll. The print repeats every ${cur.R} mm.`);
+  cbox.title=`${cur.w} mm wide, repeats every ${cur.R} mm`;
 }
 function drawCounter(){
   if(!CT||!cur)return;
-  const T=CT,d=cur,c=ccv.getContext('2d'),dpr=T.dpr,W=T.W,H=T.H,k=T.k,h=d.w*k,ink=C.black;
+  const T=CT,d=cur,c=ccv.getContext('2d'),dpr=T.dpr,k=T.k,h=d.w*k;
   c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ccv.width,ccv.height);c.setTransform(dpr,0,0,dpr,0,0);
-  // ruler: black, zero where the ribbon leaves the roll, the logo under the roll
-  const ry0=H-T.RUL;c.fillStyle=ink;c.fillRect(0,ry0,W,T.RUL);
-  logo(c,8,ry0+(T.RUL-11)/2,11,C.smoke);
-  const step=k>=2.6?1:2,lab=k*10>=30?10:20;
-  c.strokeStyle='rgba(247,247,247,.9)';c.lineWidth=1;c.beginPath();
-  for(let mm=0;T.cx+mm*k<=W-30;mm+=step){const x=Math.round((T.cx+mm*k)*dpr)/dpr+.5/dpr,t=mm%10===0?10:mm%5===0?6:3.5;c.moveTo(x,ry0);c.lineTo(x,ry0+t)}
-  c.stroke();
-  c.fillStyle=C.smoke;c.font=`400 9.5px ${MONO}`;c.letterSpacing='.4px';c.textAlign='center';c.textBaseline='alphabetic';
-  for(let mm=0;T.cx+mm*k<=W-44;mm+=lab)c.fillText(String(mm),T.cx+mm*k,ry0+T.RUL-6);
-  c.textAlign='right';c.fillText('MM',W-8,ry0+T.RUL-6);c.letterSpacing='0px';
-  const a=Math.max(0,Math.min(1,(L/T.Lfull-.55)/.45));
-  // the repeat, measured under the ribbon
-  if(a>0){
-    c.save();c.globalAlpha=a;c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1;
-    const dy=Math.round(T.yS+h+18)+.5,ax=T.cx,bx=Math.min(T.cx+d.R*k,T.cx+T.Lfull*k);
-    c.beginPath();c.moveTo(ax,dy);c.lineTo(bx,dy);c.moveTo(ax+.5,dy-5);c.lineTo(ax+.5,dy+5);if(bx===T.cx+d.R*k){c.moveTo(bx-.5,dy-5);c.lineTo(bx-.5,dy+5)}c.stroke();
-    const arw=(x,dir)=>{c.beginPath();c.moveTo(x,dy);c.lineTo(x+dir*7,dy-3.2);c.lineTo(x+dir*7,dy+3.2);c.closePath();c.fill()};
-    arw(ax+1,1);if(bx===T.cx+d.R*k)arw(bx-1,-1);
-    c.font=`400 10px ${MONO}`;c.letterSpacing='1.2px';c.textAlign='center';c.textBaseline='middle';
-    const s=`REPEAT ${d.R} MM`,lw=c.measureText(s).width+14,lx=(ax+bx)/2;
-    c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(lx-lw/2,dy-7,lw,14);c.fillStyle=ink;c.fillText(s,lx,dy+.5);
-    // and its width, at the cut end
-    const wx=Math.round(T.cx+T.Lfull*k+16)+.5;
-    c.beginPath();c.moveTo(wx,T.yS);c.lineTo(wx,T.yS+h);c.moveTo(wx-5,T.yS+.5);c.lineTo(wx+5,T.yS+.5);c.moveTo(wx-5,T.yS+h-.5);c.lineTo(wx+5,T.yS+h-.5);c.stroke();
-    c.save();c.translate(wx+13,T.yS+h/2);c.rotate(-Math.PI/2);c.fillText(`${d.w} MM`,0,0);c.restore();
-    c.letterSpacing='0px';c.restore();
-  }
   const u0=uEnd-L;
   drawRoll(c,d,{cx:T.cx,cy:T.cy,rx:T.rx,ry:T.ry,h,k,dpr,u0,out:true});
   drawStrip(c,d,{x0:T.cx,y:T.yS,k,dpr,L,u0,tiles});
@@ -869,7 +828,6 @@ function setName(d,anim){
   fitName();
   if(anim&&!RM.matches){
     nameEl.querySelectorAll('.w>span').forEach((s,i)=>s.animate([{transform:'translateY(104%)'},{transform:'none'}],{duration:620,delay:60+i*70,easing:'cubic-bezier(.2,.85,.25,1)',fill:'backwards'}));
-    numEl.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.85,.25,1)'});
   }
 }
 function optsHTML(d,v){
