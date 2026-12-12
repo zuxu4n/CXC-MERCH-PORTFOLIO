@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC Photobooth Strips">
 <meta property="og:description" content="Nine photobooth strip drafts for CXC W27, 2 × 6 in with three photo frames each.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-photobooth-strips.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=2">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The CXC W27 merch page: microfiber cloths, goat ribbons and photobooth strips.">
@@ -64,9 +64,6 @@ button:disabled{cursor:progress;opacity:.6}
 .strip .win img{display:block;width:100%;height:100%;object-fit:cover}
 .strip .win img:not([src]){visibility:hidden}
 .strip>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.t-bw .win img{filter:grayscale(1) contrast(1.15) brightness(1.04)}
-.t-duo .win img{filter:url(#duo)}
-body.raw .strip .win img{filter:none}
 /* new photos develop in, from the grey of an empty frame */
 .strip .win img.dev{animation:dev 1.1s ease-out both}
 @keyframes dev{from{opacity:0}to{opacity:1}}
@@ -85,14 +82,6 @@ body.raw .strip .win img{filter:none}
 .chip[aria-pressed=true]{background:var(--blue)}
 .chip[aria-pressed=true]:hover{background:var(--blue-d)}
 .chip .k{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.switch{flex:none;margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 12px 0 8px;cursor:pointer;user-select:none;
-  font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.switch input{position:absolute;opacity:0;width:1px;height:1px}
-.switch .sw{flex:none;position:relative;width:36px;height:20px;background:var(--semi);transition:background .15s}
-.switch .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:var(--smoke);transition:transform .2s var(--ease)}
-.switch input:checked+.sw{background:var(--blue)}
-.switch input:checked+.sw::after{transform:translateX(16px)}
-.switch input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:3px}
 
 /* ── the nine strips, hanging from a wire, one clip each ── */
 .line{position:relative;display:flex;justify-content:space-between;gap:12px;padding:24px 4px 30px;overflow-x:auto;scrollbar-width:thin;
@@ -203,13 +192,12 @@ body.dragging .drop{opacity:1}
 /* phones: one column */
 @media (max-width:620px){
   .viewer{grid-template-areas:"dock" "line" "bench" "detail";row-gap:16px}
-  .switch{order:1}
   .chips{order:2;flex:1 1 100%}
   .chip{flex:1;justify-content:center;padding:0 8px}
 }
 @media (max-width:520px){
   .slot{width:52px;height:39px}
-  .chip,.switch{min-height:40px;padding:0 11px}
+  .chip{min-height:40px;padding:0 11px}
   .exp{min-height:50px}
 }
 @media (max-width:360px){
@@ -231,15 +219,6 @@ body.dragging .drop{opacity:1}
       <path transform="translate(193 0)" d="M10,0H68A4,4 0 0 1 72,4V38A8,8 0 0 0 80,46H94A8,8 0 0 0 102,38V4A4,4 0 0 1 106,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H131A8,8 0 0 0 123,76V87A8,8 0 0 0 131,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H106A4,4 0 0 1 102,159V125A8,8 0 0 0 94,117H80A8,8 0 0 0 72,125V159A4,4 0 0 1 68,163H10A10,10 0 0 1 0,153V99A4,4 0 0 1 4,95H42A8,8 0 0 0 50,87V76A8,8 0 0 0 42,68H4A4,4 0 0 1 0,64V10A10,10 0 0 1 10,0Z"/>
       <path transform="translate(386 0)" d="M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z"/>
     </symbol>
-    <!-- tritone for the detector strip: navy → blue → smoke -->
-    <filter id="duo" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
-      <feComponentTransfer>
-        <feFuncR type="table" tableValues=".031 .106 .969"/>
-        <feFuncG type="table" tableValues=".169 .4 .969"/>
-        <feFuncB type="table" tableValues=".443 1 .969"/>
-      </feComponentTransfer>
-    </filter>
   </defs>
 </svg>
 
@@ -260,7 +239,6 @@ body.dragging .drop{opacity:1}
       <button class="chip" id="b-cam" aria-pressed="false">Camera <span class="k" aria-hidden="true">◉</span></button>
       <button class="chip" id="b-goat" aria-pressed="true" title="Goat stand-ins">Goats</button>
     </div>
-    <label class="switch" title="Black and white or duotone, as each strip prints"><input type="checkbox" id="b-tr" checked><span class="sw" aria-hidden="true"></span>Filters</label>
     <input type="file" id="file" accept="image/*" multiple hidden>
     <input type="file" id="file1" accept="image/*" hidden>
   </div>
@@ -669,7 +647,7 @@ function paintTopo(){
 /* ───────────── the nine strips ───────────── */
 const D={
 
-nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
+nb:{no:'01',name:'df.head(3)',slug:'notebook',rx:0,
   win:[[72,356,440,330],[72,710,440,330],[72,1064,440,330]],
   pal:['#FFFFFF','#F5F5F5','#101010','#1B66FF','#0E49C0','#757271'],
   desc:`the strip is a jupyter output cell. <code>booth.head(3)</code> returns three rows, one photo each, with a smile score in the last column. <code>highlight_max</code> paints the best frame blue, the third row comes back <code>NaN</code>, and the next cell is already typed: <code>booth.to_fridge()</code>.`,
@@ -730,15 +708,15 @@ ${logo(u,30,1598,330,C.black)}
 <g ${FM} font-size="12" fill="${C.dark}"><text x="30" y="1780">Python 3 (cxc-w27) | Idle</text><text x="570" y="1780" text-anchor="end">Mode: Edit · Ln 1, Col 18</text></g>`,over:''};
   }},
 
-film:{no:'02',name:'35mm',slug:'film',treat:'bw',rx:6,
+film:{no:'02',name:'35mm',slug:'film',rx:6,
   win:[[64,262,472,354],[64,664,472,354],[64,1066,472,354]],
   pal:['#0C0C0C','#F7F7F7','#1B66FF','#082B71'],
-  desc:`a length of black and white 35mm. perforations down both edges, frame numbers in cxc blue, edge print that runs the tagline, and a blue halation bleeding off every frame. photos print black and white, the way a booth should.`,
-  alt:'35mm strip: black film with perforations down both edges, three black and white frames with blue frame numbers, blue light leaks and halation, edge print reading curious minds, uncharted territory. CXC logo at the top.',
+  desc:`a length of 35mm. perforations down both edges, frame numbers in cxc blue, edge print that runs the tagline, and a blue halation bleeding off every frame.`,
+  alt:'35mm strip: black film with perforations down both edges, three photo frames with blue frame numbers, blue light leaks and halation, edge print reading curious minds, uncharted territory. CXC logo at the top.',
   art(u){
     let perf='';for(let y=12;y<1790;y+=60)perf+=`<rect x="16" y="${y}" width="26" height="36" rx="5"/><rect x="558" y="${y}" width="26" height="36" rx="5"/>`;
     const L='CXC W27  ▸  ISO 0206  ▸  CURIOUS MINDS  ▸  UNCHARTED TERRITORY  ▸  '.repeat(4);
-    const R='SAFETY FILM  ▸  B&amp;W  ▸  3 EXP  ▸  0206–0208  ▸  '.repeat(5);
+    const R='SAFETY FILM  ▸  COLOR  ▸  3 EXP  ▸  0206–0208  ▸  '.repeat(5);
     let dx='';[1,0,1,1,0,1,0,0,1,1,1,0,1,0,1,1,0,0,1,0].forEach((b,i)=>{dx+=`<rect x="${b?544:548}" y="${64+i*7.5}" width="${b?11:7}" height="${b?4.5:2.5}"/>`});
     const nums=this.win.map(([x,y,w,h],i)=>{const by=y+h+29;return `<text x="${x}" y="${by}" fill="${C.blue}" font-weight="700" font-size="15">▸ ${i+1}</text>`+
       `<text x="${x+w}" y="${by}" fill="${C.blue}" font-weight="700" font-size="15" text-anchor="end">${i+1}A</text>`+
@@ -761,7 +739,7 @@ ${this.win.map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" 
 <g clip-path="url(#rc-${u})"><text transform="translate(551 1790) rotate(-90)">${R}</text></g></g>
 <g fill="${C.smoke}" fill-opacity=".6">${dx}</g>
 ${logo(u,64,66,472,C.smoke)}
-<text x="300" y="241" ${FM} font-size="12.5" letter-spacing="2.6" fill="${C.smoke}" fill-opacity=".62" text-anchor="middle">ISO 0206  ·  3 EXP  ·  B&amp;W</text>
+<text x="300" y="241" ${FM} font-size="12.5" letter-spacing="2.6" fill="${C.smoke}" fill-opacity=".62" text-anchor="middle">ISO 0206  ·  3 EXP  ·  COLOR</text>
 <g ${FM}>${nums}</g>
 <g ${FG} fill="${C.smoke}" font-size="44" letter-spacing="-1.6"><text x="62" y="1536">Curious minds.</text><text x="62" y="1584">Uncharted territory.</text></g>
 <text x="64" y="1634" ${FM} font-size="12.5" letter-spacing="2" fill="${C.smoke}" fill-opacity=".62">FEB 06–08 2027 · WATERLOO, ON</text>
@@ -772,10 +750,10 @@ ${bars(9,64,1682,300,36,C.smoke,.78)}
 <text y="27" ${FM} font-size="8.5" letter-spacing="2" fill="${C.smoke}" text-anchor="middle">3 EXP</text></g>`,over:''};
   }},
 
-det:{no:'03',name:'goat 0.99',slug:'detector',treat:'duo',rx:0,
+det:{no:'03',name:'goat 0.99',slug:'detector',rx:0,
   win:[[36,176,528,396],[36,616,528,396],[36,1056,528,396]],
   pal:['#F7F7F7','#1B66FF','#082B71','#101010'],
-  desc:`the booth runs a detector on every frame: hacker, hacker, goat. the ground is a noise terrain in a three-tone ordered dither, smoke at the top fading to navy under the logo. photos get a navy to smoke tritone so they sit inside it.`,
+  desc:`the booth runs a detector on every frame: hacker, hacker, goat. the ground is a noise terrain in a three-tone ordered dither, smoke at the top fading to navy under the logo.`,
   alt:'Detector strip: a pixel-dithered terrain in navy, blue and smoke, three photos wrapped in object-detection boxes labelled hacker 0.97, hacker 0.94 and goat 0.99, model readout at the top, CXC logo in smoke on navy at the bottom.',
   art(u){
     const box=(i,lab,conf,ms,hot)=>{
@@ -810,7 +788,7 @@ ${logo(u,36,1556,380,C.smoke)}
 <text x="${(gx+gtw+10).toFixed(1)}" y="${gy-8}" ${FM} font-size="13" fill="${C.mid}">hacker 0.02</text>`};
   }},
 
-git:{no:'04',name:'git log --graph',slug:'git-log',treat:'none',rx:0,
+git:{no:'04',name:'git log --graph',slug:'git-log',rx:0,
   win:[[92,236,476,357],[92,649,476,357],[92,1062,476,357]],
   pal:['#1B66FF','#F7F7F7','#101010'],
   desc:`your three photos as commits. the <code>photobooth</code> branch forks off an initial commit, picks up <code>feat: say cheese</code> and <code>fix: someone blinked</code>, then merges back into main at HEAD. drawn as a transit map, and it ends where <code>less</code> does: <code>(END)</code>.`,
@@ -845,7 +823,7 @@ ${line(yI,'a1f0c3e','initial commit')}</g>
 <text x="36" y="1753" ${FM} font-size="14" fill="${C.black}">(END)</text>`,over:''};
   }},
 
-sgd:{no:'05',name:'maximize smiles',slug:'descent',treat:'none',rx:0,
+sgd:{no:'05',name:'maximize smiles',slug:'descent',rx:0,
   win:[[36,316,528,396],[36,756,528,396],[36,1196,528,396]],
   pal:['#F7F7F7','#B8CEFF','#6496FF','#1B66FF','#0E49C0','#082B71'],
   desc:`a made-up loss landscape banded in twelve blues, with <code>loss = 1 − smile</code>. gradient descent zigzags down the strip between the photos, one epoch per frame, and converges next to the logo.`,
@@ -872,7 +850,7 @@ ${logo(u,30,1688,300,C.smoke)}
 <text x="572" y="1770" ${FG} font-size="40" letter-spacing="-1.4" fill="${C.smoke}" text-anchor="end">converged.</text>`};
   }},
 
-map:{no:'06',name:'uncharted',slug:'uncharted',treat:'bw',rx:0,
+map:{no:'06',name:'uncharted',slug:'uncharted',rx:0,
   win:CARDS1.map(y=>[60,y+12,480,360]),
   pal:['#E8E8E8','#333130','#101010','#FFFFFF','#1B66FF'],
   desc:`the landing page hero, turned on its side. countdown cards hold the photos, and the brackets keep the second each one was taken. the terrain is generated from the strip number, so a new <code>NO.</code> draws a new map.`,
@@ -903,7 +881,7 @@ ${R(384,1660,180,84,WH)}
 ${T(548,1690,'43°28′N',{z:21,f:C.dark,a:'end',ls:1})}${T(548,1716,'80°32′W',{z:21,f:C.dark,a:'end',ls:1})}${T(548,1738,`NO. ${pad(SERIAL,4)}`,{z:15,f:C.mid,a:'end',ls:1.5})}`,over:''};
   }},
 
-badge:{no:'07',name:'holo badge',slug:'holo-badge',treat:'none',rx:0,
+badge:{no:'07',name:'holo badge',slug:'holo-badge',rx:0,
   /* grid: card inset 18 from the cut, content inset 24 inside the card (x 42–558), 20 between every block */
   win:[[42,279,516,352],[42,759,516,352],[42,1176,516,352]],
   pal:['#F5F5F5','#1B66FF','#101010','#262626','#D8CCF0'],
@@ -940,7 +918,7 @@ ${T(42,1766,`CXC-W27-${pad(SERIAL,4)}`,{z:17,f:C.smoke,ls:1.6})}${T(536,1766,'GO
 <rect x="21.5" y="21.5" width="557" height="1757" rx="24.5" fill="none" stroke="#D6D6D6" stroke-width="1"/>`,
       over:this.win.map(([x,y,w,h])=>brackets(x,y,w,h,6,24,C.blue,3)).join('')+brackets(42,1560,148,148,6,18,C.blue,2.6)};
   }},
-pcb:{no:'08',name:'circuit',slug:'circuit',treat:'none',rx:0,
+pcb:{no:'08',name:'circuit',slug:'circuit',rx:0,
   win:[232,652,1072].map(t=>[72,t+50,456,320]),
   pal:['#181818','#C4C4C4','#EEEEEE','#1B66FF'],
   desc:`the booth as a circuit board. a camera in a ring of twelve blue leds up top, three display modules showing your frames, and the cxc logo laser-marked on <code>U1</code>, the chip that runs them. matte black, silver pads, white silkscreen.`,
@@ -1064,7 +1042,7 @@ pcb:{no:'08',name:'circuit',slug:'circuit',treat:'none',rx:0,
     return {bg:`<defs>${d}</defs>${o}`,over};
   }},
 
-survey:{no:'09',name:'field survey',slug:'field-survey',treat:'none',rx:0,
+survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
   win:[[106,262,458,340],[36,676,458,340],[106,1090,458,340]],
   pal:['#082B71','#1B66FF','#F7F7F7'],
   desc:`a navy survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
@@ -1115,7 +1093,6 @@ ${over}
 }
 function mount(el){
   const d=D[el.dataset.d],u='s'+(UID++);
-  el.classList.add('t-'+d.treat);
   el.innerHTML=d.win.map(([x,y,w,h],i)=>{const b=1.5;
     return `<div class="win" style="left:${(x-b)/6}%;top:${(y-b)/18}%;width:${(w+2*b)/6}%;height:${(h+2*b)/18}%"><img alt="" data-i="${i}"></div>`}).join('')+frameSVG(d,u);
   if(PH.length)el.querySelectorAll('img').forEach(im=>{im.src=PH[im.dataset.i]});
@@ -1256,24 +1233,12 @@ function fontCSS(){
   })());
 }
 function cover(ctx,im,x,y,w,h){const iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(w/iw,h/ih),sw=w/s,sh=h/s;ctx.drawImage(im,(iw-sw)/2,(ih-sh)/2,sw,sh,x,y,w,h)}
-const hex=h=>[1,3,5].map(o=>parseInt(h.slice(o,o+2),16));
-const NV=hex(C.navy),BL=hex(C.blue),SM=hex(C.smoke);
-function treatPx(ctx,x,y,w,h,t){
-  if(t==='none')return;
-  const id=ctx.getImageData(x,y,w,h),p=id.data;
-  for(let k=0;k<p.length;k+=4){
-    let l=(.2126*p[k]+.7152*p[k+1]+.0722*p[k+2])/255;
-    if(t==='bw'){l=Math.min(1,Math.max(0,((l-.5)*1.15+.5)*1.04))*255;p[k]=p[k+1]=p[k+2]=l}
-    else{const lo=l<.5,a=lo?l*2:l*2-1,A=lo?NV:BL,B=lo?BL:SM;for(let c=0;c<3;c++)p[k+c]=A[c]+(B[c]-A[c])*a}
-  }
-  ctx.putImageData(id,x,y);
-}
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function renderPNG(id,mode){
   const d=D[id],S=2,cv=canvas(600*S,1800*S),ctx=cv.getContext('2d');
   if(mode==='strip')d.win.forEach(([x,y,w,h],i)=>{
     if(!PIMG[i])return;const X=Math.round((x-1)*S),Y=Math.round((y-1)*S),W=Math.round((w+2)*S),H=Math.round((h+2)*S);
-    cover(ctx,PIMG[i],X,Y,W,H);if(!document.body.classList.contains('raw'))treatPx(ctx,X,Y,W,H,d.treat);
+    cover(ctx,PIMG[i],X,Y,W,H);
   });
   const svg=frameSVG(d,'x'+(UID++),await fontCSS()),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
   try{const im=await loadImg(url);await wait(80);ctx.drawImage(im,0,0,cv.width,cv.height)}
@@ -1285,7 +1250,7 @@ async function exportPNG(id,mode){
   toast('Rendering…');
   try{save(await renderPNG(id,mode),name);toast('Saved')}catch(e){toast('Export failed')}
 }
-const frameData=id=>{const d=D[id];return {strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx,treatment:d.treat}};
+const frameData=id=>{const d=D[id];return {strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx}};
 function saveJSON(id){
   const d=D[id];save(new Blob([JSON.stringify(frameData(id),null,2)],{type:'application/json'}),`cxc-w27-strip-${d.no}-${d.slug}-frames.json`);toast('Saved');
 }
@@ -1338,7 +1303,6 @@ function bind(){
   $('b-up').onclick=()=>$('file').click();
   $('file').onchange=e=>{useFiles(e.target.files);e.target.value=''};
   $('file1').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)useOne(SLOT,f)};
-  $('b-tr').onchange=e=>document.body.classList.toggle('raw',!e.target.checked);
   $('b-prev').onclick=()=>stepBy(-1);
   $('b-next').onclick=()=>stepBy(1);
   $('exports').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x||!CUR)return;
