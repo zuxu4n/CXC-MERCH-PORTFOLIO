@@ -297,16 +297,6 @@ const GOATPX=[
 '...#.#....#.#...',
 '...#.#....#.#...',
 '...#.#....#.#...'];
-const SHEEPPX=[
-'..##.##.##......',
-'.##########.##..',
-'############.###',
-'#############.##',
-'############.###',
-'.##########..##.',
-'..##.##.##......',
-'..#.#...#.#.....',
-'..#.#...#.#.....'];
 
 /* pixel letters for Goat 0.99: 11 cells tall, strokes two cells wide */
 const PXFONT={
@@ -381,7 +371,7 @@ const DESIGNS=[
  bow:A=>({loopL:A.logo-2.5,loopR:A.best-1.5,tailL:A.place-2,tailR:A.chev-3,knot:A.badge+7.6-10.8,band:A.best+30})},
 
 {key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
- alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and a faint sheep 0.01 in a dashed box.',
+ alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and the CXC logo.',
  paint(c,A){
    // the ribbon is the model's view of the goat, all on one 0.8 mm grid: blue where it looks away,
    // warming to white where it found the goat
@@ -394,9 +384,8 @@ const DESIGNS=[
    const word=pxWord('G.O.A.T.'),t0=b1+7,t1=t0+word[0].length;
    const o1={wt:700,sz:2.75,ls:.05},o2={sz:2.5,ls:.05};
    const cx=(t1+7)*P,cw=Math.max(T(c,'greatest_of_all_time',0,0,{...o1,draw:false}),T(c,'= True   # 14 ms',0,0,{...o2,draw:false}));
-   const sO={wt:700,sz:2.3,ls:.05},s0=Math.ceil((cx+cw+5)/P),stN=Math.ceil((T(c,'sheep 0.01',0,0,{...sO,draw:false})+2)/P),sN=Math.max(stN,16)+2;
-   const lh=5.2,lx=(s0+sN+7)*P,R=Math.ceil((lx+559*lh/163+6)/4)*4,NI=Math.round(R/P);
-   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.code=cx;A.sheep=s0*P;A.logo=lx;
+   const lh=5.2,lw=559*lh/163,R=Math.ceil((cx+cw+lw+12)/4)*4,lx=Math.round((cx+cw+R+b0*P-lw)/2/P)*P,NI=Math.round(R/P);
+   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.code=cx;A.logo=lx;A.lw=lw;
    // the heat map: a body lobe and a head lobe that burn through to white around the goat, stepped and
    // roughened per cell like an upsampled activation map. Everywhere else the model isn't looking: plain blue.
    const hx=(g0+7.5)*P,hy=(gj+7.5)*P,kx=(g0+12.5)*P,ky=(gj+3)*P,rnd=rng(8191),per=d=>((d%R)+R*1.5)%R-R/2;
@@ -420,14 +409,10 @@ const DESIGNS=[
    // G.O.A.T. in pixel letters, with a navy shadow one cell down and right
    pix(word,t0+1,5,nv);pix(word,t0,4,wh);
    T(c,'greatest_of_all_time',cx,W/2-.75,{...o1,fill:wh});T(c,'= True   # 14 ms',cx,W/2+2.95,{...o2,fill:warm(.55)});
-   // the sheep it barely noticed
-   c.strokeStyle=wh;c.lineWidth=.3;c.setLineDash([.9,.7]);c.strokeRect(s0*P+.15,P+.15,sN*P-.3,18*P-.3);c.setLineDash([]);
-   c.strokeRect(s0*P+.15,P+.15,stN*P,4*P-.3);T(c,'sheep 0.01',s0*P+1,P+1.6+capH(MONO,700,2.3)/2,{...sO,fill:wh});
-   c.globalAlpha=.55;pix(SHEEPPX,s0+Math.round((sN-16)/2),8,nv);c.globalAlpha=1;
    logo(c,lx,W/2-lh/2,lh,wh);
    return R;
  },
- bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.code-1.5,tailR:A.sheep-1,knot:A.logo-1,band:A.code})},
+ bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.code-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.code})},
 
 {key:'terrain',no:'04',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
