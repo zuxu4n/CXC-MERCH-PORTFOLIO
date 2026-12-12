@@ -296,6 +296,7 @@ const FM=`font-family="${MONO}"`,FG=`font-family="${GROT}" font-weight="800"`;
 const ADV=.632;                                 // Atkinson Hyperlegible Mono advance, em
 const MW=(s,px)=>[...s].length*px*ADV;          // mono text width
 const LOGO=document.getElementById('cxc').innerHTML;
+const LOGOX=document.querySelectorAll('#cxc path')[1].getAttribute('d');   // the logo's X on its own: 173 × 163, from 0,0
 
 /* ───────────── noise ───────────── */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -392,6 +393,7 @@ function paintLoss(){
 
 /* ───────────── svg helpers ───────────── */
 const logo=(u,x,y,w,fill)=>`<use href="#cxc-${u}" x="${x}" y="${y}" width="${w}" height="${(w*163/559).toFixed(2)}" fill="${fill}"/>`;
+const logoX=(x,y,h,fill)=>`<path transform="translate(${x} ${y}) scale(${(h/163).toFixed(5)})" d="${LOGOX}" fill="${fill}"/>`;
 const cr=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,t=1/6;
   d+=`C${(b[0]+(c[0]-a[0])*t).toFixed(1)} ${(b[1]+(c[1]-a[1])*t).toFixed(1)} ${(c[0]-(e[0]-b[0])*t).toFixed(1)} ${(c[1]-(e[1]-b[1])*t).toFixed(1)} ${c[0]} ${c[1]}`}return d};
 const bars=(seed,x,y,w,h,col,op)=>{const r=rng(seed);let s='',cx=x;while(cx<x+w){const bw=1.5+Math.floor(r()*4)*1.5,gap=1.5+Math.floor(r()*3)*1.5;if(cx+bw>x+w)break;s+=`<rect x="${cx.toFixed(1)}" y="${y}" width="${bw}" height="${h}"/>`;cx+=bw+gap}return `<g fill="${col}" fill-opacity="${op}">${s}</g>`};
@@ -677,7 +679,7 @@ nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
     return {bg:`<rect width="600" height="1800" fill="#fff"/>
 <rect width="600" height="70" fill="#EEEEEE"/>
 <rect x="24" y="20" width="300" height="50" fill="#fff"/><rect x="24" y="20" width="300" height="3" fill="${C.blue}"/>
-<rect x="42" y="36" width="15" height="19" rx="2" fill="${C.blue}"/><path d="M45.5 42h8M45.5 46h8M45.5 50h5" stroke="#fff" stroke-width="1.4"/>
+${logoX(41.5,38,15,C.blue)}
 <text x="68" y="51" ${FM} font-size="15" fill="${C.black}">photobooth.ipynb</text>
 <path d="M298 40.5l9 9M307 40.5l-9 9" stroke="${C.mid}" stroke-width="1.6"/>
 <text x="552" y="51" ${FM} font-size="13" fill="${C.mid}" text-anchor="end">cxc-w27</text><circle cx="565" cy="46.5" r="6" fill="none" stroke="${C.black}" stroke-width="1.6"/>
