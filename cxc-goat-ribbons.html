@@ -369,34 +369,55 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.code-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.code})},
 
-{key:'terrain',no:'04',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
- alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
+{key:'terrain',no:'04',name:'Uncharted',w:16,base:'#1B66FF',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
+ alt:'Goat plush wearing a blue satin bow printed as a survey map of uncharted ground: white contour lines on brand blue, the summits rising as darker blue and navy islands, summit heights 0206 to 0208, and a tiny white pixel goat on the highest peak.',
  paint(c,A){
+   // a survey of uncharted ground in brand blue: the land darkens toward navy as it climbs, under white
+   // contours, and the goat stands on the highest summit
    const R=164,W=16,st=.2,GW=Math.round(R/st)+1,GH=Math.round(W/st)+1,f=new Float32Array(GW*GH);
    const pk=[[24,8.6,.92,11,5],[80,7.2,1.12,12.5,5.6],[134,8.4,1.42,11.5,5.2]];
-   const TAU=Math.PI*2;
+   const TAU=Math.PI*2,wh=C.smoke,nv=C.navy;
    const h=(x,y)=>{let v=0;for(const[px,py,a,sx,sy]of pk){const dx=((x-px)%R+R*1.5)%R-R/2;v+=a*Math.exp(-dx*dx/(2*sx*sx)-(y-py)**2/(2*sy*sy))}
      return v+.17*Math.sin(TAU*3*x/R+.7+.24*y)+.11*Math.sin(TAU*5*x/R+2.1-.33*y)+.045*Math.sin(TAU*9*x/R+4+.5*y)+.02*Math.sin(TAU*14*x/R+1.3-.62*y)};
    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)f[j*GW+i]=h(i*st,j*st);
+   // the high ground in steps, darker as it climbs: brand blue below 0.6, then blue-dark, deeper, and navy above
+   // 1.2, so each summit is an island a step higher than the last. Painted once per resolution.
+   const CUT=[.6,.9,1.2],ab=(a,b,t)=>{const P=hex(a),Q=hex(b);return P.map((v,k)=>Math.round(v+(Q[k]-v)*t))};
+   const TINT=[hex(C.blue),hex(C.blueD),ab(C.blueD,nv,.55),hex(nv)];
+   const m=c.getTransform(),sx=Math.hypot(m.a,m.b),sy=Math.hypot(m.c,m.d),key=sx.toFixed(4)+'/'+sy.toFixed(4);
+   const cache=this._tint||(this._tint=new Map());let tint=cache.get(key);
+   if(!tint){
+     const PW=Math.max(1,Math.ceil(R*sx-.001)),PH=Math.max(1,Math.ceil(W*sy-.001));tint=mk(PW,PH);
+     const g=tint.getContext('2d'),id=g.createImageData(PW,PH),D=id.data;
+     for(let py=0;py<PH;py++){const gy=Math.min(GH-1.0001,(py+.5)*W/PH/st),j=gy|0,v=gy-j;
+       for(let px=0;px<PW;px++){const gx=Math.min(GW-1.0001,(px+.5)*R/PW/st),i=gx|0,u=gx-i,k=j*GW+i;
+         const z=(f[k]+(f[k+1]-f[k])*u)*(1-v)+(f[k+GW]+(f[k+GW+1]-f[k+GW])*u)*v;
+         let b=0;while(b<CUT.length&&z>=CUT[b])b++;
+         const o=(py*PW+px)*4,col=TINT[b];D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=255}}
+     g.putImageData(id,0,0);cache.set(key,tint);
+   }
+   c.drawImage(tint,0,0,R,W);
+   // white contours: every tenth of a unit faint, every third one solid, so the island edges are drawn
    const seg=(p,q)=>{c.moveTo(p[0]*st,p[1]*st);c.lineTo(q[0]*st,q[1]*st)};
    c.lineCap='round';c.lineJoin='round';
-   let idx=0;for(let L=-.5;L<1.75;L+=.1,idx++){const maj=idx%5===0;c.beginPath();marching(f,GW,GH,L,seg);c.strokeStyle=maj?C.smoke:C.blue;c.lineWidth=maj?.3:.2;c.stroke()}
-   const nv=this.base,wh=C.smoke;
-   const ko=(x,y,w,hh)=>{c.fillStyle=nv;c.fillRect(x,y,w,hh)};
+   for(let n=-5;n<=17;n++){const L=n/10,maj=(n+30)%3===0;c.beginPath();marching(f,GW,GH,L,seg);
+     c.strokeStyle=maj?wh:'rgba(247,247,247,.36)';c.lineWidth=maj?.24:.12;c.stroke()}
+   // the summits: a white triangle edged in navy, the height on a navy tag, the goat on the highest
+   const plate=(x,y,w,hh)=>{c.fillStyle=nv;c.fillRect(x,y,w,hh)},lO={wt:700,sz:2.3,ls:.12};
    const tops=pk.map(([px,py])=>{let best=-9,bx=px,by=py;for(let y=1;y<=W-1;y+=.1)for(let x=px-6;x<=px+6;x+=.1){const v=h(x,y);if(v>best){best=v;bx=x;by=y}}return[bx,by]});
    tops.forEach(([x,y],i)=>{
-     const lab='0'+(206+i),lw=T(c,lab,0,0,{wt:700,sz:2.3,ls:.12,draw:false});
-     const goat=i===2;
+     const lab='0'+(206+i),lw=T(c,lab,0,0,{...lO,draw:false}),goat=i===2;
+     c.beginPath();c.moveTo(x,y+.05);c.lineTo(x+.95,y+1.55);c.lineTo(x-.95,y+1.55);c.closePath();
+     c.strokeStyle=nv;c.lineWidth=.55;c.stroke();c.fillStyle=wh;c.fill();
      if(goat){halo(c,GOATPX,x-3.4,y-6.2,.42,nv,.45);sprite(c,GOATPX,x-3.4,y-6.2,.42,wh)}
      const tx=goat?x-lw-2.6:x+2.2,ty=goat?y+4.4:y+.9;
-     ko(x-1.2,y-.2,2.4,1.9);c.fillStyle=wh;c.beginPath();c.moveTo(x,y+.05);c.lineTo(x+.95,y+1.55);c.lineTo(x-.95,y+1.55);c.closePath();c.fill();
-     ko(tx-.5,ty-2.2,lw+1,2.9);T(c,lab,tx,ty,{wt:700,sz:2.3,ls:.12,fill:wh});
+     plate(tx-.6,ty-2.25,lw+1.2,3);T(c,lab,tx,ty,{...lO,fill:wh});
    });
    A.p1=tops[0][0];A.p2=tops[1][0];A.p3=tops[2][0];
    A.txt=44;
-   const t2='43°28′N 80°32′W',w2=T(c,t2,0,0,{sz:2.35,ls:.16,draw:false});A.coord=100;
-   ko(99.4,1.2,w2+1.2,3.2);T(c,t2,100,3.75,{sz:2.35,ls:.16,fill:wh});
-   A.logo=148.6;ko(147.7,9.6,14.8,5.4);logo(c,148.6,10.5,3.8,C.blue);
+   const t2='43°28′N 80°32′W',cO={sz:2.35,ls:.16},w2=T(c,t2,0,0,{...cO,draw:false});A.coord=100;
+   plate(99.3,1.15,w2+1.4,3.3);T(c,t2,100,3.75,{...cO,fill:wh});
+   A.logo=148.6;plate(147.6,9.5,15,5.6);logo(c,148.6,10.4,3.8,wh);
    return R;
  },
  bow:A=>({loopL:A.p2-17,loopR:A.p3-4,tailL:A.txt-2,tailR:A.coord-3,knot:A.p1-6,band:A.logo-10})}
