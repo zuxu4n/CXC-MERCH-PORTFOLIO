@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CXC W27 Merch · Jason Li</title>
+<meta name="description" content="Merch for CXC W27 by Jason Li: microfiber cloths, goat ribbons and photobooth strips.">
+<meta name="author" content="Jason Li">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('pre');
+  /* if anything below fails, show the page anyway */
+  setTimeout(function(){document.documentElement.classList.remove('pre')},2500);
+}
+</script>
+<style>
+/* VOICE   nerdy, playful, print-shop precise
+   IDEA    one press sheet and no scrolling: the logo with its goat, the designer's name, and a button for every page,
+           each holding a fan of that page's designs. Point at a card to open that design
+   DATA    the buttons come from pages.js, so a page added there gets its button here on its own
+   COLOUR  smoke, grey grid, cxc blue #1B66FF, black
+   TYPE    Inter Tight 800, Atkinson Hyperlegible Mono for the small labels */
+:root{
+  --smoke:#F7F7F7;--grey:#E8E8E8;--well:#EBEBEA;--dark:#333130;--black:#101010;--blue:#1B66FF;
+  --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;
+  --grot:'Alte Haas Grotesk','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --m:clamp(12px,2.6vmin,30px);           /* round the sheet, where the crop marks go */
+  --p:clamp(14px,3.2vmin,40px);           /* inside the sheet */
+  --g:clamp(8px,1.5vmin,16px);            /* between the buttons */
+  --lh:clamp(60px,min(24vh,19vw),260px);  /* the logo's height: everything above the buttons follows it */
+}
+@supports (height:1dvh){:root{--lh:clamp(60px,min(24dvh,19vw),260px)}}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+body{background-color:var(--grey);color:var(--black);font-family:var(--grot);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(16,16,16,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.045) 1px,transparent 1px);
+  background-size:88px 88px;background-position:50% 50%}
+a{color:inherit}
+svg.defs{position:absolute;width:0;height:0;overflow:hidden}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ── the sheet, trimmed ── */
+.stage{height:100vh;height:100dvh;padding:var(--m);display:grid}
+.press{position:relative;display:grid;min-height:0;--cl:calc(var(--m) * .62);--co:calc(var(--m) * .2)}
+.cm{position:absolute;width:0;height:0}
+.cm::before,.cm::after{content:"";position:absolute;background:var(--black)}
+.cm::before{width:var(--cl);height:1px}
+.cm::after{width:1px;height:var(--cl)}
+.cm.tl{left:0;top:0}.cm.tl::before{right:var(--co);top:0}.cm.tl::after{left:0;bottom:var(--co)}
+.cm.tr{right:0;top:0}.cm.tr::before{left:var(--co);top:0}.cm.tr::after{left:-1px;bottom:var(--co)}
+.cm.bl{left:0;bottom:0}.cm.bl::before{right:var(--co);top:-1px}.cm.bl::after{left:0;top:var(--co)}
+.cm.br{right:0;bottom:0}.cm.br::before{left:var(--co);top:-1px}.cm.br::after{left:-1px;top:var(--co)}
+.sheet{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);row-gap:calc(var(--p) * .75);min-height:0;padding:var(--p);
+  background:var(--smoke);box-shadow:0 1px 1px rgba(16,16,16,.08),0 44px 70px -50px rgba(16,16,16,.55)}
+
+/* ── the masthead: logo, goat, stamp, name ── */
+.mast{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--p);padding-top:calc(var(--lh) * .36)}
+.logo{display:block;flex:none;width:calc(var(--lh) * 3.4294);height:var(--lh);overflow:visible;fill:var(--dark)}
+.side{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:calc(var(--lh) * -.36)}
+.stamp{display:block;width:calc(var(--lh) * .62);height:auto;aspect-ratio:1;color:var(--blue);transform:rotate(-12deg);mix-blend-mode:multiply;pointer-events:none}
+.stamp text{fill:currentColor;font:800 50px var(--grot);letter-spacing:-.04em}
+.by{font:800 clamp(16px,calc(var(--lh) * .17),40px)/.86 var(--grot);letter-spacing:-.035em;white-space:nowrap}
+/* the goat on the first C: point at it and the detector finds it */
+.goat{cursor:default}
+.gp{fill:var(--black);transform-box:fill-box;transform-origin:50% 100%}
+.goat.hop .gp{animation:hop .66s var(--ease)}
+@keyframes hop{0%{transform:none}30%{transform:translateY(-15px)}54%{transform:none}66%{transform:scale(1.07,.88)}82%{transform:none}}
+.det{opacity:0;transition:opacity .2s}
+.det .db{fill:rgba(27,102,255,.07);stroke:var(--blue);stroke-width:.6;stroke-dasharray:2 2}
+.det .dc{fill:none;stroke:var(--blue);stroke-width:2;transform-box:fill-box;transform-origin:50% 50%}
+.det .dl{fill:var(--blue)}
+.det text{font-family:var(--mono);font-size:8.4px;fill:var(--smoke);letter-spacing:.02em}
+.spot .det{opacity:1}
+.spot .det .dc{animation:lock .5s var(--ease)}
+@keyframes lock{from{transform:scale(1.3);opacity:0}to{transform:none;opacity:1}}
+
+/* ── the buttons: one a page, in rows that pages.js decides the number of ── */
+.deck{display:flex;flex-direction:column;gap:var(--g);min-height:0}
+.lane{flex:1 1 0;display:flex;gap:var(--g);min-height:0}
+.pn{--pp:clamp(10px,5cqmin,22px);position:relative;isolation:isolate;flex:1 1 0;min-width:0;min-height:0;container-type:size;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+  background:var(--well);box-shadow:inset 0 0 0 1px rgba(16,16,16,.05);overflow:hidden}
+.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--black);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease)}
+.fan{grid-row:1;grid-column:1;position:relative;min-width:0;min-height:0;pointer-events:none}
+.pn-a{grid-row:2;grid-column:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 var(--pp) var(--pp);text-decoration:none;transition:color .3s}
+.pn-a::after{content:"";position:absolute;inset:0;z-index:1}
+.pn-a:focus-visible{outline:none}
+.pn-a:focus-visible::after{box-shadow:inset 0 0 0 3px var(--blue)}
+.pn-t{flex:0 1 auto;min-width:0;max-width:100%;font:800 clamp(16px,7.6cqi,36px)/.95 var(--grot);letter-spacing:-.04em;text-wrap:balance}
+.pn-go{flex:none;display:grid;place-items:center;width:clamp(34px,12cqmin,56px);aspect-ratio:1;background:var(--black);color:var(--smoke);
+  font:800 clamp(15px,5cqmin,24px)/1 var(--grot);transition:transform .45s var(--ease),background .2s}
+/* wide and short: the name on the left, the fan on the right */
+.pn.band{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+.pn.band .fan{grid-column:2;grid-row:1}
+.pn.band .pn-a{grid-column:1;grid-row:1;flex-direction:column;align-items:flex-start;padding:var(--pp)}
+.pn.band .pn-t{font-size:clamp(15px,min(11cqb,7cqi),32px)}
+/* the fan: every card turns about a point one card below its foot */
+.fc{position:absolute;left:50%;bottom:var(--b,8px);height:var(--h,120px);display:block;text-decoration:none;
+  transform-origin:50% 200%;transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg)));transition:transform .55s var(--ease),opacity .3s}
+.fc img{display:block;height:100%;width:auto;filter:drop-shadow(0 8px 10px rgba(16,16,16,.28));user-select:none;-webkit-user-drag:none}
+.fc.ph{width:calc(var(--h,120px) * var(--ar,.75));border:1.5px dashed rgba(16,16,16,.28);background:rgba(247,247,247,.6)}
+.fc b{position:absolute;left:50%;bottom:9%;padding:6px 8px;background:var(--blue);color:#fff;white-space:nowrap;pointer-events:none;
+  font:400 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  opacity:0;transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * -1.18)) translateY(6px);transition:opacity .2s,transform .3s var(--ease)}
+@media (hover:hover){
+  .fc{pointer-events:auto}
+  .pn:hover::before{transform:none}
+  .pn:hover .pn-a{color:var(--smoke)}
+  .pn:hover .pn-go{background:var(--blue);transform:translateX(5px)}
+  .pn:hover .fc{transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * 1.18)) translateY(-6px)}
+  .pn:hover .fc.ph{border-color:rgba(247,247,247,.35);background:transparent}
+  .pn .fc:hover{transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * 1.18)) translateY(-26px);z-index:60!important}
+  .fc:hover b{opacity:1;transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * -1.18))}
+}
+.pn:has(.pn-a:focus-visible)::before{transform:none}
+.pn:has(.pn-a:focus-visible) .pn-a{color:var(--smoke)}
+.pn:has(.pn-a:focus-visible) .pn-go{background:var(--blue)}
+
+/* ── coming in: the sheet, the letters, the goat, the stamp, then each fan is dealt ── */
+.sheet{transition:opacity .5s ease,transform .8s var(--ease)}
+.pre .sheet{opacity:0;transform:translateY(14px)}
+.lt{transition:transform .8s var(--ease) calc(.12s + var(--i,0) * .08s),opacity .4s ease calc(.12s + var(--i,0) * .08s)}
+.pre .lt{opacity:0;transform:translateY(40px)}
+.gw{transition:transform .55s cubic-bezier(.3,1.45,.55,1) .62s,opacity .15s ease .62s}
+.pre .gw{opacity:0;transform:translateY(-34px)}
+.stamp{transition:transform .5s cubic-bezier(.3,1.6,.55,1) .8s,opacity .15s ease .8s}
+.pre .stamp{opacity:0;transform:rotate(-12deg) scale(1.7)}
+.by{transition:transform .7s var(--ease) .5s,opacity .5s ease .5s}
+.pre .by{opacity:0;transform:translateY(10px)}
+.pn{transition:transform .8s var(--ease) calc(.3s + var(--i,0) * .08s),opacity .5s ease calc(.3s + var(--i,0) * .08s)}
+.pre .pn{opacity:0;transform:translateY(26px)}
+.deal .fc{opacity:0;transform:translateX(-50%) translateY(30%) rotate(0deg)}
+.dealing .fc{transition:transform .9s var(--ease) calc(var(--d0,0ms) + var(--j,0) * 55ms),opacity .35s ease calc(var(--d0,0ms) + var(--j,0) * 55ms)}
+
+/* phones: the logo across the sheet, the stamp on its corner, the name under it */
+@media (max-width:640px){
+  :root{--lh:min(calc((100vw - 2 * var(--m) - 2 * var(--p)) / 3.43),17vh)}
+  @supports (height:1dvh){:root{--lh:min(calc((100vw - 2 * var(--m) - 2 * var(--p)) / 3.43),17dvh)}}
+  .mast{display:grid;justify-content:stretch;padding-top:calc(var(--lh) * .46)}
+  .side{display:contents}
+  .stamp{position:absolute;top:calc(var(--p) * -.55);right:calc(var(--p) * -.3);width:calc(var(--lh) * .6)}
+  .by{justify-self:end;margin-top:calc(var(--lh) * .12);font-size:clamp(15px,calc(var(--lh) * .2),22px)}
+}
+/* too short to hold everything: let it scroll rather than crush it */
+@media (max-height:340px){
+  html,body{height:auto;overflow:auto}
+  .stage{height:340px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fc,.fc b,.pn::before,.pn-a,.pn-go,.det{transition:none}
+  .goat.hop .gp,.spot .det .dc{animation:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="cxc" viewBox="0 0 559 163">
+      <path d="M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z"/>
+      <path transform="translate(193 0)" d="M10,0H68A4,4 0 0 1 72,4V38A8,8 0 0 0 80,46H94A8,8 0 0 0 102,38V4A4,4 0 0 1 106,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H131A8,8 0 0 0 123,76V87A8,8 0 0 0 131,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H106A4,4 0 0 1 102,159V125A8,8 0 0 0 94,117H80A8,8 0 0 0 72,125V159A4,4 0 0 1 68,163H10A10,10 0 0 1 0,153V99A4,4 0 0 1 4,95H42A8,8 0 0 0 50,87V76A8,8 0 0 0 42,68H4A4,4 0 0 1 0,64V10A10,10 0 0 1 10,0Z"/>
+      <path transform="translate(386 0)" d="M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h1 class="vh">CXC W27 merch, by Jason Li</h1>
+
+<main class="stage">
+  <div class="press">
+    <i class="cm tl" aria-hidden="true"></i><i class="cm tr" aria-hidden="true"></i><i class="cm bl" aria-hidden="true"></i><i class="cm br" aria-hidden="true"></i>
+    <div class="sheet">
+
+      <header class="mast" id="mast">
+        <svg class="logo" viewBox="0 0 559 163" role="img" aria-label="CXC">
+          <g class="lt" style="--i:0"><path d="M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z"/></g>
+          <g class="lt" style="--i:1"><path transform="translate(193 0)" d="M10,0H68A4,4 0 0 1 72,4V38A8,8 0 0 0 80,46H94A8,8 0 0 0 102,38V4A4,4 0 0 1 106,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H131A8,8 0 0 0 123,76V87A8,8 0 0 0 131,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H106A4,4 0 0 1 102,159V125A8,8 0 0 0 94,117H80A8,8 0 0 0 72,125V159A4,4 0 0 1 68,163H10A10,10 0 0 1 0,153V99A4,4 0 0 1 4,95H42A8,8 0 0 0 50,87V76A8,8 0 0 0 42,68H4A4,4 0 0 1 0,64V10A10,10 0 0 1 10,0Z"/></g>
+          <g class="lt" style="--i:2"><path transform="translate(386 0)" d="M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z"/></g>
+          <g class="gw"><g class="goat" id="goat">
+            <rect x="18" y="-76" width="86" height="80" fill="transparent"/>
+            <path class="gp" d="M62 -52h4v4h-4zM66 -48h4v4h-4zM66 -44h8v4h-8zM62 -40h20v4h-20zM66 -36h24v4h-24zM30 -32h4v4h-4zM66 -32h16v4h-16zM34 -28h44v4h-44zM82 -28h4v4h-4zM34 -24h44v4h-44zM34 -20h44v4h-44zM38 -16h36v4h-36zM38 -12h4v4h-4zM46 -12h4v4h-4zM66 -12h4v4h-4zM74 -12h4v4h-4zM38 -8h4v4h-4zM46 -8h4v4h-4zM66 -8h4v4h-4zM74 -8h4v4h-4zM38 -4h4v4h-4zM46 -4h4v4h-4zM66 -4h4v4h-4zM74 -4h4v4h-4z"/>
+            <g class="det">
+              <rect class="db" x="24" y="-58" width="72" height="60"/>
+              <path class="dc" d="M24 -49V-58H33M87 -58H96V-49M96 -7V2H87M33 2H24V-7"/>
+              <rect class="dl" x="24" y="-70.6" width="54" height="12.6"/>
+              <text x="27.6" y="-61.4">goat 0.99</text>
+            </g>
+          </g></g>
+        </svg>
+        <div class="side">
+          <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="0 7.42" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <use href="#cxc" x="62" y="62" width="76" height="22.2" fill="currentColor"/>
+            <text x="100" y="138" text-anchor="middle">W27</text>
+          </svg>
+          <p class="by">Jason Li</p>
+        </div>
+      </header>
+
+      <nav class="deck" id="deck" aria-label="Merch pages">
+        <div class="lane">
+          <div class="pn"><a class="pn-a" href="cxc-microfiber-cloths.html"><span class="pn-t">Microfiber cloths</span><span class="pn-go" aria-hidden="true">→</span></a></div>
+          <div class="pn"><a class="pn-a" href="cxc-goat-ribbons.html"><span class="pn-t">Goat ribbons</span><span class="pn-go" aria-hidden="true">→</span></a></div>
+          <div class="pn"><a class="pn-a" href="cxc-photobooth-strips.html"><span class="pn-t">Photobooth strips</span><span class="pn-go" aria-hidden="true">→</span></a></div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+</main>
+
+<script src="pages.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement;
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HOVER=matchMedia('(hover: hover)');
+const T0=performance.now(),RAD=Math.PI/180;
+
+/* the registry: see pages.js */
+const PAGES=(Array.isArray(window.CXC_PAGES)?window.CXC_PAGES:[]).filter(p=>p&&typeof p.href==='string'&&p.href);
+const designsOf=p=>Array.isArray(p.designs)?p.designs.filter(d=>d&&d.name):[];
+const linkTo=(p,d)=>d.href?(d.href.charAt(0)==='#'?p.href+d.href:d.href):p.href;
+
+const deck=$('deck');
+let panels=[],laneKey='';
+
+/* ───────────── one button a page, holding a fan of its designs ───────────── */
+function build(){
+  panels=PAGES.map((p,i)=>{
+    const ds=designsOf(p),list=ds.length?ds:[null,null,null],n=list.length,mid=(n-1)/2;
+    const cards=list.map((d,k)=>{
+      const st=`--k:${(k-mid).toFixed(2)};--j:${k};z-index:${2+n-Math.round(Math.abs(k-mid)*2)}`;
+      if(!d)return `<span class="fc ph" style="${st}"></span>`;
+      return `<a class="fc${d.img?'':' ph'}" href="${esc(linkTo(p,d))}" tabindex="-1" style="${st}">`+
+        (d.img?`<img src="${esc(d.img)}" alt="" decoding="async" draggable="false">`:'')+`<b>${esc(d.name)}</b></a>`;
+    }).join('');
+    const el=document.createElement('div');
+    el.className='pn';el.style.setProperty('--i',i);
+    el.innerHTML=`<div class="fan" aria-hidden="true">${cards}</div>`+
+      `<a class="pn-a" href="${esc(p.href)}"><span class="pn-t">${esc(p.title||p.href)}</span><span class="pn-go" aria-hidden="true">→</span></a>`;
+    return el;
+  });
+}
+
+/* ───────────── rows: buttons a little wider than tall, wider still on phones ───────────── */
+function arrange(){
+  const N=panels.length,W=deck.clientWidth,H=deck.clientHeight;if(!N||!W||!H)return;
+  const g=parseFloat(getComputedStyle(deck).rowGap)||0,T=W<640?1.45:1.2;
+  let best=null;
+  for(let c=1;c<=N;c++){
+    const r=Math.ceil(N/c),w=(W-(c-1)*g)/c,h=(H-(r-1)*g)/r,s=Math.abs(Math.log(w/h/T))+.18*(c*r-N);
+    if(!best||s<best.s)best={r,s};
+  }
+  const rows=[];
+  for(let i=0,left=N;i<best.r;i++){const s=Math.ceil(left/(best.r-i));rows.push(s);left-=s}
+  if(rows.join()!==laneKey){
+    laneKey=rows.join();let k=0;
+    deck.replaceChildren(...rows.map(s=>{const lane=document.createElement('div');lane.className='lane';lane.append(...panels.slice(k,k+s));k+=s;return lane}));
+  }
+  panels.forEach(p=>p.classList.toggle('band',p.clientWidth>p.clientHeight*1.5));
+  panels.forEach(fitTitle);
+  panels.forEach(fitFan);
+}
+
+/* a long page name shrinks to fit its button rather than spill out of it */
+function fitTitle(pn){
+  const t=pn.querySelector('.pn-t');t.style.fontSize='';
+  let f=parseFloat(getComputedStyle(t).fontSize);
+  for(let i=0;i<8&&f>12&&t.scrollWidth>t.clientWidth+1;i++){
+    f=Math.max(12,Math.floor(f*Math.min(.94,t.clientWidth/t.scrollWidth)));t.style.fontSize=f+'px';
+  }
+}
+
+/* the biggest cards that fit, spread as far as the button allows */
+function fitFan(pn){
+  const fan=pn.querySelector('.fan'),cards=fan?[...fan.children]:[],n=cards.length;if(!n)return;
+  const W=fan.clientWidth,H=fan.clientHeight;if(!W||!H)return;
+  const ar=Math.max(...cards.map(c=>+c.dataset.ar||.75));
+  const st0=n>1?Math.min(12,46/(n-1)):0,mid=(n-1)/2;
+  const hov=HOVER.matches,HM=hov?1.18:1,L=hov?32:10;      /* pointing spreads the fan and lifts a card 26px */
+  const size=k=>{
+    const th=mid*st0*k*HM*RAD,fw=ar*Math.cos(th)+4*Math.sin(th),drop=ar/2*Math.sin(th)+1-Math.cos(th);
+    return {k,drop,hW:W*.92/fw,hH:(H-L)/(1+drop)};        /* fw: the fan's width, in card heights */
+  };
+  let s=size(1);
+  for(let i=19;i>=15&&s.hW<s.hH;i--)s=size(i/20);          /* too narrow: close the fan a little, down to 75% */
+  const nh=cards.map(c=>+c.dataset.nh).filter(Boolean);
+  const h=Math.max(20,Math.min(s.hW,s.hH,nh.length?Math.min(...nh):Infinity));
+  const slack=Math.max(0,H-L-h*(1+s.drop));
+  fan.style.setProperty('--h',h.toFixed(1)+'px');
+  fan.style.setProperty('--st',(st0*s.k).toFixed(2)+'deg');
+  fan.style.setProperty('--b',(s.drop*h+slack*.45).toFixed(1)+'px');
+}
+
+/* each picture's real shape, once it has loaded */
+function loaded(pn){
+  const imgs=[...pn.querySelectorAll('.fc img')];
+  const all=Promise.all(imgs.map(img=>new Promise(res=>{
+    const ok=()=>{if(img.naturalWidth){const c=img.parentNode;c.dataset.ar=(img.naturalWidth/img.naturalHeight).toFixed(4);c.dataset.nh=img.naturalHeight}res()};
+    if(img.complete)ok();else{img.addEventListener('load',ok,{once:true});img.addEventListener('error',()=>res(),{once:true})}
+  })));
+  return Promise.race([all,new Promise(r=>setTimeout(r,1500))]).then(()=>{
+    const ars=imgs.filter(i=>i.naturalWidth).map(i=>i.naturalWidth/i.naturalHeight),ar=(ars.length?Math.max(...ars):.75).toFixed(4);
+    pn.querySelectorAll('.fc.ph').forEach(c=>{c.dataset.ar=ar;c.style.setProperty('--ar',ar)});
+    fitFan(pn);
+  });
+}
+
+/* the cards come in stacked, then fan out one after another */
+function deal(pn,i){
+  const first=pn.querySelector('.fc');if(!first)return;
+  pn.classList.add('deal','dealing');getComputedStyle(first).transform;
+  loaded(pn).then(()=>{
+    const wait=Math.max(0,480+i*90-(performance.now()-T0)),n=pn.querySelectorAll('.fc').length;
+    pn.style.setProperty('--d0',Math.round(wait)+'ms');
+    getComputedStyle(first).transform;
+    pn.classList.remove('deal');
+    setTimeout(()=>pn.classList.remove('dealing'),wait+n*55+1000);
+  });
+}
+
+/* ───────────── the goat ───────────── */
+function goat(){
+  const g=$('goat'),mast=$('mast');let tm=0,kind='mouse';
+  const hop=()=>{if(REDUCE)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
+  const off=()=>mast.classList.remove('spot');
+  g.addEventListener('animationend',e=>{if(e.animationName==='hop')g.classList.remove('hop')});
+  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mast.classList.add('spot');hop()}});
+  g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});
+  g.addEventListener('pointerdown',e=>{kind=e.pointerType});
+  g.addEventListener('click',()=>{hop();if(kind!=='mouse'){mast.classList.add('spot');clearTimeout(tm);tm=setTimeout(off,1800)}});
+  if(!REDUCE)setTimeout(hop,1300);
+}
+
+function init(){
+  if(!REDUCE)setTimeout(()=>root.classList.remove('pre'),50);
+  goat();
+  if(!PAGES.length)return;
+  build();arrange();
+  panels.forEach((p,i)=>{if(REDUCE)loaded(p);else deal(p,i)});
+  if('ResizeObserver' in window)new ResizeObserver(()=>arrange()).observe(deck);
+  else addEventListener('resize',arrange);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(arrange);
+  if(HOVER.addEventListener)HOVER.addEventListener('change',arrange);
+}
+init();
+}
+</script>
+</body>
+</html>

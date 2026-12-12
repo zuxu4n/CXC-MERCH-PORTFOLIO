@@ -4,21 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Goat Ribbons</title>
-<meta name="description" content="Four printed-ribbon bow drafts for the CXC W27 goat plushies, built on the CXC landing page and hacker dashboard design system.">
+<meta name="description" content="Four printed satin ribbons for the CXC W27 goat plushies.">
+<meta name="author" content="Jason Li">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&text=%E6%9C%AA%E6%9D%A5%E5%B7%B2&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
 :root{
   --smoke:#F7F7F7;--grey:#E8E8E8;--grid:#DBDBDB;--semi:#CECECE;--mid:#757271;--dark:#333130;--black:#101010;
   --blue:#1B66FF;--blue-d:#0E49C0;--navy:#082B71;--photo:#F5F5F5;
   --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;
   --grot:'Alte Haas Grotesk','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --pad:clamp(16px,2.6vw,40px);
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{
   background-color:var(--grey);color:var(--black);font-family:var(--grot);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -26,93 +28,135 @@ body{
   background-size:88px 88px;
 }
 svg.defs{position:absolute;width:0;height:0;overflow:hidden}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.wrap{width:100%;max-width:1640px;margin:0 auto;padding:0 var(--pad)}
 a{color:inherit}
+button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ── hero ─────────────────────────── */
-.hero{padding-top:56px}
-.hero-top{display:block}
-.hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
-.xlink{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
-  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
-.xlink:hover{background:var(--blue)}
-.xlink:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.xlinks .xlink{margin:0}
-.hero-top .xlinks{margin-bottom:44px}
+/* ── the shop: the ribbon's name, the goat wearing it, the rolls on the shelf, and the counter. One screen on a computer ── */
+.shop{display:grid;grid-template-columns:minmax(250px,.95fr) minmax(0,1.75fr) minmax(176px,.6fr);grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"info stage rack" "counter counter counter";column-gap:clamp(16px,2.4vw,44px);padding-bottom:clamp(10px,1.8vh,20px);
+  overflow-x:clip;transition:opacity .5s}
+.loading .shop{opacity:0}
+@media (min-width:621px) and (min-height:521px),(min-width:1001px){
+  body{height:100vh;height:100svh;display:flex;flex-direction:column}
+  .shop{flex:1 1 auto;min-height:540px}
+}
 
-.lineup{position:relative;margin-top:72px}
-.chart{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
-.herd{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2.4vw,36px);padding:0 clamp(0px,7vw,120px)}
-.suspect{position:relative;display:block;text-decoration:none;color:inherit;outline-offset:6px}
-.suspect .pic{position:relative;aspect-ratio:440/530}
-.suspect canvas{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 96%;transition:transform .6s cubic-bezier(.34,1.56,.5,1)}
-.suspect .sh{position:absolute;left:20%;right:20%;bottom:2%;height:5%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(16,16,16,.26),rgba(16,16,16,0));transition:transform .6s cubic-bezier(.34,1.56,.5,1),opacity .6s}
-.suspect:hover canvas,.suspect:focus-visible canvas{transform:translateY(-7%) rotate(-3deg)}
-.suspect:hover .sh,.suspect:focus-visible .sh{transform:scale(.72);opacity:.55}
-.plac{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--blue);color:var(--smoke);
-  padding:5px 10px 5px 8px;font:400 10.5px/1.1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-align:right}
-.plac b{font:800 24px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--smoke)}
-.suspect:hover .plac,.suspect:focus-visible .plac{background:var(--black)}
-
-/* ── sections ─────────────────────── */
-main{padding-bottom:120px}
-.sec{padding-top:128px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blue);color:var(--smoke);height:46px;padding:0 16px 0 10px;overflow:hidden}
-.bar .no{font:800 46px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px var(--smoke);transform:translateY(3px)}
-.bar .nm{font:400 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.row{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:clamp(28px,4.4vw,72px);margin-top:28px;align-items:center}
-.row.rev .stage{order:2}
-
-.stage{position:relative;aspect-ratio:1/.74;overflow:hidden;background-color:var(--photo);border:1px solid var(--semi);
-  background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.035) 1px,transparent 1px);background-size:22px 22px}
-.stage>canvas{position:absolute;left:0;top:0}
-.stage svg.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.det{position:absolute;border-radius:50%;overflow:hidden;background:var(--photo);border:1.5px solid var(--black);box-shadow:0 14px 34px -10px rgba(16,16,16,.28)}
-.det canvas{display:block;width:100%;height:100%}
-
-.desc{font:400 15.5px/1.8 var(--mono);color:var(--dark);letter-spacing:.004em;max-width:54ch}
-
-.vars{margin-top:30px;display:grid;gap:18px}
-.vgrp{display:grid;gap:9px}
-.vl{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
-.seg{display:flex;flex-wrap:wrap;gap:8px}
-.vb{--ib:var(--smoke);display:flex;align-items:center;gap:9px;min-height:40px;padding:7px 13px 7px 9px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);
-  font:400 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+/* name, goat options, downloads */
+.info{grid-area:info;display:flex;flex-direction:column;min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
+.name{font:800 clamp(40px,min(6vw,10.5vh),132px)/.88 var(--grot);letter-spacing:-.05em;text-transform:uppercase}
+.name .w{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;padding:0 .07em;margin:0 -.07em}
+.name .w>span{display:inline-block}
+.opts{margin-top:clamp(16px,3vh,32px);display:flex;flex-wrap:wrap;gap:8px 14px}
+.opts[hidden]{display:none}
+.seg{display:flex;gap:6px}
+.vb{--ib:var(--smoke);display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s}
 .vb:hover{border-color:var(--black)}
 .vb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vb[aria-pressed="true"]{--ib:var(--blue);background:var(--blue);border-color:var(--blue);color:var(--smoke)}
-.vb svg{display:block;width:24px;height:24px;overflow:visible}
-.vb.col i{display:block;width:18px;height:18px;border:1px solid rgba(16,16,16,.22)}
-.vb.col[aria-pressed="true"] i{border-color:var(--smoke)}
+.vb svg{display:block;width:26px;height:26px;overflow:visible}
+.vb i{display:block;width:22px;height:22px;border:1px solid rgba(16,16,16,.22)}
+.vb[aria-pressed="true"] i{border-color:var(--smoke);box-shadow:0 0 0 2px var(--blue),0 0 0 3px var(--smoke)}
+.dls{margin-top:auto;padding-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dls h3{grid-column:1/-1;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.dls .wide{grid-column:1/-1}
+.exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:clamp(42px,5.4vh,52px);padding:0 14px 0 16px;border:0;
+  background:var(--black);color:var(--smoke);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
+.exp b{font:800 18px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
+.exp small{font:400 11.5px/1 var(--mono);letter-spacing:.1em;opacity:.78}
+.exp svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.exp:hover{background:var(--blue)}
+.exp.pri{background:var(--blue)}
+.exp.pri:hover{background:var(--blue-d)}
+.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.exp.ghost:hover{background:var(--black);color:var(--smoke)}
+.exp[disabled]{opacity:.55;cursor:progress}
 
-.flat{margin-top:44px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.flat canvas{display:block;width:100%}
+/* the goat, in a spotlight, in front of its number */
+.stage{grid-area:stage;position:relative;min-height:0;margin:0;container-type:size}
+.spot{position:absolute;left:50%;top:50%;width:min(118cqw,112cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 42%,rgba(255,255,255,0))}
+.numeral{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.floor{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(16,16,16,.34),rgba(16,16,16,.12) 55%,rgba(16,16,16,0))}
+.stage canvas.goat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
+.stage canvas.goat.off{opacity:0}
+.loupe{position:absolute;left:0;top:0;z-index:3;border-radius:50%;overflow:hidden;background:var(--photo);border:1.5px solid var(--black);
+  box-shadow:0 18px 40px -12px rgba(16,16,16,.4);pointer-events:none;opacity:0;transition:opacity .15s}
+.loupe.on{opacity:1}
+.loupe canvas{display:block;width:100%;height:100%}
+.stage.zoom{cursor:none}
 
+/* the shelf: a roll of every ribbon. The one out on the counter leaves its ring behind */
+.rack{grid-area:rack;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));row-gap:clamp(4px,1vh,10px);min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
+.roll{position:relative;display:block;width:100%;min-height:0;border:0;background:none;cursor:pointer;text-align:left}
+.roll canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 24px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.roll::before{content:'';position:absolute;left:0;right:0;bottom:22px;height:2px;background:var(--black);transition:background .2s}
+.tag{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:8px;max-width:100%;height:22px;padding:0 8px;overflow:hidden;
+  background:var(--black);color:var(--smoke);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .2s}
+.tag b{font-weight:700}
+.roll:hover canvas{transform:translateY(-7px)}
+.roll[aria-checked="true"]{cursor:default}
+.roll[aria-checked="true"] canvas{transform:none}
+.roll[aria-checked="true"]::before,.roll[aria-checked="true"] .tag{background:var(--blue)}
+.roll:focus-visible{outline-offset:5px}
 
-@media (max-width:1020px){
-  .row{grid-template-columns:1fr}
-  .row.rev .stage{order:0}
+/* the counter: the ribbon pulled off its roll, over a ruler */
+.counter{grid-area:counter;position:relative;height:clamp(150px,25vh,236px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.counter canvas{display:block}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
+  font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── tablet: the name and downloads across the top, the goat and the shelf side by side ── */
+@media (max-width:1000px) and (min-width:621px) and (min-height:521px){
+  .shop{grid-template-columns:minmax(0,1fr) minmax(130px,170px);grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"info info" "stage rack" "counter counter"}
+  .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);grid-template-areas:"name dls" "opts dls";column-gap:24px;align-items:end;padding:10px 0 4px}
+  .exp{gap:10px;padding:0 12px 0 14px}
+  .name{grid-area:name;font-size:clamp(34px,6.4vw,60px)}
+  .opts{grid-area:opts;margin-top:14px}
+  .dls{grid-area:dls;margin-top:0;padding-top:0}
+  .rack{padding-top:16px}
 }
-@media (max-width:640px){
-  .herd{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-  .chart{display:none}
-  .plac{flex-direction:column;align-items:flex-start;gap:4px;padding:6px 7px;font-size:8.5px;letter-spacing:.04em;text-align:left;white-space:nowrap}.plac b{font-size:18px}
-  .sec{padding-top:88px}
-  .bar .no{font-size:38px}
+/* ── phone, and a phone on its side: one column, the shelf as a row ── */
+@media (max-width:620px),(max-width:1000px) and (max-height:520px){
+  .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "stage" "rack" "opts" "counter" "dls";padding-bottom:28px}
+  .info{display:contents}
+  .name{grid-area:name;padding-top:14px;font-size:clamp(34px,11vw,52px)}
+  .stage{height:min(100vw,62svh)}
+  .spot{width:min(100cqw,112cqh)}
+  .rack{grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;height:118px;padding:4px 0 0}
+  .tag .tn{display:none}
+  .opts{grid-area:opts;margin-top:20px}
+  .counter{height:176px;margin-top:18px}
+  .dls{grid-area:dls;padding-top:22px;grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .suspect canvas,.suspect .sh{transition:none}
+  .shop,.roll canvas,.stage canvas.goat,.toast,.loupe{transition:none}
+}
+
+/* ── print: one ribbon per landscape Letter page, actual size (Ctrl+P, and how the PDF is made) ── */
+.print{display:none}
+@page{size:letter landscape;margin:0}
+@media print{
+  html,body{height:auto;display:block;background:#fff;overflow:visible}
+  body>*:not(.print):not(.defs){display:none!important}
+  .print{display:block}
+  .sheet{width:11in;height:8.5in;display:flex;align-items:center;justify-content:center;break-after:page;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .sheet canvas{display:block}
 }
 </style>
 </head>
-<body>
+<body class="loading">
 
+<!-- shared symbols -->
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="cxc" viewBox="0 0 559 163">
@@ -123,25 +167,39 @@ main{padding-bottom:120px}
   </defs>
 </svg>
 
-<header class="wrap hero" id="top">
-  <div class="hero-top">
-    <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <div class="xlinks">
-      <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
-      <a class="xlink" href="cxc-photobooth-strips.html">Photobooth strips <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <div class="lineup">
-    <svg class="chart" aria-hidden="true"></svg>
-    <nav class="herd" aria-label="Ribbon designs"></nav>
-  </div>
-</header>
+<header class="cxnav" data-here="cxc-goat-ribbons.html"><a class="cxnav-home" href="index.html"><span class="t">All merch</span></a></header>
+<script src="pages.js"></script>
+<script src="nav.js"></script>
+<h1 class="vh">CXC goat ribbons</h1>
 
-<main id="designs"></main>
+<main class="shop wrap" id="shop">
+  <section class="info" aria-labelledby="r-name">
+    <h2 class="name" id="r-name">Ribbon</h2>
+    <div class="opts" id="opts" hidden></div>
+    <div class="dls" id="dls">
+      <h3>download<span class="vh" id="dl-which"></span></h3>
+      <button type="button" class="exp pri" data-x="art" aria-label="Download artwork, PNG" title="One repeat of this ribbon's print at actual size, 600 dpi, for the printer"><span class="lbl"><b>Artwork</b><small>PNG</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button type="button" class="exp" data-x="mock" aria-label="Download mockup, PNG" title="The goat wearing this bow, on a see-through background"><span class="lbl"><b>Mockup</b><small>PNG</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <a class="exp ghost wide" href="cxc-goat-ribbons.pdf" download aria-label="Download all ribbons, PDF" title="All four ribbons at actual size, one per Letter page"><span class="lbl"><b>All ribbons</b><small>PDF</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
+    </div>
+  </section>
+  <figure class="stage" id="stage" role="img" aria-label="Goat plush wearing a ribbon bow.">
+    <div class="spot" aria-hidden="true"></div>
+    <canvas class="numeral" id="numeral" aria-hidden="true"></canvas>
+    <div class="floor" id="floor" aria-hidden="true"></div>
+    <canvas class="goat" aria-hidden="true"></canvas>
+    <canvas class="goat off" aria-hidden="true"></canvas>
+    <div class="loupe" id="loupe" aria-hidden="true"><canvas></canvas></div>
+  </figure>
+  <div class="rack" id="rack" role="radiogroup" aria-label="Ribbon"></div>
+  <div class="counter" id="counterbox"><canvas id="counter" role="img" aria-label="The ribbon pulled off its roll, over a millimetre ruler."></canvas></div>
+</main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 
 <script>
 (() => {
 'use strict';
+
 const GOAT_SRC='data:image/webp;base64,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';
 const C={smoke:'#F7F7F7',grey:'#E8E8E8',grid:'#DBDBDB',semi:'#CECECE',mid:'#757271',dark:'#333130',black:'#101010',blue:'#1B66FF',blueD:'#0E49C0',navy:'#082B71'};
 const MONO="'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace";
@@ -194,16 +252,15 @@ const GOATPX=[
 '...#.#....#.#...',
 '...#.#....#.#...',
 '...#.#....#.#...'];
-const SHEEPPX=[
-'..##.##.##......',
-'.##########.##..',
-'############.###',
-'#############.##',
-'############.###',
-'.##########..##.',
-'..##.##.##......',
-'..#.#...#.#.....',
-'..#.#...#.#.....'];
+
+/* pixel letters for Goat 0.99: 11 cells tall, strokes two cells wide */
+const PXFONT={
+G:['.######.','########','##......','##......','##..####','##..####','##....##','##....##','##....##','########','.######.'],
+O:['.######.','########','##....##','##....##','##....##','##....##','##....##','##....##','##....##','########','.######.'],
+A:['.######.','########','##....##','##....##','##....##','########','########','##....##','##....##','##....##','##....##'],
+T:['########','########','...##...','...##...','...##...','...##...','...##...','...##...','...##...','...##...','...##...'],
+'.':['..','..','..','..','..','..','..','..','..','##','##']};
+const pxWord=s=>{const g=[...s].map(ch=>PXFONT[ch]);return g[0].map((_,j)=>g.map(r=>r[j]).join('.'))};
 
 /* marching squares */
 function marching(f,GW,GH,L,seg){
@@ -219,28 +276,38 @@ function marching(f,GW,GH,L,seg){
 
 /* ───────── the four ribbons ─────────
    paint(c,A) draws one repeat in mm (x along the ribbon, y across), records anchors in A, returns repeat length. */
-const YOG_ICONS={"head":{"x":477.75,"y":21.55,"w":68.5566,"h":59.4063,"p":[["M26.35 14.76C20.59 -1.07 1.87 -0.35 3.31 15.48C4.75 27.00 17.71 26.28 16.99 18.36","s","i",6.48],["M42.19 14.76C47.95 -1.07 66.67 -0.35 65.23 15.48C63.79 27.00 50.83 26.28 51.55 18.36","s","i",6.48],["M14.58 36.91C19.55 35.49 23.05 32.47 22.39 30.18C21.73 27.89 17.17 27.18 12.20 28.61C7.23 30.03 3.74 33.05 4.40 35.34C5.05 37.63 9.61 38.34 14.58 36.91Z","f","i"],["M53.96 36.91C58.93 38.34 63.49 37.63 64.15 35.34C64.81 33.05 61.31 30.03 56.34 28.61C51.37 27.18 46.81 27.89 46.16 30.18C45.50 32.47 48.99 35.49 53.96 36.91Z","f","i"],["M34.27 12.60C45.79 12.60 50.11 21.24 49.39 32.76C48.67 47.16 42.91 59.40 34.27 59.40C25.63 59.40 19.87 47.16 19.15 32.76C18.43 21.24 22.75 12.60 34.27 12.60Z","f","i"],["M27.79 37.23C29.46 37.23 30.82 35.87 30.82 34.20C30.82 32.53 29.46 31.18 27.79 31.18C26.12 31.18 24.77 32.53 24.77 34.20C24.77 35.87 26.12 37.23 27.79 37.23Z","f","b"],["M40.75 37.23C42.42 37.23 43.78 35.87 43.78 34.20C43.78 32.53 42.42 31.18 40.75 31.18C39.08 31.18 37.73 32.53 37.73 34.20C37.73 35.87 39.08 37.23 40.75 37.23Z","f","b"],["M29.95 47.88C32.83 50.28 35.71 50.28 38.59 47.88","s","b",2.304]]},"fluffy":{"x":479.52,"y":21.55,"w":64.969,"h":59.4064,"p":[["M49.86 13.32C48.34 0.48 34.75 -1.02 33.24 8.03C32.48 14.83 40.79 16.34 41.55 10.30","s","i",4.533],["M15.10 44.29C20.95 44.29 25.68 39.56 25.68 33.72C25.68 27.87 20.95 23.14 15.10 23.14C9.26 23.14 4.53 27.87 4.53 33.72C4.53 39.56 9.26 44.29 15.10 44.29Z","f","i"],["M25.68 40.52C31.94 40.52 37.01 35.44 37.01 29.18C37.01 22.92 31.94 17.85 25.68 17.85C19.42 17.85 14.35 22.92 14.35 29.18C14.35 35.44 19.42 40.52 25.68 40.52Z","f","i"],["M36.26 41.27C42.10 41.27 46.83 36.54 46.83 30.69C46.83 24.85 42.10 20.12 36.26 20.12C30.42 20.12 25.68 24.85 25.68 30.69C25.68 36.54 30.42 41.27 36.26 41.27Z","f","i"],["M43.81 45.05C48.40 45.05 52.12 41.33 52.12 36.74C52.12 32.15 48.40 28.43 43.81 28.43C39.22 28.43 35.50 32.15 35.50 36.74C35.50 41.33 39.22 45.05 43.81 45.05Z","f","i"],["M18.13 51.85C23.13 51.85 27.19 47.79 27.19 42.78C27.19 37.77 23.13 33.72 18.13 33.72C13.12 33.72 9.06 37.77 9.06 42.78C9.06 47.79 13.12 51.85 18.13 51.85Z","f","i"],["M31.72 52.60C37.15 52.60 41.55 48.21 41.55 42.78C41.55 37.36 37.15 32.96 31.72 32.96C26.30 32.96 21.90 37.36 21.90 42.78C21.90 48.21 26.30 52.60 31.72 52.60Z","f","i"],["M3.77 32.96C5.86 32.96 7.55 31.27 7.55 29.18C7.55 27.10 5.86 25.41 3.77 25.41C1.69 25.41 0 27.10 0 29.18C0 31.27 1.69 32.96 3.77 32.96Z","f","i"],["M14.35 44.29H13.59C11.92 44.29 10.57 45.65 10.57 47.31V56.38C10.57 58.05 11.92 59.40 13.59 59.40H14.35C16.02 59.40 17.37 58.05 17.37 56.38V47.31C17.37 45.65 16.02 44.29 14.35 44.29Z","f","i"],["M23.41 45.80H22.66C20.99 45.80 19.64 47.16 19.64 48.82V56.38C19.64 58.05 20.99 59.40 22.66 59.40H23.41C25.08 59.40 26.44 58.05 26.44 56.38V48.82C26.44 47.16 25.08 45.80 23.41 45.80Z","f","i"],["M37.01 45.80H36.26C34.59 45.80 33.24 47.16 33.24 48.82V56.38C33.24 58.05 34.59 59.40 36.26 59.40H37.01C38.68 59.40 40.03 58.05 40.03 56.38V48.82C40.03 47.16 38.68 45.80 37.01 45.80Z","f","i"],["M46.08 44.29H45.32C43.65 44.29 42.30 45.65 42.30 47.31V56.38C42.30 58.05 43.65 59.40 45.32 59.40H46.08C47.75 59.40 49.10 58.05 49.10 56.38V47.31C49.10 45.65 47.75 44.29 46.08 44.29Z","f","i"],["M51.37 31.45C56.79 31.45 61.19 27.05 61.19 21.63C61.19 16.20 56.79 11.81 51.37 11.81C45.94 11.81 41.54 16.20 41.54 21.63C41.54 27.05 45.94 31.45 51.37 31.45Z","f","i"],["M58.92 32.96C62.26 32.96 64.96 30.59 64.96 27.67C64.96 24.75 62.26 22.38 58.92 22.38C55.58 22.38 52.88 24.75 52.88 27.67C52.88 30.59 55.58 32.96 58.92 32.96Z","f","i"],["M54.39 23.59C55.47 23.59 56.35 22.71 56.35 21.63C56.35 20.54 55.47 19.66 54.39 19.66C53.30 19.66 52.42 20.54 52.42 21.63C52.42 22.71 53.30 23.59 54.39 23.59Z","f","b"],["M61.94 28.28C62.69 28.28 63.30 27.67 63.30 26.92C63.30 26.17 62.69 25.56 61.94 25.56C61.19 25.56 60.58 26.17 60.58 26.92C60.58 27.67 61.19 28.28 61.94 28.28Z","f","b"]]},"walking":{"x":482.88,"y":21.55,"w":58.2276,"h":59.4066,"p":[["M49.72 11.12C48.27 2.47 38.91 -0.40 34.58 4.64C30.26 9.68 33.86 16.89 39.63 14.72C43.23 13.28 43.23 8.24 39.63 8.24","s","i",4.324],["M7.92 25.53C13.69 22.65 25.22 24.81 33.86 23.37C38.19 21.93 41.07 16.17 43.95 12.56C46.11 9.68 50.44 8.96 52.60 11.84L57.64 18.33C59.08 20.49 57.64 22.65 55.48 22.65H51.16C49.00 25.53 47.55 29.14 46.83 32.74C46.11 36.34 43.95 39.22 40.35 39.95C33.86 41.39 22.33 40.67 16.57 39.22C12.25 38.50 7.92 37.78 6.48 35.62C3.60 32.74 3.60 27.70 7.92 25.53Z","f","i"],["M7.20 26.97C3.60 25.53 0.72 22.65 0 19.05C3.60 20.49 6.48 22.65 9.36 25.53L7.20 26.97Z","f","i"],["M49.72 21.93L51.88 29.14L53.32 21.93H49.72Z","f","i"],["M6.48 32.02L15.13 36.34L10.80 47.87L10.08 59.40H6.48L7.20 47.87L6.48 32.02Z","f","i"],["M16.57 36.34L21.61 37.06V48.59L23.05 59.40H19.45L18.01 49.31L16.57 36.34Z","f","i"],["M36.02 36.34H41.79L40.35 49.31V59.40H36.75V49.31L36.02 36.34Z","f","i"],["M41.07 34.90L46.11 33.46L51.16 44.27L47.55 52.92L44.67 52.20L46.83 44.99L41.07 34.90Z","f","i"],["M28.10 34.90C28.10 29.14 35.30 27.70 36.75 31.30C38.19 34.90 33.14 36.34 32.42 32.74M20.89 34.90C20.89 29.14 13.69 27.70 12.25 31.30C10.80 34.90 15.85 36.34 16.57 32.74","s","b",2.162],["M51.16 17.03C52.03 17.03 52.74 16.32 52.74 15.45C52.74 14.57 52.03 13.86 51.16 13.86C50.28 13.86 49.57 14.57 49.57 15.45C49.57 16.32 50.28 17.03 51.16 17.03Z","f","b"]]},"badge":{"x":482.24,"y":21.55,"w":59.4065,"h":59.4065,"p":[["M29.70 3.14C30.56 1.90 31.77 0.96 33.19 0.44C34.60 -0.07 36.14 -0.14 37.59 0.24C39.04 0.63 40.34 1.46 41.31 2.62C42.27 3.77 42.86 5.20 42.98 6.70C44.34 6.05 45.87 5.85 47.35 6.11C48.83 6.36 50.20 7.07 51.26 8.14C52.32 9.20 53.03 10.57 53.29 12.05C53.55 13.53 53.34 15.06 52.70 16.42C54.20 16.54 55.63 17.13 56.78 18.09C57.93 19.06 58.76 20.35 59.15 21.81C59.54 23.26 59.47 24.80 58.96 26.21C58.44 27.62 57.50 28.84 56.26 29.70C57.50 30.56 58.44 31.77 58.96 33.19C59.47 34.60 59.54 36.14 59.15 37.59C58.76 39.04 57.93 40.34 56.78 41.31C55.63 42.27 54.20 42.86 52.70 42.98C53.34 44.34 53.55 45.87 53.29 47.35C53.03 48.83 52.32 50.20 51.26 51.26C50.20 52.32 48.83 53.03 47.35 53.29C45.87 53.55 44.34 53.34 42.98 52.70C42.86 54.20 42.27 55.63 41.31 56.78C40.34 57.93 39.04 58.76 37.59 59.15C36.14 59.54 34.60 59.47 33.19 58.96C31.77 58.44 30.56 57.50 29.70 56.26C28.84 57.50 27.62 58.44 26.21 58.96C24.80 59.47 23.26 59.54 21.81 59.15C20.35 58.76 19.06 57.93 18.09 56.78C17.13 55.63 16.54 54.20 16.42 52.70C15.06 53.34 13.53 53.55 12.05 53.29C10.57 53.03 9.20 52.32 8.14 51.26C7.07 50.20 6.36 48.83 6.11 47.35C5.85 45.87 6.05 44.34 6.70 42.98C5.20 42.86 3.77 42.27 2.62 41.31C1.46 40.34 0.63 39.04 0.24 37.59C-0.14 36.14 -0.07 34.60 0.44 33.19C0.96 31.77 1.90 30.56 3.14 29.70C1.90 28.84 0.96 27.62 0.44 26.21C-0.07 24.80 -0.14 23.26 0.24 21.81C0.63 20.35 1.46 19.06 2.62 18.09C3.77 17.13 5.20 16.54 6.70 16.42C6.05 15.06 5.85 13.53 6.11 12.05C6.36 10.57 7.07 9.20 8.14 8.14C9.20 7.07 10.57 6.36 12.05 6.11C13.53 5.85 15.06 6.05 16.42 6.70C16.54 5.20 17.13 3.77 18.09 2.62C19.06 1.46 20.35 0.63 21.81 0.24C23.26 -0.14 24.80 -0.07 26.21 0.44C27.62 0.96 28.84 1.90 29.70 3.14Z","f","i"],["M52.94 29.70C52.94 42.53 42.53 52.94 29.70 52.94C16.86 52.94 6.46 42.53 6.46 29.70C6.46 16.86 16.86 6.46 29.70 6.46C42.53 6.46 52.94 16.86 52.94 29.70Z","s","b",1.727],["M33.68 23.06C32.35 13.76 23.06 11.10 19.07 16.42C15.75 21.07 20.40 27.04 25.05 24.39C27.71 22.39 25.71 18.41 23.06 19.74","s","b",3.32],["M21.73 49.62C20.40 40.32 21.73 31.03 27.04 25.71C29.70 22.39 34.35 21.73 37.00 23.72L45.64 33.02C47.63 35.01 46.96 38.33 43.64 38.33H39.00L37.00 45.64L34.35 39C33.68 42.98 33.02 46.30 33.02 49.62H21.73Z","f","b"],["M27.04 29.70C23.06 31.03 19.07 33.68 16.42 36.34C21.73 36.34 25.71 34.35 28.37 32.35L27.04 29.70Z","f","b"],["M36.34 30.10C37.29 30.10 38.07 29.32 38.07 28.37C38.07 27.42 37.29 26.64 36.34 26.64C35.39 26.64 34.61 27.42 34.61 28.37C34.61 29.32 35.39 30.10 36.34 30.10Z","f","i"]]}};
-const CJK="'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+const YOG_ICONS={"fluffy":{"x":479.52,"y":21.55,"w":64.969,"h":59.4064,"p":[["M49.86 13.32C48.34 0.48 34.75 -1.02 33.24 8.03C32.48 14.83 40.79 16.34 41.55 10.30","s","i",4.533],["M15.10 44.29C20.95 44.29 25.68 39.56 25.68 33.72C25.68 27.87 20.95 23.14 15.10 23.14C9.26 23.14 4.53 27.87 4.53 33.72C4.53 39.56 9.26 44.29 15.10 44.29Z","f","i"],["M25.68 40.52C31.94 40.52 37.01 35.44 37.01 29.18C37.01 22.92 31.94 17.85 25.68 17.85C19.42 17.85 14.35 22.92 14.35 29.18C14.35 35.44 19.42 40.52 25.68 40.52Z","f","i"],["M36.26 41.27C42.10 41.27 46.83 36.54 46.83 30.69C46.83 24.85 42.10 20.12 36.26 20.12C30.42 20.12 25.68 24.85 25.68 30.69C25.68 36.54 30.42 41.27 36.26 41.27Z","f","i"],["M43.81 45.05C48.40 45.05 52.12 41.33 52.12 36.74C52.12 32.15 48.40 28.43 43.81 28.43C39.22 28.43 35.50 32.15 35.50 36.74C35.50 41.33 39.22 45.05 43.81 45.05Z","f","i"],["M18.13 51.85C23.13 51.85 27.19 47.79 27.19 42.78C27.19 37.77 23.13 33.72 18.13 33.72C13.12 33.72 9.06 37.77 9.06 42.78C9.06 47.79 13.12 51.85 18.13 51.85Z","f","i"],["M31.72 52.60C37.15 52.60 41.55 48.21 41.55 42.78C41.55 37.36 37.15 32.96 31.72 32.96C26.30 32.96 21.90 37.36 21.90 42.78C21.90 48.21 26.30 52.60 31.72 52.60Z","f","i"],["M3.77 32.96C5.86 32.96 7.55 31.27 7.55 29.18C7.55 27.10 5.86 25.41 3.77 25.41C1.69 25.41 0 27.10 0 29.18C0 31.27 1.69 32.96 3.77 32.96Z","f","i"],["M14.35 44.29H13.59C11.92 44.29 10.57 45.65 10.57 47.31V56.38C10.57 58.05 11.92 59.40 13.59 59.40H14.35C16.02 59.40 17.37 58.05 17.37 56.38V47.31C17.37 45.65 16.02 44.29 14.35 44.29Z","f","i"],["M23.41 45.80H22.66C20.99 45.80 19.64 47.16 19.64 48.82V56.38C19.64 58.05 20.99 59.40 22.66 59.40H23.41C25.08 59.40 26.44 58.05 26.44 56.38V48.82C26.44 47.16 25.08 45.80 23.41 45.80Z","f","i"],["M37.01 45.80H36.26C34.59 45.80 33.24 47.16 33.24 48.82V56.38C33.24 58.05 34.59 59.40 36.26 59.40H37.01C38.68 59.40 40.03 58.05 40.03 56.38V48.82C40.03 47.16 38.68 45.80 37.01 45.80Z","f","i"],["M46.08 44.29H45.32C43.65 44.29 42.30 45.65 42.30 47.31V56.38C42.30 58.05 43.65 59.40 45.32 59.40H46.08C47.75 59.40 49.10 58.05 49.10 56.38V47.31C49.10 45.65 47.75 44.29 46.08 44.29Z","f","i"],["M51.37 31.45C56.79 31.45 61.19 27.05 61.19 21.63C61.19 16.20 56.79 11.81 51.37 11.81C45.94 11.81 41.54 16.20 41.54 21.63C41.54 27.05 45.94 31.45 51.37 31.45Z","f","i"],["M58.92 32.96C62.26 32.96 64.96 30.59 64.96 27.67C64.96 24.75 62.26 22.38 58.92 22.38C55.58 22.38 52.88 24.75 52.88 27.67C52.88 30.59 55.58 32.96 58.92 32.96Z","f","i"],["M54.39 23.59C55.47 23.59 56.35 22.71 56.35 21.63C56.35 20.54 55.47 19.66 54.39 19.66C53.30 19.66 52.42 20.54 52.42 21.63C52.42 22.71 53.30 23.59 54.39 23.59Z","f","b"],["M61.94 28.28C62.69 28.28 63.30 27.67 63.30 26.92C63.30 26.17 62.69 25.56 61.94 25.56C61.19 25.56 60.58 26.17 60.58 26.92C60.58 27.67 61.19 28.28 61.94 28.28Z","f","b"]]},"walking":{"x":482.88,"y":21.55,"w":58.2276,"h":59.4066,"p":[["M49.72 11.12C48.27 2.47 38.91 -0.40 34.58 4.64C30.26 9.68 33.86 16.89 39.63 14.72C43.23 13.28 43.23 8.24 39.63 8.24","s","i",4.324],["M7.92 25.53C13.69 22.65 25.22 24.81 33.86 23.37C38.19 21.93 41.07 16.17 43.95 12.56C46.11 9.68 50.44 8.96 52.60 11.84L57.64 18.33C59.08 20.49 57.64 22.65 55.48 22.65H51.16C49.00 25.53 47.55 29.14 46.83 32.74C46.11 36.34 43.95 39.22 40.35 39.95C33.86 41.39 22.33 40.67 16.57 39.22C12.25 38.50 7.92 37.78 6.48 35.62C3.60 32.74 3.60 27.70 7.92 25.53Z","f","i"],["M7.20 26.97C3.60 25.53 0.72 22.65 0 19.05C3.60 20.49 6.48 22.65 9.36 25.53L7.20 26.97Z","f","i"],["M49.72 21.93L51.88 29.14L53.32 21.93H49.72Z","f","i"],["M6.48 32.02L15.13 36.34L10.80 47.87L10.08 59.40H6.48L7.20 47.87L6.48 32.02Z","f","i"],["M16.57 36.34L21.61 37.06V48.59L23.05 59.40H19.45L18.01 49.31L16.57 36.34Z","f","i"],["M36.02 36.34H41.79L40.35 49.31V59.40H36.75V49.31L36.02 36.34Z","f","i"],["M41.07 34.90L46.11 33.46L51.16 44.27L47.55 52.92L44.67 52.20L46.83 44.99L41.07 34.90Z","f","i"],["M28.10 34.90C28.10 29.14 35.30 27.70 36.75 31.30C38.19 34.90 33.14 36.34 32.42 32.74M20.89 34.90C20.89 29.14 13.69 27.70 12.25 31.30C10.80 34.90 15.85 36.34 16.57 32.74","s","b",2.162],["M51.16 17.03C52.03 17.03 52.74 16.32 52.74 15.45C52.74 14.57 52.03 13.86 51.16 13.86C50.28 13.86 49.57 14.57 49.57 15.45C49.57 16.32 50.28 17.03 51.16 17.03Z","f","b"]]}};
 const YOG_COLS={
   blue:{label:'Blue',base:'#1B66FF',ink:'#FFFFFF',sheen:.9,name:'blue',inkName:'white'},
   red:{label:'Red',base:'#FE514E',ink:'#FFFFFF',sheen:.85,name:'red',inkName:'white'},
   white:{label:'White',base:'#F7F7F7',ink:'#1B66FF',sheen:.6,shade:.6,light:true,name:'white',inkName:'blue'}};
-const YOG_NAMES={head:['Head','ram head'],fluffy:['Fluffy','fluffy goat'],walking:['Walking','walking goat'],badge:['Badge','goat badge']};
-function cjk(c,s,x,cy,o){c.font=`${o.wt} ${o.sz}px ${CJK}`;c.letterSpacing='0px';c.textAlign=o.al||'left';c.textBaseline='alphabetic';
-  const m=c.measureText(s);c.fillStyle=o.fill;c.fillText(s,x,cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);c.textAlign='left';return m.width}
+const YOG_NAMES={fluffy:['Fluffy','fluffy goat'],walking:['Walking','walking goat']};
 function yogIcon(c,k,ink,bg){const ic=YOG_ICONS[k];c.save();c.translate(ic.x,ic.y);c.lineCap='round';c.lineJoin='round';
   for(const[dd,t,r,sw]of ic.p){const p=new Path2D(dd),col=r==='i'?ink:bg;if(t==='s'){c.strokeStyle=col;c.lineWidth=sw;c.stroke(p)}else{c.fillStyle=col;c.fill(p)}}c.restore()}
 function yogSVG(k){const ic=YOG_ICONS[k];return `<svg viewBox="0 0 ${ic.w} ${ic.h}" aria-hidden="true">${ic.p.map(([dd,t,r,sw])=>{const col=r==='i'?'currentColor':'var(--ib)';
   return t==='s'?`<path d="${dd}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>`:`<path d="${dd}" fill="${col}"/>`}).join('')}</svg>`}
 function applyVar(d){const col=YOG_COLS[d.v.col],ic=YOG_NAMES[d.v.icon];
   Object.assign(d,{base:col.base,sheen:col.sheen,shade:col.shade,light:!!col.light});
-  d.desc=`${col.inkName} ink on ${col.name} satin. a 未 seal, 未来已来 / the future, a ${ic[1]}, year of the goat and cxc · 2027.`;
-  d.alt=`Goat plush wearing a ${col.name} satin bow printed in ${col.inkName} with a 未 seal, 未来已来 THE FUTURE, a ${ic[1]} icon, YEAR OF THE GOAT and CXC · 2027.`}
+  d.alt=`Goat plush wearing a ${col.name} satin bow printed in ${col.inkName} with a ${ic[1]} icon, YEAR OF THE GOAT and CXC · 2027.`}
 
 const DESIGNS=[
-{key:'blue',no:'01',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
+{key:'yog',no:'01',name:'Year of the Goat',w:22,material:'satin',face:'single',cut:'v',seed:27,v:{icon:'fluffy',col:'blue'},
+ paint(c,A){
+   // just the goat block, once per 120 mm: drawn in hundredths of the ribbon's width, slid left so it starts the repeat
+   const s=this.w/100,col=YOG_COLS[this.v.col],ink=col.ink,bg=col.base,ic=YOG_ICONS[this.v.icon],X=453.75;
+   c.save();c.scale(s,s);c.translate(-X,0);
+   yogIcon(c,this.v.icon,ink,bg);
+   T(c,'YEAR OF THE GOAT',572,40.3+capH(MONO,700,20)/2,{wt:700,sz:20,fill:ink});
+   logo(c,572,59,22,ink);
+   T(c,'· 2027',656,72+capH(MONO,700,21)/2,{wt:700,sz:21,fill:ink});
+   c.restore();
+   A.icon=(ic.x-X)*s;A.mid=(ic.x+ic.w/2-X)*s;A.year=(572-X)*s;
+   return 120;
+ },
+ bow:A=>({loopL:A.year-3,loopR:A.year+19.5,tailL:A.year-3,tailR:A.year+19.5,knot:A.mid-.98*22/2,band:A.year})},
+
+{key:'blue',no:'02',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
  alt:'Goat plush wearing an electric-blue satin bow printed in white with the CXC logo, BEST IN SHOW, and a W27 rosette.',
- desc:`white ink on blue satin. cxc logo, best in show, 1st place / goat division, a w27 rosette and chevrons.`,
  paint(c,A){
    const W=22,cy=W/2,ink=C.smoke;let x=6.5;
    A.logo=x;x+=logo(c,x,cy-4.7,9.4,ink)+7.5;
@@ -258,87 +325,101 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.logo-2.5,loopR:A.best-1.5,tailL:A.place-2,tailR:A.chev-3,knot:A.badge+7.6-10.8,band:A.best+30})},
 
-{key:'goat',no:'02',name:'Goat 0.99',w:16,base:'#141414',material:'satin',face:'single',cut:'angle',sheen:1.15,seed:8,
- alt:'Goat plush wearing a black satin bow printed like an object-detection box labelled goat 0.99, with a dashed sheep 0.01 box.',
- desc:`white and blue ink on black satin. a <code>goat 0.99</code> detection box around a pixel goat, a dashed <code>sheep 0.01</code> box, g.o.a.t., one line of code and the cxc logo.`,
+{key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
+ alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and the CXC logo.',
  paint(c,A){
-   const W=16,cy=W/2,wh=C.smoke,bl=C.blue,by=1.1,bh=W-2.2;let x=3.4;
-   const bx=x;
-   const tw=T(c,'goat 0.99',0,0,{wt:700,sz:3,ls:.1,draw:false})+2.6;
-   c.fillStyle=bl;c.fillRect(bx,by,tw,4.9);
-   T(c,'goat 0.99',bx+1.3,by+3.55,{wt:700,sz:3,ls:.1,fill:wh});
-   T(c,'id 0001',bx+1.3,by+8.9,{sz:2.35,ls:.12,fill:wh});
-   T(c,'cls 00',bx+1.3,by+12.05,{sz:2.35,ls:.12,fill:wh});
-   A.goat=bx+tw+3.2;const gw=sprite(c,GOATPX,A.goat,cy-5.1,.8,wh);
-   let gx=A.goat+gw+3.6;A.big=gx;
-   gx+=T(c,'G.O.A.T.',gx,cy+capH(GROT,800,9.8)/2,{f:GROT,wt:800,sz:9.8,ls:-.1,fill:wh})+3.8;
-   const bw=gx-bx;
-   c.strokeStyle=bl;c.lineWidth=.3;c.strokeRect(bx+.15,by+.15,bw-.3,bh-.3);
-   corners(c,bx,by,bw,bh,3.4,.75,wh);
-   c.strokeStyle=wh;c.lineWidth=.3;c.beginPath();const mx=A.goat+gw/2;c.moveTo(mx,by+.8);c.lineTo(mx,by+2.2);c.moveTo(mx,by+bh-.8);c.lineTo(mx,by+bh-2.2);c.stroke();
-   x=gx+5.5;A.code=x;
-   const l1=T(c,'greatest_of_all_time',x,cy-.75,{wt:700,sz:2.75,ls:.05,fill:bl}),l2=T(c,'= True   # 14 ms',x,cy+2.95,{sz:2.5,ls:.05,fill:wh});
-   x+=Math.max(l1,l2)+5.5;
-   A.sheep=x;const sx=x,stw=T(c,'sheep 0.01',0,0,{wt:700,sz:2.5,draw:false})+2.2,sw=Math.max(stw,10)+1.6;
-   c.strokeStyle=wh;c.lineWidth=.3;c.setLineDash([.9,.7]);c.strokeRect(sx+.15,by+.15,sw-.3,bh-.3);c.setLineDash([]);
-   c.strokeStyle=bl;c.lineWidth=.3;c.strokeRect(sx+.15,by+.15,stw,4.3);
-   T(c,'sheep 0.01',sx+1.25,by+3.25,{wt:700,sz:2.5,fill:bl});
-   sprite(c,SHEEPPX,sx+(sw-8.8)/2,by+5.6,.55,wh);
-   x+=sw+6;A.logo=x;x+=logo(c,x,cy-2.75,5.5,bl)+6;
-   return x;
+   // the ribbon is the model's view of the goat, all on one 0.8 mm grid: blue where it looks away,
+   // warming to white where it found the goat
+   const W=16,P=.8,NJ=20,wh=C.smoke,nv=C.navy,bd=C.blueD,bl=C.blue,warm=t=>mix(bl,wh,t);
+   const box=(i,j,ni,nj,col)=>{c.fillStyle=col;c.fillRect(i*P,j*P,ni*P+.03,nj*P+.03)};
+   const pix=(rows,i0,j0,col)=>{c.fillStyle=col;rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')c.fillRect((i0+i)*P,(j0+j)*P,P+.03,P+.03)})};
+   // layout first, in cells, so the repeat comes out a whole number of them and the grid runs on unbroken
+   const tabO={wt:700,sz:2.5,ls:.06},tabN=Math.ceil((T(c,'goat 0.99',0,0,{...tabO,draw:false})+2)/P);
+   const b0=5,g0=b0+tabN+1,gj=4,b1=g0+18;                     // detection box: cells b0..b1, rows 1..18; goat at (g0,gj)
+   const word=pxWord('G.O.A.T.'),t0=b1+7,t1=t0+word[0].length;
+   // after G.O.A.T., a stretch of plain blue (gapX, gapW wide) before the logo
+   const gapX=(t1+7)*P,gapW=35.8;
+   const lh=5.2,lw=559*lh/163,R=Math.ceil((gapX+gapW+lw+12)/4)*4,lx=Math.round((gapX+gapW+R+b0*P-lw)/2/P)*P,NI=Math.round(R/P);
+   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.gap=gapX;A.logo=lx;A.lw=lw;
+   // the heat map: a body lobe and a head lobe that burn through to white around the goat, stepped and
+   // roughened per cell like an upsampled activation map. Everywhere else the model isn't looking: plain blue.
+   const hx=(g0+7.5)*P,hy=(gj+7.5)*P,kx=(g0+12.5)*P,ky=(gj+3)*P,rnd=rng(8191),per=d=>((d%R)+R*1.5)%R-R/2;
+   const ramp=[warm(.12),warm(.26),warm(.44),warm(.64),warm(.84),wh],cut=[.29,.4,.52,.66,.8,.95];
+   for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){
+     const x=(i+.5)*P,y=(j+.5)*P,a=per(x-hx),b=y-hy,e=per(x-kx),f=y-ky;
+     const v=1.12*Math.exp(-a*a/(2*8.6*8.6)-b*b/(2*7.4*7.4))+.5*Math.exp(-(e*e+f*f)/(2*4*4))+(rnd()-.5)*.09;
+     let k=-1;for(let q=0;q<cut.length;q++)if(v>cut[q])k=q;
+     if(k>=0)box(i,j,1,1,ramp[k]);
+   }
+   // the box it drew, its label, and the goat it found
+   c.strokeStyle=wh;c.lineWidth=.3;c.strokeRect(b0*P+.15,P+.15,(b1-b0)*P-.3,18*P-.3);
+   corners(c,b0*P,P,(b1-b0)*P,18*P,3.2,.8,wh);
+   box(b0,1,tabN,4,wh);T(c,'goat 0.99',b0*P+1,P+1.6+capH(MONO,700,2.5)/2,{...tabO,fill:nv});
+   pix(GOATPX,g0,gj,nv);
+   // the heat scale, bottom left in the box: the six steps of the glow, 1 at the top
+   const lgI=b0+2,lgJ=8;ramp.forEach((col,q)=>box(lgI,lgJ+5-q,2,1,col));
+   c.strokeStyle=wh;c.lineWidth=.2;c.strokeRect(lgI*P-.1,lgJ*P-.1,2*P+.2,6*P+.2);
+   const lgO={sz:2,ls:.05,fill:wh},lgH=capH(MONO,400,2);
+   T(c,'1',(lgI+3)*P,lgJ*P+lgH,lgO);T(c,'0',(lgI+3)*P,(lgJ+6)*P,lgO);
+   // G.O.A.T. in pixel letters, with a navy shadow one cell down and right
+   pix(word,t0+1,5,nv);pix(word,t0,4,wh);
+   logo(c,lx,W/2-lh/2,lh,wh);
+   return R;
  },
- bow:A=>({loopL:A.goat-14,loopR:A.big-1,tailL:A.code-1.5,tailR:A.sheep-1,knot:A.logo-1,band:A.code})},
+ bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.gap-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.gap})},
 
-{key:'terrain',no:'03',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
- alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
- desc:`blue and white on black satin. contour lines, peaks labelled 0206, 0207 and 0208 (the event dates), a pixel goat on the last peak, waterloo coordinates and the cxc logo.`,
+{key:'terrain',no:'04',name:'Uncharted',w:16,base:'#1B66FF',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
+ alt:'Goat plush wearing a blue satin bow printed as a survey map of uncharted ground: white contour lines on brand blue, the summits rising as darker blue and navy islands, summit heights 0206 to 0208, and a tiny white pixel goat on the highest peak.',
  paint(c,A){
+   // a survey of uncharted ground in brand blue: the land darkens toward navy as it climbs, under white
+   // contours, and the goat stands on the highest summit
    const R=164,W=16,st=.2,GW=Math.round(R/st)+1,GH=Math.round(W/st)+1,f=new Float32Array(GW*GH);
    const pk=[[24,8.6,.92,11,5],[80,7.2,1.12,12.5,5.6],[134,8.4,1.42,11.5,5.2]];
-   const TAU=Math.PI*2;
+   const TAU=Math.PI*2,wh=C.smoke,nv=C.navy;
    const h=(x,y)=>{let v=0;for(const[px,py,a,sx,sy]of pk){const dx=((x-px)%R+R*1.5)%R-R/2;v+=a*Math.exp(-dx*dx/(2*sx*sx)-(y-py)**2/(2*sy*sy))}
      return v+.17*Math.sin(TAU*3*x/R+.7+.24*y)+.11*Math.sin(TAU*5*x/R+2.1-.33*y)+.045*Math.sin(TAU*9*x/R+4+.5*y)+.02*Math.sin(TAU*14*x/R+1.3-.62*y)};
    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++)f[j*GW+i]=h(i*st,j*st);
+   // the high ground in steps, darker as it climbs: brand blue below 0.6, then blue-dark, deeper, and navy above
+   // 1.2, so each summit is an island a step higher than the last. Painted once per resolution.
+   const CUT=[.6,.9,1.2],ab=(a,b,t)=>{const P=hex(a),Q=hex(b);return P.map((v,k)=>Math.round(v+(Q[k]-v)*t))};
+   const TINT=[hex(C.blue),hex(C.blueD),ab(C.blueD,nv,.55),hex(nv)];
+   const m=c.getTransform(),sx=Math.hypot(m.a,m.b),sy=Math.hypot(m.c,m.d),key=sx.toFixed(4)+'/'+sy.toFixed(4);
+   const cache=this._tint||(this._tint=new Map());let tint=cache.get(key);
+   if(!tint){
+     const PW=Math.max(1,Math.ceil(R*sx-.001)),PH=Math.max(1,Math.ceil(W*sy-.001));tint=mk(PW,PH);
+     const g=tint.getContext('2d'),id=g.createImageData(PW,PH),D=id.data;
+     for(let py=0;py<PH;py++){const gy=Math.min(GH-1.0001,(py+.5)*W/PH/st),j=gy|0,v=gy-j;
+       for(let px=0;px<PW;px++){const gx=Math.min(GW-1.0001,(px+.5)*R/PW/st),i=gx|0,u=gx-i,k=j*GW+i;
+         const z=(f[k]+(f[k+1]-f[k])*u)*(1-v)+(f[k+GW]+(f[k+GW+1]-f[k+GW])*u)*v;
+         let b=0;while(b<CUT.length&&z>=CUT[b])b++;
+         const o=(py*PW+px)*4,col=TINT[b];D[o]=col[0];D[o+1]=col[1];D[o+2]=col[2];D[o+3]=255}}
+     g.putImageData(id,0,0);cache.set(key,tint);
+   }
+   c.drawImage(tint,0,0,R,W);
+   // white contours: every tenth of a unit faint, every third one solid, so the island edges are drawn
    const seg=(p,q)=>{c.moveTo(p[0]*st,p[1]*st);c.lineTo(q[0]*st,q[1]*st)};
    c.lineCap='round';c.lineJoin='round';
-   let idx=0;for(let L=-.5;L<1.75;L+=.1,idx++){const maj=idx%5===0;c.beginPath();marching(f,GW,GH,L,seg);c.strokeStyle=maj?C.smoke:C.blue;c.lineWidth=maj?.3:.2;c.stroke()}
-   const nv=this.base,wh=C.smoke;
-   const ko=(x,y,w,hh)=>{c.fillStyle=nv;c.fillRect(x,y,w,hh)};
+   for(let n=-5;n<=17;n++){const L=n/10,maj=(n+30)%3===0;c.beginPath();marching(f,GW,GH,L,seg);
+     c.strokeStyle=maj?wh:'rgba(247,247,247,.36)';c.lineWidth=maj?.24:.12;c.stroke()}
+   // the summits: a white triangle edged in navy, the height on a navy tag, the goat on the highest
+   const plate=(x,y,w,hh)=>{c.fillStyle=nv;c.fillRect(x,y,w,hh)},lO={wt:700,sz:2.3,ls:.12};
    const tops=pk.map(([px,py])=>{let best=-9,bx=px,by=py;for(let y=1;y<=W-1;y+=.1)for(let x=px-6;x<=px+6;x+=.1){const v=h(x,y);if(v>best){best=v;bx=x;by=y}}return[bx,by]});
    tops.forEach(([x,y],i)=>{
-     const lab='0'+(206+i),lw=T(c,lab,0,0,{wt:700,sz:2.3,ls:.12,draw:false});
-     const goat=i===2;
+     const lab='0'+(206+i),lw=T(c,lab,0,0,{...lO,draw:false}),goat=i===2;
+     c.beginPath();c.moveTo(x,y+.05);c.lineTo(x+.95,y+1.55);c.lineTo(x-.95,y+1.55);c.closePath();
+     c.strokeStyle=nv;c.lineWidth=.55;c.stroke();c.fillStyle=wh;c.fill();
      if(goat){halo(c,GOATPX,x-3.4,y-6.2,.42,nv,.45);sprite(c,GOATPX,x-3.4,y-6.2,.42,wh)}
      const tx=goat?x-lw-2.6:x+2.2,ty=goat?y+4.4:y+.9;
-     ko(x-1.2,y-.2,2.4,1.9);c.fillStyle=wh;c.beginPath();c.moveTo(x,y+.05);c.lineTo(x+.95,y+1.55);c.lineTo(x-.95,y+1.55);c.closePath();c.fill();
-     ko(tx-.5,ty-2.2,lw+1,2.9);T(c,lab,tx,ty,{wt:700,sz:2.3,ls:.12,fill:wh});
+     plate(tx-.6,ty-2.25,lw+1.2,3);T(c,lab,tx,ty,{...lO,fill:wh});
    });
    A.p1=tops[0][0];A.p2=tops[1][0];A.p3=tops[2][0];
    A.txt=44;
-   const t2='43°28′N 80°32′W',w2=T(c,t2,0,0,{sz:2.35,ls:.16,draw:false});A.coord=100;
-   ko(99.4,1.2,w2+1.2,3.2);T(c,t2,100,3.75,{sz:2.35,ls:.16,fill:wh});
-   A.logo=148.6;ko(147.7,9.6,14.8,5.4);logo(c,148.6,10.5,3.8,C.blue);
+   const t2='43°28′N 80°32′W',cO={sz:2.35,ls:.16},w2=T(c,t2,0,0,{...cO,draw:false});A.coord=100;
+   plate(99.3,1.15,w2+1.4,3.3);T(c,t2,100,3.75,{...cO,fill:wh});
+   A.logo=148.6;plate(147.6,9.5,15,5.6);logo(c,148.6,10.4,3.8,wh);
    return R;
  },
- bow:A=>({loopL:A.p2-17,loopR:A.p3-4,tailL:A.txt-2,tailR:A.coord-3,knot:A.p1-6,band:A.logo-10})},
-
-{key:'yog',no:'04',name:'Year of the Goat',w:22,material:'satin',face:'single',cut:'v',seed:27,v:{icon:'head',col:'blue'},
- paint(c,A){
-   const s=this.w/100,col=YOG_COLS[this.v.col],ink=col.ink,bg=col.base,ic=YOG_ICONS[this.v.icon];
-   c.save();c.scale(s,s);
-   c.fillStyle=ink;c.beginPath();c.roundRect(24,18,64,64,6);c.fill();
-   cjk(c,'未',56,50,{wt:900,sz:48,fill:bg,al:'center'});
-   cjk(c,'未来已来',106,38.6,{wt:700,sz:29,fill:ink});
-   T(c,'THE FUTURE',106,70.3+capH(MONO,600,18.5)/2,{wt:600,sz:18.5,fill:ink});
-   yogIcon(c,this.v.icon,ink,bg);
-   T(c,'YEAR OF THE GOAT',572,40.3+capH(MONO,700,20)/2,{wt:700,sz:20,fill:ink});
-   logo(c,572,59,22,ink);
-   T(c,'· 2027',656,72+capH(MONO,700,21)/2,{wt:700,sz:21,fill:ink});
-   c.restore();
-   A.sq=24*s;A.cn=106*s;A.icon=ic.x*s;A.year=572*s;
-   return 1000*s;
- },
- bow:A=>({loopL:A.cn-3,loopR:A.icon-1,tailL:A.year-3,tailR:A.cn-6,knot:A.sq+32*.22-.98*22/2,band:A.year})}
+ bow:A=>({loopL:A.p2-17,loopR:A.p3-4,tailL:A.txt-2,tailR:A.coord-3,knot:A.p1-6,band:A.logo-10})}
 ];
 
 /* ───────── textures ───────── */
@@ -512,155 +593,432 @@ function renderScene(cv,d,view){
   return{map};
 }
 const srcOf=p=>{const cs=Math.cos(GEO.th),sn=Math.sin(GEO.th),lx=p[0]*GEO.S,ly=p[1]*GEO.S;return[GEO.K[0]+lx*cs-ly*sn,GEO.K[1]+lx*sn+ly*cs]};
-
-/* ───────── flat print strip with ruler ───────── */
-function renderFlat(cv,d){
-  const dpr=DPR(),pw=cv.parentElement.clientWidth;if(!pw)return;
-  const ppm=d.w>=20?4.3:5.2,rH=d.w*ppm,top=46,gap=16,rul=40,ch=top+rH+gap+rul;
-  const cw=Math.max(pw,Math.ceil(d.R*ppm*1.1+62));
-  cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);
-  const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,cw,ch);c.imageSmoothingQuality='high';
-  const len=cw-62,x0=0;
-  // ribbon body
-  const off=mk(len*dpr,rH*dpr),o=off.getContext('2d');o.imageSmoothingQuality='high';
-  const tW=d.R*ppm*dpr;for(let x=0;x<off.width;x+=tW)o.drawImage(d.tex,x,0,tW,off.height);
-  const gv=o.createLinearGradient(0,0,0,off.height);gv.addColorStop(0,'rgba(255,255,255,0)');gv.addColorStop(.28,`rgba(255,255,255,${.13*d.sheen})`);gv.addColorStop(.55,'rgba(255,255,255,0)');
-  o.globalCompositeOperation='screen';o.fillStyle=gv;o.fillRect(0,0,off.width,off.height);
-  const gh=o.createLinearGradient(0,0,off.width,0);for(let i=0;i<=8;i++)gh.addColorStop(i/8,`rgba(255,255,255,${(i%2?.07:0)*d.sheen})`);
-  o.fillStyle=gh;o.fillRect(0,0,off.width,off.height);
-  o.globalCompositeOperation='multiply';const gb=o.createLinearGradient(0,0,0,off.height);gb.addColorStop(0,'rgb(236,236,236)');gb.addColorStop(.15,'#fff');gb.addColorStop(.85,'#fff');gb.addColorStop(1,'rgb(226,226,226)');o.fillStyle=gb;o.fillRect(0,0,off.width,off.height);
-  o.globalCompositeOperation='destination-out';o.beginPath();const e=off.width,h=off.height,wp=d.w*ppm*dpr;
-  if(d.cut==='v'){o.moveTo(e+1,-1);o.lineTo(e-.62*wp,h/2);o.lineTo(e+1,h+1)}else if(d.cut==='angle'){o.moveTo(e+1,-1);o.lineTo(e-.6*wp,h+1);o.lineTo(e+1,h+1)}
-  o.closePath();o.fill();
-  c.save();c.shadowColor='rgba(16,16,16,.22)';c.shadowBlur=14*dpr;c.shadowOffsetY=7*dpr;c.drawImage(off,x0,top,len,rH);c.restore();
-  // repeat dimension
-  const ink='#101010',mid='#757271';c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1;
-  const R=d.R*ppm,dy=top-16;
-  for(let r=0;r*R<=len+.5;r++){const x=Math.round(x0+r*R)+.5;c.beginPath();c.moveTo(x,dy-6);c.lineTo(x,top-4);c.stroke()}
-  const ax=x0,bx=Math.min(x0+R,x0+len);
-  c.beginPath();c.moveTo(ax,dy+.5);c.lineTo(bx,dy+.5);c.stroke();
-  const arw=(x,dir)=>{c.beginPath();c.moveTo(x,dy+.5);c.lineTo(x+dir*7,dy-3);c.lineTo(x+dir*7,dy+4);c.closePath();c.fill()};
-  arw(ax+.5,1);if(bx===x0+R)arw(bx-.5,-1);
-  c.font=`400 10.5px ${MONO}`;c.letterSpacing='1.2px';c.textBaseline='middle';c.textAlign='center';
-  const lab=`REPEAT · ${d.R} MM`,lw=c.measureText(lab).width+16,lx=(ax+bx)/2;
-  c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(lx-lw/2,dy-8,lw,16);c.fillStyle=ink;c.fillText(lab,lx,dy+1);
-  if(x0+2*R<len){c.textAlign='left';c.fillStyle=mid;c.fillText('↻ REPEATS',x0+R+10,dy+1)}
-  // width dimension
-  const wx=x0+len+30;c.strokeStyle=ink;c.beginPath();c.moveTo(wx+.5,top);c.lineTo(wx+.5,top+rH);c.moveTo(wx-5,top+.5);c.lineTo(wx+6,top+.5);c.moveTo(wx-5,top+rH-.5);c.lineTo(wx+6,top+rH-.5);c.stroke();
-  c.save();c.translate(wx+14,top+rH/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillStyle=ink;c.fillText(`${d.w} MM`,0,0);c.restore();
-  // ruler
-  const ry=top+rH+gap;c.strokeStyle=ink;c.beginPath();c.moveTo(x0,ry+.5);c.lineTo(x0+len,ry+.5);
-  for(let mm=0;mm*ppm<=len;mm++){const x=Math.round(x0+mm*ppm)+.5,t=mm%10===0?10:mm%5===0?6:3;c.moveTo(x,ry);c.lineTo(x,ry+t)}c.stroke();
-  c.textAlign='center';c.textBaseline='alphabetic';c.font=`400 10px ${MONO}`;c.letterSpacing='.5px';c.fillStyle=mid;
-  for(let mm=0;mm*ppm<=len-12;mm+=10){c.fillText(String(mm),x0+mm*ppm,ry+24)}
-  c.textAlign='left';c.fillStyle=ink;c.fillText('MM',x0+len+10,ry+24);
-  c.letterSpacing='0px';
-}
-
-/* ───────── page ───────── */
-const herd=document.querySelector('.herd'),mainEl=document.getElementById('designs');
-function buildDOM(){
-  herd.innerHTML=DESIGNS.map(d=>`<a class="suspect" href="#d${d.no}" aria-label="${d.no} ${d.name}">
-    <div class="pic"><div class="sh"></div><canvas data-hero="${d.key}" aria-hidden="true"></canvas></div>
-    <span class="plac"><b>${d.no}</b>${d.name}</span></a>`).join('');
-  mainEl.innerHTML=DESIGNS.map((d,i)=>`<section class="sec wrap" id="d${d.no}" aria-label="${d.no} ${d.name}">
-  <div class="bar"><span class="no">${d.no}</span><span class="nm">${d.name}</span></div>
-  <div class="row${i%2?' rev':''}">
-    <figure class="stage" data-stage="${d.key}">
-      <svg class="ov" aria-hidden="true"></svg>
-      <canvas class="main" role="img" aria-label="${d.alt}"></canvas>
-      <div class="det"><canvas aria-hidden="true"></canvas></div>
-    </figure>
-    <div class="info">
-      <p class="desc">${d.desc}</p>${d.v?varsHTML(d):''}
-    </div>
-  </div>
-  <div class="flat"><canvas data-flat="${d.key}" role="img" aria-label="Flat print repeat of the ${d.name} ribbon with a millimetre ruler."></canvas></div>
-</section>`).join('');
-}
+/* ───────────── page: the ribbon counter ───────────── */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const slug=d=>d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const byKey=k=>DESIGNS.find(d=>d.key===k);
-function varsHTML(d){
-  const btn=(k,v,on,inner)=>`<button type="button" class="vb ${k==='col'?'col':'ico'}" data-k="${k}" data-v="${v}" aria-pressed="${on}">${inner}</button>`;
-  return `<div class="vars" data-vars="${d.key}">
-    <div class="vgrp"><span class="vl" id="vl-${d.key}-i">Goat</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-i">${Object.entries(YOG_NAMES).map(([k,[n]])=>btn('icon',k,d.v.icon===k,`${yogSVG(k)}<span>${n}</span>`)).join('')}</div></div>
-    <div class="vgrp"><span class="vl" id="vl-${d.key}-c">Colour</span><div class="seg" role="group" aria-labelledby="vl-${d.key}-c">${Object.entries(YOG_COLS).map(([k,c])=>btn('col',k,d.v.col===k,`<i style="background:${c.base}"></i><span>${c.label}</span>`)).join('')}</div></div>
-  </div>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),PHONE=matchMedia('(max-width:620px),(max-width:1000px) and (max-height:520px)'),FINE=matchMedia('(hover:hover) and (pointer:fine)');
+const easeOut=t=>1-Math.pow(1-t,3),easeIn=t=>t*t;
+const sameV=(a,b)=>(!a&&!b)||(!!a&&!!b&&a.icon===b.icon&&a.col===b.col);
+const shadeOf=d=>d.shade??1;
+
+// the goat cutout's box and where its feet are (src px), measured once it loads
+const GB={x0:61,y0:24,x1:397,y1:523,fx0:150,fx1:310};
+function measureGoat(){
+  try{
+    const W=GOAT.naturalWidth,H=GOAT.naturalHeight,c=mk(W,H).getContext('2d',{willReadFrequently:true});c.drawImage(GOAT,0,0);
+    const a=c.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1<=x0||y1<=y0)return;
+    let f0=W,f1=0;for(let y=Math.max(0,y1-14);y<=y1;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>24){if(x<f0)f0=x;if(x>f1)f1=x}
+    Object.assign(GB,{x0,y0,x1:x1+1,y1:y1+1,fx0:f0,fx1:f1+1});
+  }catch(e){}
 }
-mainEl.addEventListener('click',e=>{
-  const b=e.target.closest('.vb');if(!b)return;
-  const box=b.closest('[data-vars]'),d=byKey(box.dataset.vars),k=b.dataset.k;if(d.v[k]===b.dataset.v)return;
-  d.v[k]=b.dataset.v;applyVar(d);buildTextures(d);
-  box.querySelectorAll(`.vb[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  const sec=box.closest('section');sec.querySelector('.desc').innerHTML=d.desc;sec.querySelector('canvas.main').setAttribute('aria-label',d.alt);
-  renderStage(sec.querySelector('[data-stage]'));renderFlat(sec.querySelector('[data-flat]'),d);renderHero();
+
+/* ── a roll of ribbon standing on end, seen from a little above: the print wraps round its side, the top shows the wound edge ── */
+function facePath(c,cx,cy,rx,ry,h){
+  c.beginPath();c.moveTo(cx+rx,cy);c.ellipse(cx,cy,rx,ry,0,0,Math.PI,false);c.lineTo(cx-rx,cy+h);c.ellipse(cx,cy+h,rx,ry,0,Math.PI,0,true);c.closePath();
+}
+function drawRoll(c,d,o){
+  const{cx,cy,rx,ry,h,k,dpr}=o,u0=o.u0||0,tex=d.tex,TW=tex.width,TH=tex.height,R=d.R,Rmm=rx/k,sh=shadeOf(d);
+  // shadow on the surface it stands on
+  c.save();c.translate(cx,cy+h+ry*.12);c.scale(1,ry/rx);
+  const gs=c.createRadialGradient(0,0,rx*.55,0,0,rx*1.22);gs.addColorStop(0,'rgba(16,16,16,.38)');gs.addColorStop(.55,'rgba(16,16,16,.14)');gs.addColorStop(1,'rgba(16,16,16,0)');
+  c.fillStyle=gs;c.fillRect(-rx*1.3,-rx*1.3,rx*2.6,rx*2.6);c.restore();
+  // side: one device-pixel column at a time, each from where that part of the ribbon sits along the print
+  c.save();c.setTransform(1,0,0,1,0,0);
+  const X0=Math.floor((cx-rx)*dpr),X1=Math.ceil((cx+rx)*dpr);
+  for(let X=X0;X<X1;X++){
+    const s=((X+.5)/dpr-cx)/rx;if(s<=-1||s>=1)continue;
+    const th=Math.asin(s),ct=Math.sqrt(1-s*s);
+    let u=u0+th*Rmm;if(o.out&&th>0)u-=2*Math.PI*Rmm;   // right of the front, the layer under the one pulled off
+    const sx=(((u%R)+R)%R)*TPPM;let sw=Math.min(TW*.25,Math.max(1,TPPM*Rmm/(dpr*rx*ct)));
+    if(sx+sw>TW)sw=Math.max(1,TW-sx);
+    c.drawImage(tex,Math.min(sx,TW-1),0,sw,TH,X,(cy+ry*ct)*dpr,1,h*dpr);
+  }
+  c.restore();
+  // round shading, and the satin catching the light
+  c.save();facePath(c,cx,cy,rx,ry,h);c.clip();
+  const dk=v=>{const g=Math.round(255-(255-v)*sh);return`rgb(${g},${g},${g})`};
+  const g=c.createLinearGradient(cx-rx,0,cx+rx,0);
+  g.addColorStop(0,dk(60));g.addColorStop(.1,dk(140));g.addColorStop(.28,dk(222));g.addColorStop(.42,'#fff');g.addColorStop(.6,dk(236));g.addColorStop(.84,dk(150));g.addColorStop(1,dk(80));
+  c.globalCompositeOperation='multiply';c.fillStyle=g;c.fillRect(cx-rx,cy-ry,2*rx,h+2*ry+1);
+  const hl=c.createLinearGradient(cx-rx,0,cx+rx,0);
+  hl.addColorStop(.2,'rgba(255,255,255,0)');hl.addColorStop(.31,`rgba(255,255,255,${.26*d.sheen})`);hl.addColorStop(.36,`rgba(255,255,255,${.3*d.sheen})`);hl.addColorStop(.47,'rgba(255,255,255,0)');
+  c.globalCompositeOperation='screen';c.fillStyle=hl;c.fillRect(cx-rx,cy-ry,2*rx,h+2*ry+1);
+  c.restore();
+  c.save();c.beginPath();c.ellipse(cx,cy+h,rx-.3,ry-.3,0,0,Math.PI,false);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();c.restore();
+  // top: the ribbon's edge wound round and round a core with the number on it
+  const rc=rx*.4;
+  c.save();c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,2*Math.PI);c.clip();
+  c.fillStyle=mix(d.base,d.light?'#000000':'#ffffff',d.light?.05:.08);c.fillRect(cx-rx,cy-ry,2*rx,2*ry);
+  const n=Math.max(6,Math.min(30,Math.round((rx-rc)/2.2)));
+  for(let i=0;i<=n;i++){const r=rc+(rx-rc)*i/n;c.beginPath();c.ellipse(cx,cy,r,r*ry/rx,0,0,2*Math.PI);
+    c.strokeStyle=i%3===0?'rgba(0,0,0,.2)':'rgba(255,255,255,.07)';c.lineWidth=i%3===0?.8:.6;c.stroke()}
+  const lg=c.createLinearGradient(cx-rx,cy-ry,cx+rx*.6,cy+ry);
+  lg.addColorStop(0,'rgba(255,255,255,.3)');lg.addColorStop(.45,'rgba(255,255,255,.05)');lg.addColorStop(1,'rgba(0,0,0,.24)');
+  c.fillStyle=lg;c.fillRect(cx-rx,cy-ry,2*rx,2*ry);
+  c.restore();
+  c.save();c.beginPath();c.ellipse(cx,cy,rx-.4,ry-.4,0,Math.PI,2*Math.PI);c.strokeStyle=d.light?'rgba(0,0,0,.14)':'rgba(255,255,255,.34)';c.lineWidth=.9;c.stroke();c.restore();
+  // core
+  c.save();c.beginPath();c.ellipse(cx,cy,rc,rc*ry/rx,0,0,2*Math.PI);
+  const gc=c.createLinearGradient(cx-rc,cy-rc*ry/rx,cx+rc,cy+rc*ry/rx);gc.addColorStop(0,'#FFFFFF');gc.addColorStop(1,'#DCDCDC');
+  c.fillStyle=gc;c.fill();c.strokeStyle='rgba(16,16,16,.55)';c.lineWidth=1;c.stroke();
+  if(o.label!==false&&rc>9){
+    c.translate(cx,cy);c.scale(1,ry/rx);c.fillStyle=C.black;c.textAlign='center';c.textBaseline='alphabetic';
+    const fs=rc*.92;c.font=`800 ${fs}px ${GROT}`;c.letterSpacing=`${-.04*fs}px`;
+    const ch=capH(GROT,800,fs);c.fillText(d.no,0,ch/2);c.letterSpacing='0px';
+  }
+  c.restore();
+}
+// the ring a roll leaves when it is out on the counter
+function drawFootprint(c,o){
+  const{cx,cy,rx,ry,h}=o,y=cy+h;
+  c.save();c.beginPath();c.ellipse(cx,y,rx,ry,0,0,2*Math.PI);c.fillStyle='rgba(27,102,255,.08)';c.fill();
+  c.setLineDash([5,4]);c.strokeStyle=C.blue;c.lineWidth=1.5;c.stroke();c.setLineDash([]);
+  c.beginPath();c.ellipse(cx,y,rx*.4,ry*.4,0,0,2*Math.PI);c.strokeStyle='rgba(27,102,255,.55)';c.lineWidth=1;c.stroke();
+  c.restore();
+}
+
+/* ── a length of ribbon off the roll, flat, its cut end at the right ── */
+function stripPath(c,x0,y,len,h,cut){
+  const xe=x0+len;c.beginPath();c.moveTo(x0,y);c.lineTo(xe,y);
+  if(cut==='v'){c.lineTo(xe-.62*h,y+h/2);c.lineTo(xe,y+h)}else if(cut==='angle'){c.lineTo(xe-.6*h,y+h)}else c.lineTo(xe,y+h);
+  c.lineTo(x0,y+h);c.closePath();
+}
+// the print repeated at the size it is drawn, whole tiles on whole device pixels so no seams show
+function tileStrip(d,ppm,len){
+  const n=Math.ceil(len/d.R)+2,H=Math.max(1,Math.round(d.w*ppm)),W=Math.max(1,Math.round(n*d.R*ppm)),cv=mk(W,H),c=cv.getContext('2d');
+  c.imageSmoothingQuality='high';
+  for(let i=0;i<n;i++){const a=Math.round(i*d.R*ppm),b=Math.round((i+1)*d.R*ppm);c.drawImage(d.tex,a,0,b-a,H)}
+  cv.ppm=ppm;return cv;
+}
+function drawStrip(c,d,o){
+  const{x0,y,k,dpr,tiles}=o,len=o.L*k,h=d.w*k;if(len<=.5)return;
+  c.save();c.beginPath();c.rect(x0,y-60,len+60,h+120);c.clip();
+  // shadow, then the print, then the satin
+  c.save();c.shadowColor='rgba(16,16,16,.3)';c.shadowBlur=(o.blur??12)*dpr;c.shadowOffsetY=(o.drop??6)*dpr;
+  stripPath(c,x0,y,len,h,d.cut);c.fillStyle=d.base;c.fill();c.restore();
+  stripPath(c,x0,y,len,h,d.cut);c.clip();
+  const u0=((o.u0%d.R)+d.R)%d.R;
+  if(tiles){const p=tiles.ppm;c.drawImage(tiles,u0*p,0,Math.min(tiles.width-u0*p,(o.L+1)*p),tiles.height,x0,y,Math.min(tiles.width-u0*p,(o.L+1)*p)/p*k,h)}
+  else{let u=u0,x=x0;while(x<x0+len){const take=Math.min(d.R-u,(x0+len-x)/k+.01);c.drawImage(d.tex,u*TPPM,0,Math.max(1,take*TPPM),d.tex.height,x,y,take*k,h);x+=take*k;u=0}}
+  const gv=c.createLinearGradient(0,y,0,y+h);
+  gv.addColorStop(0,'rgba(255,255,255,0)');gv.addColorStop(.26,`rgba(255,255,255,${.15*d.sheen})`);gv.addColorStop(.56,'rgba(255,255,255,0)');
+  c.globalCompositeOperation='screen';c.fillStyle=gv;c.fillRect(x0,y,len,h);
+  const gb=c.createLinearGradient(0,y,0,y+h);
+  gb.addColorStop(0,'rgb(228,228,228)');gb.addColorStop(.16,'#fff');gb.addColorStop(.82,'#fff');gb.addColorStop(1,'rgb(214,214,214)');
+  c.globalCompositeOperation='multiply';c.fillStyle=gb;c.fillRect(x0,y,len,h);
+  // where it comes off the roll it is still curling round, so a little darker
+  const gr=c.createLinearGradient(x0,0,x0+Math.min(len,h*.9),0);gr.addColorStop(0,'rgb(196,196,196)');gr.addColorStop(1,'#fff');
+  c.fillStyle=gr;c.fillRect(x0,y,Math.min(len,h*.9),h);
+  c.restore();
+}
+
+/* ── the stage: the goat in a spotlight, wearing the bow ── */
+const stage=$('stage'),goatCv=[...stage.querySelectorAll('canvas.goat')],numEl=$('numeral');
+let front=0,SV=null;
+function stageView(){
+  const W=stage.clientWidth,H=stage.clientHeight;if(W<40||H<40)return null;
+  const gw=GB.x1-GB.x0,gh=GB.y1-GB.y0,sc=Math.min(H*.9/gh,W*.84/gw);
+  return{W,H,sc,x0:(GB.x0+GB.x1)/2-W/2/sc,y0:GB.y1-H*.955/sc};
+}
+function paintGoat(cv,d,v){
+  const dpr=DPR();cv.width=Math.round(v.W*dpr);cv.height=Math.round(v.H*dpr);
+  renderScene(cv,d,{x0:v.x0,y0:v.y0,sc:v.sc});
+}
+// the number behind the goat, as an outline drawn round the filled figures, so no overlaps inside the font's shapes show
+function drawNumeral(d){
+  const W=stage.clientWidth,H=stage.clientHeight,dpr=DPR();if(W<40||H<40)return;
+  const cv=numEl,w=Math.round(W*dpr),h=Math.round(H*dpr);cv.width=w;cv.height=h;
+  const c=cv.getContext('2d'),fs=Math.min(H*.96,W*.66)*dpr,ls=-.07*fs,sh=mk(w,h),s=sh.getContext('2d');
+  s.font=`800 ${fs}px ${GROT}`;s.letterSpacing=`${ls}px`;s.textAlign='left';s.textBaseline='alphabetic';
+  const tw=s.measureText(d.no).width-ls;s.fillStyle='#000';s.fillText(d.no,(w-tw)/2,h*.47+capH(GROT,800,fs)/2);
+  const sw=2*dpr;for(let i=0;i<16;i++){const a=i/16*2*Math.PI;c.drawImage(sh,Math.cos(a)*sw,Math.sin(a)*sw)}
+  c.globalCompositeOperation='destination-out';c.drawImage(sh,0,0);
+  c.globalCompositeOperation='source-in';c.fillStyle=C.blue;c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';
+  cv.dataset.no=d.no;
+}
+function drawStage(d,fade){
+  const v=stageView();if(!v)return;SV=v;
+  const fx0=(GB.fx0-v.x0)*v.sc,fx1=(GB.fx1-v.x0)*v.sc,fy=(GB.y1-v.y0)*v.sc,w=(fx1-fx0)*1.5,h=Math.max(16,w*.17);
+  Object.assign($('floor').style,{left:((fx0+fx1)/2-w/2)+'px',top:(fy-h*.52)+'px',width:w+'px',height:h+'px'});
+  if(fade&&!RM.matches){const nx=1-front;paintGoat(goatCv[nx],d,v);goatCv[nx].classList.remove('off');goatCv[front].classList.add('off');front=nx}
+  else{paintGoat(goatCv[front],d,v);goatCv[front].classList.remove('off');goatCv[1-front].classList.add('off')}
+  drawNumeral(d);
+  stage.setAttribute('aria-label',d.alt);
+}
+
+// magnifier: with a mouse or pen, the bow under the pointer up close
+const loupe=$('loupe'),lcv=loupe.querySelector('canvas');let lp=null,lraf=0;
+function drawLoupe(){
+  lraf=0;if(!lp||!SV||!cur)return;
+  const sx=SV.x0+lp[0]/SV.sc,sy=SV.y0+lp[1]/SV.sc,m=8;
+  const on=sx>GB.x0-m&&sx<GB.x1+m&&sy>GB.y0-m&&sy<GB.y1+m;
+  loupe.classList.toggle('on',on);stage.classList.toggle('zoom',on);if(!on)return;
+  const D=Math.round(Math.max(130,Math.min(240,SV.H*.38))),dpr=DPR(),sc=SV.sc*2.5,px=Math.round(D*dpr);
+  if(lcv.width!==px){lcv.width=lcv.height=px;loupe.style.width=loupe.style.height=D+'px'}
+  loupe.style.transform=`translate(${lp[0]-D/2}px,${lp[1]-D/2}px)`;
+  renderScene(lcv,cur,{x0:sx-D/2/sc,y0:sy-D/2/sc,sc});
+}
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||!FINE.matches)return;
+  const r=stage.getBoundingClientRect();lp=[e.clientX-r.left,e.clientY-r.top];if(!lraf)lraf=requestAnimationFrame(drawLoupe);
+});
+stage.addEventListener('pointerleave',()=>{lp=null;loupe.classList.remove('on');stage.classList.remove('zoom')});
+
+/* ── the shelf ── */
+const rack=$('rack');
+function buildRack(){
+  rack.innerHTML=DESIGNS.map(d=>`<button type="button" class="roll" role="radio" aria-checked="false" tabindex="-1" data-k="${d.key}" aria-label="${esc(d.no+' '+d.name)}" title="${esc(d.no+' '+d.name)}"><canvas aria-hidden="true"></canvas><span class="tag" aria-hidden="true"><b>${d.no}</b><span class="tn">${esc(d.name)}</span></span></button>`).join('');
+}
+function drawRack(){
+  const bs=[...rack.querySelectorAll('.roll')];if(!bs.length)return;
+  const cv0=bs[0].querySelector('canvas'),W=cv0.clientWidth,H=cv0.clientHeight;if(W<24||H<24)return;
+  // one scale for all four, so the 16 mm ribbons stand shorter than the 22 mm ones; a short end hangs off where there is room
+  const RR=26,TL=.34,tail=W/H>1.45?RR*1.05:0;
+  const k=Math.min((H-8)/(2*TL*RR+22+1),(W-6)/(2*RR+tail)),rx=RR*k,ry=rx*TL,dpr=DPR(),gw=2*rx+tail*k,left=(W-gw)/2;
+  bs.forEach(b=>{
+    const d=byKey(b.dataset.k),cv=b.querySelector('canvas'),c=cv.getContext('2d');
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+    const h=d.w*k,cy=H-3-ry-h,o={cx:left+rx,cy,rx,ry,h,k,dpr,u0:(d.offs?.tailR??0)+3,out:tail>0};
+    if(d===cur){drawFootprint(c,o);return}
+    drawRoll(c,d,o);
+    if(tail>0)drawStrip(c,d,{x0:o.cx,y:cy+ry,k,dpr,L:tail,u0:o.u0,blur:5,drop:3});
+  });
+}
+
+/* ── the counter: the ribbon off its roll, over a ruler ── */
+const cbox=$('counterbox'),ccv=$('counter');
+let CT=null,tiles=null;
+function counterLayout(){
+  // as tall as the page allows (the same sizes as the CSS); when the width is what limits the ribbon, only as tall as it needs
+  const W=cbox.clientWidth;if(W<60)return null;
+  const RR=28,TL=.3,TOP=6,RUL=30,DIMS=46,phone=PHONE.matches,Rmax=Math.max(...DESIGNS.map(d=>d.R)),right=58;
+  const Hmax=phone?176:Math.max(150,Math.min(236,innerHeight*.25));
+  let k=(Hmax-TOP-RUL-DIMS)/(2*TL*RR+22);
+  if(!phone)k=Math.min(k,(W-right-4)/(RR+Rmax*1.04));
+  k=Math.max(phone?2.2:1.6,Math.min(5.2,k));
+  cbox.style.height=Math.min(Hmax,Math.ceil(TOP+(2*TL*RR+22)*k+DIMS+RUL))+'px';
+  const H=cbox.clientHeight;if(H<60)return null;
+  const rx=RR*k,ry=rx*TL,cx=rx+2,cy=TOP+ry,yS=cy+ry;
+  let Lfull=(W-right-cx)/k,CW=W;
+  if(phone&&cur){Lfull=Math.max(Lfull,cur.R*1.08);CW=Math.ceil(cx+Lfull*k+right)}
+  return{W:CW,H,k,rx,ry,cx,cy,yS,Lfull,dpr:DPR(),RUL};
+}
+let L=0,uEnd=0;
+function sizeCounter(){
+  CT=counterLayout();if(!CT||!cur)return;
+  ccv.style.width=CT.W+'px';ccv.style.height=CT.H+'px';ccv.width=Math.round(CT.W*CT.dpr);ccv.height=Math.round(CT.H*CT.dpr);
+  tiles=tileStrip(cur,CT.k*CT.dpr,CT.Lfull+cur.R);
+  if(phase==='idle'){L=CT.Lfull;uEnd=CT.Lfull}
+  ccv.setAttribute('aria-label',`${cur.name} ribbon, ${cur.w} mm wide, pulled off its roll over a millimetre ruler. The print repeats every ${cur.R} mm.`);
+}
+function drawCounter(){
+  if(!CT||!cur)return;
+  const T=CT,d=cur,c=ccv.getContext('2d'),dpr=T.dpr,W=T.W,H=T.H,k=T.k,h=d.w*k,ink=C.black;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ccv.width,ccv.height);c.setTransform(dpr,0,0,dpr,0,0);
+  // ruler: black, zero where the ribbon leaves the roll, the logo under the roll
+  const ry0=H-T.RUL;c.fillStyle=ink;c.fillRect(0,ry0,W,T.RUL);
+  logo(c,8,ry0+(T.RUL-11)/2,11,C.smoke);
+  const step=k>=2.6?1:2,lab=k*10>=30?10:20;
+  c.strokeStyle='rgba(247,247,247,.9)';c.lineWidth=1;c.beginPath();
+  for(let mm=0;T.cx+mm*k<=W-30;mm+=step){const x=Math.round((T.cx+mm*k)*dpr)/dpr+.5/dpr,t=mm%10===0?10:mm%5===0?6:3.5;c.moveTo(x,ry0);c.lineTo(x,ry0+t)}
+  c.stroke();
+  c.fillStyle=C.smoke;c.font=`400 9.5px ${MONO}`;c.letterSpacing='.4px';c.textAlign='center';c.textBaseline='alphabetic';
+  for(let mm=0;T.cx+mm*k<=W-44;mm+=lab)c.fillText(String(mm),T.cx+mm*k,ry0+T.RUL-6);
+  c.textAlign='right';c.fillText('MM',W-8,ry0+T.RUL-6);c.letterSpacing='0px';
+  const a=Math.max(0,Math.min(1,(L/T.Lfull-.55)/.45));
+  // the repeat, measured under the ribbon
+  if(a>0){
+    c.save();c.globalAlpha=a;c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=1;
+    const dy=Math.round(T.yS+h+18)+.5,ax=T.cx,bx=Math.min(T.cx+d.R*k,T.cx+T.Lfull*k);
+    c.beginPath();c.moveTo(ax,dy);c.lineTo(bx,dy);c.moveTo(ax+.5,dy-5);c.lineTo(ax+.5,dy+5);if(bx===T.cx+d.R*k){c.moveTo(bx-.5,dy-5);c.lineTo(bx-.5,dy+5)}c.stroke();
+    const arw=(x,dir)=>{c.beginPath();c.moveTo(x,dy);c.lineTo(x+dir*7,dy-3.2);c.lineTo(x+dir*7,dy+3.2);c.closePath();c.fill()};
+    arw(ax+1,1);if(bx===T.cx+d.R*k)arw(bx-1,-1);
+    c.font=`400 10px ${MONO}`;c.letterSpacing='1.2px';c.textAlign='center';c.textBaseline='middle';
+    const s=`REPEAT ${d.R} MM`,lw=c.measureText(s).width+14,lx=(ax+bx)/2;
+    c.fillStyle=getComputedStyle(document.body).backgroundColor;c.fillRect(lx-lw/2,dy-7,lw,14);c.fillStyle=ink;c.fillText(s,lx,dy+.5);
+    // and its width, at the cut end
+    const wx=Math.round(T.cx+T.Lfull*k+16)+.5;
+    c.beginPath();c.moveTo(wx,T.yS);c.lineTo(wx,T.yS+h);c.moveTo(wx-5,T.yS+.5);c.lineTo(wx+5,T.yS+.5);c.moveTo(wx-5,T.yS+h-.5);c.lineTo(wx+5,T.yS+h-.5);c.stroke();
+    c.save();c.translate(wx+13,T.yS+h/2);c.rotate(-Math.PI/2);c.fillText(`${d.w} MM`,0,0);c.restore();
+    c.letterSpacing='0px';c.restore();
+  }
+  const u0=uEnd-L;
+  drawRoll(c,d,{cx:T.cx,cy:T.cy,rx:T.rx,ry:T.ry,h,k,dpr,u0,out:true});
+  drawStrip(c,d,{x0:T.cx,y:T.yS,k,dpr,L,u0,tiles});
+}
+
+/* ── picking a ribbon: the one out goes back on its roll, the new one comes off ── */
+let cur=null,want=null,phase='idle',t0=0,L0=0,raf=0;
+const DUR_IN=300,DUR_OUT=820;
+const nameEl=$('r-name'),optsEl=$('opts');
+function fitName(){
+  nameEl.style.fontSize='';const ws=[...nameEl.querySelectorAll('.w')];if(!ws.length)return;
+  const max=Math.max(...ws.map(w=>w.scrollWidth)),avail=nameEl.clientWidth;
+  if(max>avail&&avail>0)nameEl.style.fontSize=(parseFloat(getComputedStyle(nameEl).fontSize)*avail/max*.98)+'px';
+}
+function setName(d,anim){
+  nameEl.innerHTML=d.name.split(' ').map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+  $('dl-which').textContent=' '+d.name;
+  fitName();
+  if(anim&&!RM.matches){
+    nameEl.querySelectorAll('.w>span').forEach((s,i)=>s.animate([{transform:'translateY(104%)'},{transform:'none'}],{duration:620,delay:60+i*70,easing:'cubic-bezier(.2,.85,.25,1)',fill:'backwards'}));
+    numEl.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.85,.25,1)'});
+  }
+}
+function optsHTML(d,v){
+  const b=(k,val,on,inner,label)=>`<button type="button" class="vb" data-k="${k}" data-v="${val}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${inner}</button>`;
+  return `<div class="seg" role="group" aria-label="Goat">${Object.entries(YOG_NAMES).map(([k,[n]])=>b('icon',k,v.icon===k,yogSVG(k),n+' goat')).join('')}</div>`+
+    `<div class="seg" role="group" aria-label="Colour">${Object.entries(YOG_COLS).map(([k,col])=>b('col',k,v.col===k,`<i style="background:${col.base}"></i>`,col.label)).join('')}</div>`;
+}
+function showOpts(){
+  const d=want.d;if(!d.v){optsEl.hidden=true;optsEl.innerHTML='';optsEl.dataset.k='';return}
+  if(optsEl.dataset.k!==d.key){optsEl.innerHTML=optsHTML(d,want.v);optsEl.dataset.k=d.key}
+  optsEl.querySelectorAll('.vb').forEach(x=>x.setAttribute('aria-pressed',String(want.v[x.dataset.k]===x.dataset.v)));
+  optsEl.hidden=false;
+}
+function markRack(){
+  rack.querySelectorAll('.roll').forEach(b=>{const on=b.dataset.k===want.d.key;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
+}
+function request(d,v,opts={}){
+  if(!d)return;
+  want={d,v:d.v?{...(v||d.v)}:null};
+  markRack();showOpts();
+  if(!opts.keepHash)try{history.replaceState(null,'',location.pathname+location.search+'#'+slug(d))}catch(e){}
+  if(cur===d&&sameV(want.v,d.v)&&phase!=='in')return;
+  if(RM.matches){swap(false);L=CT?CT.Lfull:0;uEnd=L;phase='idle';drawCounter();return}
+  if(phase!=='in'){phase='in';t0=performance.now();L0=L}
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+let swapWait=[];
+function swap(anim){
+  const{d,v}=want,prev=cur;
+  if(v&&!sameV(v,d.v)){d.v={...v};applyVar(d);buildTextures(d)}
+  cur=d;sizeCounter();
+  drawStage(d,anim&&!!prev);setName(d,anim);drawRack();
+  if(anim&&prev&&prev!==d&&!RM.matches){const b=rack.querySelector(`.roll[data-k="${prev.key}"] canvas`);b&&b.animate([{transform:'translateY(-16px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.85,.25,1)'})}
+  if(lp)drawLoupe();
+  swapWait.splice(0).forEach(f=>f());
+}
+const settled=()=>new Promise(r=>{if(cur===want.d&&sameV(want.v,cur.v)&&phase!=='in')r();else swapWait.push(r)});
+function tick(now){
+  raf=0;
+  if(phase==='in'){
+    const dur=DUR_IN*Math.max(.4,Math.min(1,L0/(CT?CT.Lfull:1))),t=Math.min(1,(now-t0)/dur);L=L0*(1-easeIn(t));
+    if(t>=1){L=0;swap(true);uEnd=CT?CT.Lfull:0;phase='out';t0=now}
+  }else if(phase==='out'){
+    const t=Math.max(0,Math.min(1,(now-t0)/DUR_OUT));L=(CT?CT.Lfull:0)*easeOut(t);if(t>=1)phase='idle';
+  }
+  drawCounter();
+  if(phase!=='idle')raf=requestAnimationFrame(tick);
+}
+
+rack.addEventListener('click',e=>{const b=e.target.closest('.roll');if(b)request(byKey(b.dataset.k))});
+rack.addEventListener('keydown',e=>{
+  const bs=[...rack.querySelectorAll('.roll')],i=bs.findIndex(b=>b.dataset.k===want.d.key);let j=-1;
+  if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%bs.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+bs.length)%bs.length;
+  else if(e.key==='Home')j=0;else if(e.key==='End')j=bs.length-1;else return;
+  e.preventDefault();bs[j].focus();request(byKey(bs[j].dataset.k));
+});
+optsEl.addEventListener('click',e=>{
+  const b=e.target.closest('.vb');if(!b||!want.d.v)return;
+  request(want.d,{...want.v,[b.dataset.k]:b.dataset.v});
+});
+addEventListener('hashchange',()=>{const d=fromHash();if(d&&d!==want.d)request(d,null,{keepHash:true})});
+function fromHash(){let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}return k?DESIGNS.find(d=>slug(d)===k||d.key===k||'d'+d.no===k)||null:null}
+
+/* ── downloads ── */
+let tt=0;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const fileBase=d=>`cxc-w27-ribbon-${d.no}-${slug(d)}${d.v?`-${d.v.col}-${d.v.icon}`:''}`;
+const toBlob=cv=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('toBlob')),'image/png'));
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let x=n;for(let j=0;j<8;j++)x=x&1?0xEDB88320^(x>>>1):x>>>1;t[n]=x>>>0}return t})();
+const crc32=a=>{let x=~0;for(let i=0;i<a.length;i++)x=CRC[(x^a[i])&255]^(x>>>8);return(~x)>>>0};
+// a PNG says its own print size in a pHYs chunk, right after the header
+async function withDPI(blob,dpi){
+  const b=new Uint8Array(await blob.arrayBuffer());
+  if(String.fromCharCode(...b.subarray(12,16))!=='IHDR')return blob;
+  const ppm=Math.round(dpi/.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);
+  dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,crc32(ch.subarray(4,17)));
+  const out=new Uint8Array(b.length+21);out.set(b.subarray(0,33));out.set(ch,33);out.set(b.subarray(33),54);
+  return new Blob([out],{type:'image/png'});
+}
+// one repeat of the print at actual size, 600 dpi, on the ribbon's colour
+async function artwork(d){
+  const PPM=600/25.4,W=Math.round(d.R*PPM),H=Math.round(d.w*PPM),cv=mk(W,H),c=cv.getContext('2d');
+  c.fillStyle=d.base;c.fillRect(0,0,W,H);c.save();c.scale(W/d.R,H/d.w);d.paint(c,{});c.restore();
+  return withDPI(await toBlob(cv),600);
+}
+// the goat wearing the bow, on a see-through background, cropped to what is there
+async function mockup(d){
+  const S=2.5,pad=30,x0=GB.x0-pad,y0=GB.y0-pad,W=Math.round((GB.x1-GB.x0+2*pad)*S),H=Math.round((GB.y1-GB.y0+2*pad)*S),cv=mk(W,H);
+  renderScene(cv,d,{x0,y0,sc:S/DPR()});
+  const a=cv.getContext('2d').getImageData(0,0,W,H).data;let l=W,t=H,r=0,b=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>2){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
+  if(r<=l||b<=t)return toBlob(cv);
+  const m=Math.round(16*S/2.5);l=Math.max(0,l-m);t=Math.max(0,t-m);r=Math.min(W-1,r+m);b=Math.min(H-1,b+m);
+  const out=mk(r-l+1,b-t+1);out.getContext('2d').drawImage(cv,-l,-t);
+  return toBlob(out);
+}
+$('dls').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-x]');if(!b||b.disabled)return;
+  b.disabled=true;toast('Rendering…');
+  try{
+    await settled();const d=cur,x=b.dataset.x;
+    await new Promise(r=>setTimeout(r,30));
+    const blob=x==='art'?await artwork(d):await mockup(d);
+    save(blob,`${fileBase(d)}-${x==='art'?'artwork':'mockup'}.png`);toast('Saved');
+  }catch(err){console.error(err);toast('Export failed')}
+  finally{b.disabled=false}
 });
 
-function renderHero(){
-  const cvs=[...document.querySelectorAll('[data-hero]')];
-  cvs.forEach(cv=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;cv.width=Math.round(w*DPR());cv.height=Math.round(h*DPR());renderScene(cv,byKey(cv.dataset.hero),{x0:0,y0:0,sc:w/440})});
-  // height chart
-  const svg=document.querySelector('.chart'),lu=document.querySelector('.lineup');
-  if(!cvs[0]||getComputedStyle(svg).display==='none')return;
-  const lr=lu.getBoundingClientRect(),r=cvs[0].getBoundingClientRect(),s=r.width/440,floor=r.top-lr.top+510*s,mm=GEO.S*s,W=lr.width;
-  svg.setAttribute('viewBox',`0 0 ${W} ${floor+2}`);svg.style.height=(floor+2)+'px';
-  let g='';for(let v=0;v<=250;v+=25){const y=floor-v*mm,maj=v%50===0;
-    g+=`<line x1="${maj?0:W-14}" x2="${W}" y1="${y}" y2="${y}" stroke="${v===0?'#101010':maj?'#C9C9C9':'#D6D6D6'}" stroke-width="${v===0?1:1}"/>`;
-    if(maj&&v)g+=`<text x="0" y="${y-6}" font-family="${MONO.replace(/"/g,"'")}" font-size="10.5" letter-spacing="1" fill="#757271">${v} MM</text>`}
-  svg.innerHTML=g;
+// print sheets, built when the page is printed (and for the PDF): each ribbon flat at actual size, as many whole
+// repeats as fit in 254 mm, just the print on the ribbon's colour, without the satin sheen or the cut ends.
+// 24 px per mm is about 610 dpi.
+function buildPrint(){
+  const PPM=24;let box=document.querySelector('.print');
+  if(!box){box=document.createElement('div');box.className='print';document.body.appendChild(box)}
+  box.textContent='';
+  DESIGNS.forEach(d=>{
+    const n=Math.max(1,Math.floor(254/d.R)),L=n*d.R,cv=mk(L*PPM,d.w*PPM),c=cv.getContext('2d');
+    c.fillStyle=d.base;c.fillRect(0,0,cv.width,cv.height);
+    for(let i=0;i<n;i++){c.save();c.scale(PPM,PPM);c.translate(i*d.R,0);d.paint(c,{});c.restore()}
+    cv.setAttribute('role','img');cv.setAttribute('aria-label',`${d.name} ribbon print at actual size, ${d.w} by ${L} mm`);
+    cv.style.width=L+'mm';cv.style.height=d.w+'mm';
+    const s=document.createElement('section');s.className='sheet';s.appendChild(cv);box.appendChild(s);
+  });
 }
 
-function renderStage(fig){
-  const d=byKey(fig.dataset.stage),W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
-  const dpr=DPR(),cv=fig.querySelector('canvas.main');
-  const sc=H*.93/530,left=W*.02,top=H*.045;
-  cv.style.width=W+'px';cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  const view={x0:-left/sc,y0:-top/sc,sc};
-  renderScene(cv,d,view);
-  const toCss=p=>[(p[0]-view.x0)*sc,(p[1]-view.y0)*sc];
-  const kSrc=srcOf([0,6]),kc=toCss(kSrc);
-  const D=Math.min(W*.34,H*.5),dc=[W*.8,H*.4],mag=2.2,rs=D/2/mag;
-  const det=fig.querySelector('.det'),dcv=det.querySelector('canvas');
-  Object.assign(det.style,{left:(dc[0]-D/2)+'px',top:(dc[1]-D/2)+'px',width:D+'px',height:D+'px'});
-  dcv.width=Math.round(D*dpr);dcv.height=Math.round(D*dpr);
-  renderScene(dcv,d,{x0:kSrc[0]-D/2/(sc*mag),y0:kSrc[1]-D/2/(sc*mag),sc:sc*mag});
-  // overlay: radar rings, source circle, leader
-  const body=toCss([212,330]);
-  let ux=dc[0]-kc[0],uy=dc[1]-kc[1];const ul=Math.hypot(ux,uy);ux/=ul;uy/=ul;
-  const a=[kc[0]+ux*rs,kc[1]+uy*rs],b=[dc[0]-ux*D/2,dc[1]-uy*D/2];
-  const svg=fig.querySelector('svg.ov');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=`<g fill="none">
-    <circle cx="${body[0]}" cy="${body[1]}" r="${H*.47}" stroke="#101010" stroke-opacity=".5" stroke-width=".8"/>
-    <circle cx="${body[0]}" cy="${body[1]}" r="${H*.415}" stroke="${C.blue}" stroke-width="1.2"/>
-    <circle cx="${body[0]}" cy="${body[1]}" r="${H*.36}" stroke="#fff" stroke-width="2"/>
-    <circle cx="${body[0]}" cy="${body[1]}" r="${H*.3}" stroke="#101010" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="2 5"/>
-  </g>`;
-  const svg2=fig.querySelector('.ovtop')||(()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ov ovtop');s.setAttribute('aria-hidden','true');fig.insertBefore(s,det);return s})();
-  svg2.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg2.innerHTML=`<g fill="none" stroke="#101010">
-    <circle cx="${kc[0]}" cy="${kc[1]}" r="${rs}" stroke-width="1.1" stroke-dasharray="4 3"/>
-    <path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke-width="1"/></g>
-    <rect x="${a[0]-3.5}" y="${a[1]-3.5}" width="7" height="7" fill="#F5F5F5" stroke="#101010" stroke-width="1.2"/>
-    <g transform="translate(${kc[0]-rs*.7071} ${kc[1]-rs*.7071})"><rect x="-8" y="-8" width="16" height="16" fill="#101010"/><text y="4" font-family="${MONO.replace(/"/g,"'")}" font-size="11" font-weight="700" fill="#F7F7F7" text-anchor="middle">A</text></g>`;
-}
-
-function renderAll(){
-  renderHero();
-  document.querySelectorAll('[data-stage]').forEach(renderStage);
-  document.querySelectorAll('[data-flat]').forEach(cv=>renderFlat(cv,byKey(cv.dataset.flat)));
-}
-
+/* ── start, and draw again when anything changes size ── */
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 async function init(){
-  try{await Promise.all([['800 20px "Inter Tight"'],['400 20px "Atkinson Hyperlegible Mono"'],['600 20px "Atkinson Hyperlegible Mono"'],['700 20px "Atkinson Hyperlegible Mono"'],['700 29px "Noto Sans SC"','未来已'],['900 48px "Noto Sans SC"','未']].map(([f,t])=>document.fonts.load(f,t)))}catch(e){}
-  GOAT=await loadImg(GOAT_SRC);
-  DESIGNS.forEach(d=>{if(d.v)applyVar(d);buildTextures(d)});
-  buildDOM();
-  renderAll();
-  // sections are built here, after load, so jump to a #dNN link ourselves
-  const target=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(target)target.scrollIntoView({behavior:'instant',block:'start'});
-  let lastW=innerWidth,tid=0;
-  addEventListener('resize',()=>{clearTimeout(tid);tid=setTimeout(()=>{if(innerWidth!==lastW){lastW=innerWidth;renderAll()}},160)});
+  try{await Promise.all([['800 20px "Inter Tight"'],['400 20px "Atkinson Hyperlegible Mono"'],['600 20px "Atkinson Hyperlegible Mono"'],['700 20px "Atkinson Hyperlegible Mono"']].map(([f])=>document.fonts.load(f)))}catch(e){}
+  try{
+    GOAT=await loadImg(GOAT_SRC);measureGoat();
+    DESIGNS.forEach(d=>{if(d.v)applyVar(d);buildTextures(d)});
+    buildRack();
+    const d0=fromHash()||DESIGNS[0];
+    want={d:d0,v:d0.v?{...d0.v}:null};markRack();showOpts();
+    swap(false);
+    addEventListener('beforeprint',buildPrint);
+    const seen=new Map();
+    const ro=new ResizeObserver(es=>{
+      let st=false,rk=false,ct=false;
+      for(const e of es){const r=e.borderBoxSize&&e.borderBoxSize[0],k=r?Math.round(r.inlineSize)+'x'+Math.round(r.blockSize):Math.round(e.contentRect.width)+'x'+Math.round(e.contentRect.height);if(seen.get(e.target)===k)continue;seen.set(e.target,k);
+        if(e.target===stage)st=true;else if(e.target===rack)rk=true;else ct=true}
+      if(st&&cur){drawStage(cur,false);if(lp)drawLoupe()}
+      if(rk)drawRack();
+      if(ct){sizeCounter();drawCounter()}
+      fitName();
+    });
+    [stage,rack,cbox].forEach(el=>{const r=el.getBoundingClientRect();seen.set(el,Math.round(r.width)+'x'+Math.round(r.height));ro.observe(el,{box:'border-box'})});
+    if(RM.matches){L=CT?CT.Lfull:0;uEnd=L;drawCounter()}
+    else{L=0;uEnd=CT?CT.Lfull:0;phase='out';t0=performance.now()+260;raf=requestAnimationFrame(tick)}
+  }finally{document.body.classList.remove('loading')}
 }
 init();
 })();

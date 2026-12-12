@@ -4,25 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Photobooth Strips</title>
-<meta name="description" content="Seven photobooth strip drafts for CXC W27. Each strip is 2 × 6 in with three photo frames, built on the CXC merch design system.">
+<meta name="description" content="Nine photobooth strip drafts for CXC W27, 2 × 6 in with three photo frames each.">
+<meta name="author" content="Jason Li">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
-/* VOICE   nerdy, playful, print-shop precise: the cxc merch system applied to a photobooth
-   IDEA    seven 2 × 6 strips fanned out like a hand of cards, each one a data-science artifact in disguise
-   PICTURE the strips themselves, live: your own three photos drop into all seven at once
+/* IDEA    a booth console on one screen: the strip feeds out of the print slot, and the photos, the nine strips and the exports sit beside it
+   TEXT    buttons and the strip's name, nothing else
    COLOUR  smoke, grey grid, cxc blue #1B66FF, navy, black
-   TYPE    Atkinson Hyperlegible Mono for labels, Inter Tight 800 for display */
+   TYPE    Atkinson Hyperlegible Mono for buttons, Inter Tight 800 for the strip's name */
 :root{
   --smoke:#F7F7F7;--grey:#E8E8E8;--grid:#DBDBDB;--semi:#CECECE;--mid:#757271;--dark:#333130;--black:#101010;
-  --blue:#1B66FF;--blue-d:#0E49C0;--navy:#082B71;
+  --blue:#1B66FF;--blue-d:#0E49C0;--navy:#082B71;--ink2:#5E5B5A;
   --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;
   --grot:'Alte Haas Grotesk','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:clamp(14px,2vw,30px);        /* page margin */
+  --row:clamp(14px,2.2vh,26px);      /* gap between the rows beside the strip */
+  --mw:58px;                         /* a strip on the line */
+  --sh:clamp(340px,62vh,560px);      /* the strip on the bench */
 }
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+html{-webkit-text-size-adjust:100%}
 body{
   background-color:var(--grey);color:var(--black);font-family:var(--grot);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
@@ -30,50 +36,17 @@ body{
   background-size:88px 88px;
 }
 svg.defs{position:absolute;width:0;height:0;overflow:hidden}
-.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.wrap{max-width:1640px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}   /* the same as the top bar's */
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:disabled{cursor:progress;opacity:.6}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;white-space:nowrap}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ── hero ─────────────────────────── */
-.hero{padding-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.hero-r{container-type:inline-size}
-/* the fan is about 4.5 strips wide: size the strips so it never runs past the 24px gutter into the logo */
-.fanbox{position:relative;--cw:min(156px,calc((100cqw + 40px) / 4.5));height:calc(var(--cw) * 3 + 132px)}
-.hero-logo{display:block;width:min(100%,520px);aspect-ratio:559/163;fill:var(--dark)}
-.xlink{display:inline-flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
-  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
-.xlink:hover{background:var(--blue)}
-.xlink span{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-
-/* ── controls ─────────────────────── */
-.ctl{position:sticky;top:12px;z-index:30;margin-top:44px;pointer-events:none}
-.ctl-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.seg{display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto}
-.btn{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0 13px;background:#262524;color:var(--smoke);
-  font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;transition:background .15s;white-space:nowrap}
-.btn:hover{background:#3B3938}
-.btn[aria-pressed=true]{background:var(--blue)}
-.btn .k{font-family:var(--grot);font-size:15px;letter-spacing:0}
-.ctl .btn{min-height:46px;padding:0 18px;font-size:12px;background:var(--black);box-shadow:0 12px 24px -14px rgba(16,16,16,.6)}
-.ctl .btn:hover{background:var(--dark)}
-.ctl .btn[aria-pressed=true]{background:var(--blue)}
-.ctl .btn[aria-pressed=true]:hover{background:var(--blueD)}
-.ctl .btn:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-
-/* ── the fan ──────────────────────── */
-.fan{position:absolute;left:50%;bottom:40px;width:0;height:0}
-.card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 165%;z-index:var(--z);
-  transform:rotate(calc(var(--r) * var(--k,1)));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-44px);z-index:9}
-.card:focus-visible{outline:none}
-.card:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
-.card .strip{box-shadow:0 1px 1px rgba(16,16,16,.14),0 18px 28px -14px rgba(16,16,16,.5)}
-.card .lbl{position:absolute;z-index:2;left:50%;bottom:10px;transform:translateX(-50%);font:400 12px/1 var(--mono);letter-spacing:.06em;
-  background:var(--blue);color:var(--smoke);padding:6px 9px;display:none;white-space:nowrap;pointer-events:none}
-.card:hover .lbl,.card:focus-visible .lbl{display:block}
+/* ── buttons ──────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;background:var(--black);color:var(--smoke);
+  font:400 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .15s,color .15s}
+.btn:hover{background:var(--blue)}
 
 /* ── a strip: photo windows under an svg frame ── */
 .strip{position:relative;aspect-ratio:1/3;background:#D6D6D6;overflow:hidden;isolation:isolate}
@@ -84,24 +57,85 @@ code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px;whi
 .t-bw .win img{filter:grayscale(1) contrast(1.15) brightness(1.04)}
 .t-duo .win img{filter:url(#duo)}
 body.raw .strip .win img{filter:none}
+/* new photos develop in, from the grey of an empty frame */
+.strip .win img.dev{animation:dev 1.1s ease-out both}
+@keyframes dev{from{opacity:0}to{opacity:1}}
 
-/* ── sections ─────────────────────── */
-main{padding-bottom:120px}
-.sec{padding-top:128px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blue);color:var(--smoke);height:46px;padding:0 16px 0 10px;overflow:hidden}
-.bar .no{font:800 46px/1 var(--grot);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px var(--smoke);transform:translateY(3px)}
-.bar .nm{font:400 14px/1 var(--mono);letter-spacing:.02em}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:28px;align-items:start}
-.row.rev{grid-template-columns:minmax(0,1fr) auto}
-.row.rev .stage{order:2}
-.stage{display:flex;justify-content:center;padding:clamp(20px,3.4vw,52px);background-color:var(--smoke);border:1px solid var(--semi);
+/* ── photos ───────────────────────── */
+.dock{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:6px;background:var(--smoke);box-shadow:0 0 0 1px var(--semi)}
+.slots{flex:none;display:flex;gap:4px}
+.slot{position:relative;flex:none;width:62px;height:46px;background:#C9C9C9 center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(16,16,16,.12)}
+.slot::after{content:"↑";position:absolute;inset:0;display:grid;place-items:center;background:rgba(27,102,255,.85);color:var(--smoke);
+  font:800 20px/1 var(--grot);opacity:0;transition:opacity .15s}
+.slot:hover::after,.slot.over::after,.slot:focus-visible::after{opacity:1}
+.chips{flex:none;display:flex;gap:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;background:var(--black);color:var(--smoke);
+  font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .15s}
+.chip:hover{background:var(--dark)}
+.chip[aria-pressed=true]{background:var(--blue)}
+.chip[aria-pressed=true]:hover{background:var(--blue-d)}
+.chip .k{font-family:var(--grot);font-size:15px;letter-spacing:0}
+.switch{flex:none;margin-left:auto;position:relative;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 12px 0 8px;cursor:pointer;user-select:none;
+  font:400 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sw{flex:none;position:relative;width:36px;height:20px;background:var(--semi);transition:background .15s}
+.switch .sw::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;background:var(--smoke);transition:transform .2s var(--ease)}
+.switch input:checked+.sw{background:var(--blue)}
+.switch input:checked+.sw::after{transform:translateX(16px)}
+.switch input:focus-visible+.sw{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ── the nine strips, hanging from a wire, one clip each ── */
+.line{position:relative;display:flex;justify-content:space-between;gap:12px;padding:24px 4px 30px;overflow-x:auto;scrollbar-width:thin;
+  background:linear-gradient(var(--black),var(--black)) 0 13px/100% 2px no-repeat local}
+.mini{position:relative;flex:none;width:var(--mw);display:grid;justify-items:center;transform-origin:50% -12px;transition:transform .45s var(--ease)}
+.mini::before{content:"";position:absolute;z-index:2;left:50%;top:-23px;width:10px;height:10px;margin-left:-5px;border:1.5px solid var(--black);border-bottom:0;border-radius:4px 4px 0 0}
+.mini .strip{width:100%;box-shadow:0 1px 1px rgba(16,16,16,.14),0 10px 16px -10px rgba(16,16,16,.55);transition:transform .35s var(--ease)}
+.mini .clip{position:absolute;z-index:2;left:50%;top:-15px;width:18px;height:12px;margin-left:-9px;background:var(--black);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
+.mini:hover{transform:rotate(-3deg)}
+.mini:focus-visible{outline:none}
+.mini:focus-visible .strip{outline:2px solid var(--blue);outline-offset:3px}
+.mini[aria-selected=true] .strip{transform:translateY(6px);outline:2px solid var(--blue);outline-offset:3px}
+.mini[aria-selected=true] .clip{background:var(--blue)}
+.mini[aria-selected=true]::before{border-color:var(--blue)}
+
+/* ── the bench: the strip feeds out of the print slot ── */
+.bench{position:relative;align-self:start;display:grid;justify-items:center;touch-action:pan-y;
+  padding:0 clamp(18px,2.4vw,40px) 18px;background-color:var(--smoke);box-shadow:0 0 0 1px var(--semi);
   background-image:linear-gradient(rgba(16,16,16,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.035) 1px,transparent 1px);background-size:22px 22px}
-.stage .strip{height:min(84vh,1000px);width:auto;box-shadow:0 1px 1px rgba(16,16,16,.12),0 30px 46px -22px rgba(16,16,16,.5)}
-.info{display:grid;gap:28px;align-content:start;position:sticky;top:84px;padding-top:6px}
-.desc{font:400 16px/1.8 var(--mono);color:var(--dark);letter-spacing:.004em;max-width:52ch}
-.acts{display:flex;flex-wrap:wrap;gap:6px}
-.acts .btn{background:var(--black)}
-.acts .btn:hover{background:var(--blue)}
+.slotbar{position:relative;z-index:2;width:calc(var(--sh) / 3 + 30px);height:18px;margin-top:22px;background:var(--black);
+  box-shadow:0 8px 12px -6px rgba(16,16,16,.55)}
+.slotbar::after{content:"";position:absolute;left:9px;right:9px;bottom:4px;height:3px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.14)}
+.feed{position:relative;width:calc(var(--sh) / 3);height:var(--sh);clip-path:inset(0 -60px -60px -60px)}
+.feed .strip{position:absolute;inset:0;cursor:crosshair;box-shadow:0 1px 1px rgba(16,16,16,.12),0 30px 46px -22px rgba(16,16,16,.5)}
+.feed .strip.in{animation:feed 1.05s var(--ease) both}
+@keyframes feed{from{transform:translateY(-101%)}to{transform:none}}
+.bnav{display:flex;gap:6px;margin-top:18px}
+.arw{width:46px;height:46px;display:grid;place-items:center;background:var(--black);color:var(--smoke);font:800 20px/1 var(--grot);transition:background .15s}
+.arw:hover{background:var(--blue)}
+/* the loupe: 2.6× of whatever is under the pointer */
+.loupe{position:absolute;left:0;top:0;z-index:6;width:220px;height:220px;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .15s,transform .2s var(--ease)}
+.loupe.on{opacity:1;transform:none}
+.lens{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#D6D6D6;box-shadow:0 0 0 2px var(--black),0 0 0 7px rgba(247,247,247,.85),0 26px 40px -16px rgba(16,16,16,.65)}
+.lens .strip{position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* ── the strip's name and what you can take away ── */
+.detail{display:grid;gap:clamp(12px,1.8vh,18px);align-content:end;min-width:0;container-type:inline-size}
+.d-name{font:800 clamp(34px,min(8cqi,9vh),112px)/.92 var(--grot);letter-spacing:-.045em;overflow-wrap:anywhere}
+.exports{display:flex;flex-wrap:wrap;gap:6px}
+.exp{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:52px;padding:0 18px;background:var(--black);color:var(--smoke);
+  transition:background .15s,color .15s}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:8px;min-width:0}
+.exp b{font:800 20px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
+.exp small{font:400 12px/1 var(--mono);letter-spacing:.1em;opacity:.78}
+.exp .dl{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.exp:hover{background:var(--blue)}
+.exp.pri{background:var(--blue)}
+.exp.pri:hover{background:var(--blue-d)}
+.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 2px var(--black)}
+.exp.ghost:hover{background:var(--black);color:var(--smoke)}
+/* the four downloads: one row when there is room, two by two when not, one column when narrower still */
+@container (max-width:779px){.exports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:439px){.exports{grid-template-columns:1fr}}
 
 /* ── camera booth ─────────────────── */
 .booth{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(16,16,16,.95)}
@@ -120,36 +154,61 @@ main{padding-bottom:120px}
 .fl.go{animation:flash .55s ease-out}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.shot{aspect-ratio:4/3;background:#1C1B1B center/cover no-repeat;border:1px solid #333;position:relative}
-.shot span{position:absolute;left:6px;top:6px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--smoke);background:var(--black);padding:4px 6px}
-.booth-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--smoke);font:400 12.5px/1.5 var(--mono);letter-spacing:.03em}
-.booth-ft .btn{background:#262524}
+.shot{aspect-ratio:4/3;background:#1C1B1B center/cover no-repeat;border:1px solid #333}
+.booth-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;color:var(--smoke);font:400 12.5px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.booth-ft .btn{margin-left:auto;background:#262524}
+.booth-ft .btn:hover{background:var(--blue)}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
   font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.drop{position:fixed;inset:0;z-index:55;border:3px dashed var(--blue);background:rgba(27,102,255,.08);pointer-events:none;opacity:0;transition:opacity .15s}
+.drop{position:fixed;inset:0;z-index:55;display:grid;place-items:center;border:3px dashed var(--blue);background:rgba(27,102,255,.1);pointer-events:none;opacity:0;transition:opacity .15s}
+.drop span{padding:12px 16px;background:var(--blue);color:var(--smoke);font:400 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
 body.dragging .drop{opacity:1}
 .loading .strip>svg{opacity:0}
 
-@media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .row,.row.rev{grid-template-columns:minmax(0,1fr)}
-  .row.rev .stage{order:0}
-  .info{position:static}
-  .stage .strip{height:min(78vh,900px)}
+/* ── layouts ──────────────────────── */
+.viewer{display:grid;row-gap:var(--row);padding-bottom:var(--pad)}
+.dock{grid-area:dock}.line{grid-area:line}.bench{grid-area:bench}.detail{grid-area:detail}
+
+/* desktop, and any screen wider than a phone but short: one screen. the strip takes the height, everything else sits beside it */
+@media (min-width:900px),(min-width:621px) and (max-height:699px){
+  :root{--sh:clamp(340px,calc(100vh - 2.6 * var(--pad) - 162px),920px)}
+  @supports (height:100dvh){:root{--sh:clamp(340px,calc(100dvh - 2.6 * var(--pad) - 162px),920px)}}
+  .viewer{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;
+    grid-template-areas:"bench dock" "bench line" "bench detail";column-gap:clamp(24px,3.6vw,64px)}
+  .line{container-type:inline-size}
+  /* as wide as the line allows, but short enough that the name and the exports still fit under it */
+  .mini{width:clamp(48px,min(calc((100cqi - 96px) / 9),calc(29vh - .87 * var(--pad) - 78px)),104px)}
+}
+/* tablets standing up: photos and the nine strips on top, the strip and its exports side by side below */
+@media (min-width:621px) and (max-width:899px) and (min-height:700px){
+  :root{--mw:clamp(48px,calc((100vw - 2 * var(--pad) - 104px) / 9),84px);
+    --sh:clamp(340px,calc(100vh - 2.6 * var(--pad) - 2 * var(--row) - 3 * var(--mw) - 274px),640px)}
+  @supports (height:100dvh){:root{--sh:clamp(340px,calc(100dvh - 2.6 * var(--pad) - 2 * var(--row) - 3 * var(--mw) - 274px),640px)}}
+  .viewer{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"dock dock" "line line" "bench detail";column-gap:clamp(20px,3vw,32px)}
+  .line{container-type:inline-size}
+  .mini{width:clamp(48px,calc((100cqi - 96px) / 9),84px)}
+}
+/* phones: one column */
+@media (max-width:620px){
+  .viewer{grid-template-areas:"dock" "line" "bench" "detail";row-gap:16px}
+  .switch{order:1}
+  .chips{order:2;flex:1 1 100%}
+  .chip{flex:1;justify-content:center;padding:0 8px}
 }
 @media (max-width:520px){
-  .btn,.ctl .btn{padding:0 11px}
-  .sec{padding-top:88px}
-  .hero-r{overflow:hidden;margin-inline:-8px}
-  .fanbox{--cw:min(110px,28cqw)}
-  .card{--k:.75}
+  .slot{width:52px;height:39px}
+  .chip,.switch{min-height:40px;padding:0 11px}
+  .exp{min-height:50px}
 }
+@media (max-width:360px){
+  .slot{width:44px;height:33px}
+}
+@media (hover:none){.loupe{display:none}}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .card,.toast{transition:none}
-  .fl.go{animation:none}
+  .toast,.mini,.mini .strip{transition:none}
+  .fl.go,.feed .strip.in,.strip .win img.dev{animation:none}
 }
 </style>
 </head>
@@ -174,40 +233,57 @@ body.dragging .drop{opacity:1}
   </defs>
 </svg>
 
-<header class="wrap hero">
-  <div class="hero-l">
-    <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <div class="xlinks">
-      <a class="xlink" href="cxc-microfiber-cloths.html"><span aria-hidden="true">←</span> Microfiber cloths</a>
-      <a class="xlink" href="cxc-goat-ribbons.html"><span aria-hidden="true">←</span> Goat ribbons</a>
+<header class="cxnav" data-here="cxc-photobooth-strips.html"><a class="cxnav-home" href="index.html"><span class="t">All merch</span></a></header>
+<script src="pages.js"></script>
+<script src="nav.js"></script>
+
+<main class="wrap viewer" id="viewer">
+  <h1 class="vh">CXC photobooth strips</h1>
+  <div class="dock" role="group" aria-label="Photos in the strips">
+    <div class="slots" id="slots">
+      <button class="slot" data-i="0" title="Replace photo 1"><b class="vh">Replace photo 1</b></button>
+      <button class="slot" data-i="1" title="Replace photo 2"><b class="vh">Replace photo 2</b></button>
+      <button class="slot" data-i="2" title="Replace photo 3"><b class="vh">Replace photo 3</b></button>
+    </div>
+    <div class="chips">
+      <button class="chip" id="b-up" aria-pressed="false">Upload <span class="k" aria-hidden="true">↑</span></button>
+      <button class="chip" id="b-cam" aria-pressed="false">Camera <span class="k" aria-hidden="true">◉</span></button>
+      <button class="chip" id="b-goat" aria-pressed="true" title="Goat stand-ins">Goats</button>
+    </div>
+    <label class="switch" title="Black and white or duotone, as each strip prints"><input type="checkbox" id="b-tr" checked><span class="sw" aria-hidden="true"></span>Filters</label>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+    <input type="file" id="file1" accept="image/*" hidden>
+  </div>
+  <div class="line" id="line" role="tablist" aria-label="Strips"></div>
+  <div class="bench" id="bench">
+    <div class="slotbar" aria-hidden="true"></div>
+    <div class="feed" id="feed"></div>
+    <div class="loupe" id="loupe" aria-hidden="true"><div class="lens" id="lens"></div></div>
+    <div class="bnav">
+      <button class="arw" id="b-prev" aria-label="Previous strip">←</button>
+      <button class="arw" id="b-next" aria-label="Next strip">→</button>
+      <span class="vh" id="live" aria-live="polite"></span>
     </div>
   </div>
-  <div class="hero-r"><div class="fanbox"><div class="fan" id="fan"></div></div></div>
-</header>
-
-<nav class="wrap ctl" aria-label="Photo controls">
-  <div class="ctl-in">
-    <div class="seg" role="group" aria-label="Photo source">
-      <button class="btn" id="b-goat" aria-pressed="true">goat</button>
-      <button class="btn" id="b-cam" aria-pressed="false">take photos <span class="k" aria-hidden="true">◉</span></button>
-      <button class="btn" id="b-up" aria-pressed="false">upload 3 <span class="k" aria-hidden="true">↑</span></button>
-      <input type="file" id="file" accept="image/*" multiple hidden>
+  <div class="detail" id="detail" role="tabpanel" aria-labelledby="d-name">
+    <h2 class="d-name" id="d-name">download<span class="vh" id="d-which"></span></h2>
+    <div class="exports" id="exports">
+      <button class="exp pri" data-x="overlay" aria-label="Download overlay, PNG" title="This strip as a 1200 × 3600 PNG with see-through frames, for the booth software"><span class="lbl"><b>Overlay</b><small>PNG</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp" data-x="strip" aria-label="Download mockup, PNG" title="This strip as a 1200 × 3600 PNG with your photos in it"><span class="lbl"><b>Mockup</b><small>PNG</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp" data-x="json" aria-label="Download frames, JSON" title="Where this strip's three photos sit, as JSON"><span class="lbl"><b>Frames</b><small>JSON</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button class="exp ghost" data-x="zip" aria-label="Download all overlays, ZIP" title="All nine overlays and frames.json in one ZIP"><span class="lbl"><b>All overlays</b><small>ZIP</small></span><svg class="dl" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
     </div>
-    <div class="seg"><button class="btn" id="b-tr" aria-pressed="true">treatment on</button></div>
   </div>
-</nav>
+</main>
 
-<main id="main"></main>
-
-
-<div class="booth" id="booth" hidden role="dialog" aria-modal="true" aria-label="Photobooth camera">
+<div class="booth" id="booth" hidden role="dialog" aria-modal="true" aria-label="Camera">
   <div class="booth-in">
     <div class="cam"><video id="vid" playsinline muted></video><div class="cd" id="cd"></div><div class="fl" id="fl"></div></div>
-    <div class="shots" id="shots"><div class="shot"><span>01</span></div><div class="shot"><span>02</span></div><div class="shot"><span>03</span></div></div>
-    <div class="booth-ft"><span id="bmsg">look at the camera. three shots, three seconds each.</span><button class="btn" id="b-x">cancel</button></div>
+    <div class="shots" id="shots"><div class="shot"></div><div class="shot"></div><div class="shot"></div></div>
+    <div class="booth-ft"><span id="bmsg" role="status"></span><button class="btn" id="b-x">Cancel</button></div>
   </div>
 </div>
-<div class="drop" aria-hidden="true"></div>
+<div class="drop" aria-hidden="true"><span>Drop photos</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/goat.js"></script>
@@ -220,6 +296,7 @@ const FM=`font-family="${MONO}"`,FG=`font-family="${GROT}" font-weight="800"`;
 const ADV=.632;                                 // Atkinson Hyperlegible Mono advance, em
 const MW=(s,px)=>[...s].length*px*ADV;          // mono text width
 const LOGO=document.getElementById('cxc').innerHTML;
+const LOGOX=document.querySelectorAll('#cxc path')[1].getAttribute('d');   // the logo's X on its own: 173 × 163, from 0,0
 
 /* ───────────── noise ───────────── */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -316,6 +393,7 @@ function paintLoss(){
 
 /* ───────────── svg helpers ───────────── */
 const logo=(u,x,y,w,fill)=>`<use href="#cxc-${u}" x="${x}" y="${y}" width="${w}" height="${(w*163/559).toFixed(2)}" fill="${fill}"/>`;
+const logoX=(x,y,h,fill)=>`<path transform="translate(${x} ${y}) scale(${(h/163).toFixed(5)})" d="${LOGOX}" fill="${fill}"/>`;
 const cr=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c,t=1/6;
   d+=`C${(b[0]+(c[0]-a[0])*t).toFixed(1)} ${(b[1]+(c[1]-a[1])*t).toFixed(1)} ${(c[0]-(e[0]-b[0])*t).toFixed(1)} ${(c[1]-(e[1]-b[1])*t).toFixed(1)} ${c[0]} ${c[1]}`}return d};
 const bars=(seed,x,y,w,h,col,op)=>{const r=rng(seed);let s='',cx=x;while(cx<x+w){const bw=1.5+Math.floor(r()*4)*1.5,gap=1.5+Math.floor(r()*3)*1.5;if(cx+bw>x+w)break;s+=`<rect x="${cx.toFixed(1)}" y="${y}" width="${bw}" height="${h}"/>`;cx+=bw+gap}return `<g fill="${col}" fill-opacity="${op}">${s}</g>`};
@@ -512,7 +590,73 @@ function qr(cx,cy,size,text,fill){
   return `<path d="${d}" fill="${fill}" shape-rendering="crispEdges"/>`;
 }
 
-/* ───────────── the seven strips ───────────── */
+/* ───────────── helpers for 08 circuit and 09 field survey ───────────── */
+// text with o = {s size, w weight, ls tracking, c fill, a anchor, op opacity, tr transform, f family}
+const TS=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||MONO}" font-size="${o.s||12}"${o.w?` font-weight="${o.w}"`:''}${o.ls!=null?` letter-spacing="${o.ls}"`:''} fill="${o.c||C.black}"${o.a?` text-anchor="${o.a}"`:''}${o.op!=null?` fill-opacity="${o.op}"`:''}${o.tr?` transform="${o.tr}"`:''}>${esc(s)}</text>`;
+const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+function boxBlur(src,w,h,r){
+  let a=Float32Array.from(src);const b=new Float32Array(w*h),R=Math.max(1,Math.round(r)),D=2*R+1;
+  for(let pass=0;pass<3;pass++){
+    for(let y=0;y<h;y++){const o=y*w;let s=0;for(let x=-R;x<=R;x++)s+=a[o+Math.min(w-1,Math.max(0,x))];
+      for(let x=0;x<w;x++){b[o+x]=s/D;s+=a[o+Math.min(w-1,x+R+1)]-a[o+Math.max(0,x-R)]}}
+    for(let x=0;x<w;x++){let s=0;for(let y=-R;y<=R;y++)s+=b[Math.min(h-1,Math.max(0,y))*w+x];
+      for(let y=0;y<h;y++){a[y*w+x]=s/D;s+=b[Math.min(h-1,y+R+1)*w+x]-b[Math.max(0,y-R)*w+x]}}
+  }
+  return a;
+}
+// the pixel goat from the goat ribbons, 16 × 13. one path with one run per row, so the pixels butt without seams;
+// sink = how far the hooves reach below the last row
+const GOATPX=[
+'.........#......',
+'..........#.....',
+'..........##....',
+'.........#####..',
+'..........######',
+'.#........####..',
+'..###########.#.',
+'..###########...',
+'..###########...',
+'...#########....',
+'...#.#....#.#...',
+'...#.#....#.#...',
+'...#.#....#.#...'];
+function pixGoat(x,y,p,fill,sink=0){let d='';const n=GOATPX.length,f=v=>+v.toFixed(2);
+  GOATPX.forEach((r,j)=>{for(let i=0;i<r.length;){if(r[i]!=='#'){i++;continue}let k=i;while(r[k]==='#')k++;
+    d+=`M${f(x+i*p)} ${f(y+j*p)}h${f((k-i)*p)}v${f(p+(j===n-1?sink:0))}h${f(-(k-i)*p)}z`;i=k}});
+  return `<path d="${d}" fill="${fill}"/>`}
+// 09: the logo sits at the foot of the sheet and is raised into the terrain, so the contours ring it
+const LOGO9={x:80,y:1572,w:440};
+function paintTopo(){
+  const CELL=3,GW=201,GH=601,N=GW*GH,n=perlin(2027),L=LOGO9,k=L.w/559;
+  const mc=canvas(GW,GH),mx=mc.getContext('2d');
+  mx.setTransform(k/CELL,0,0,k/CELL,L.x/CELL,L.y/CELL);
+  // the logo glyphs from the page symbol, at their 0 / 193 / 386 offsets
+  [...document.querySelectorAll('#cxc path')].forEach((p,g)=>{mx.save();mx.translate(g*193,0);mx.fill(new Path2D(p.getAttribute('d')));mx.restore()});
+  const md=mx.getImageData(0,0,GW,GH).data,M=new Float32Array(N);for(let i=0;i<N;i++)M[i]=md[i*4+3]/255;
+  const b1=boxBlur(M,GW,GH,1),b2=boxBlur(M,GW,GH,4),b3=boxBlur(M,GW,GH,12),b4=boxBlur(M,GW,GH,34);
+  const hf=new Float32Array(N);let lo=1e9,hi=-1e9;
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const q=j*GW+i,x=i*CELL,y=j*CELL;
+    const qx=fbm(n,x/430+3.1,y/430+1.7,3),qy=fbm(n,x/430+7.4,y/430+4.2,3);
+    const h=fbm(n,x/320+qx*.8,y/320+qy*.8,3)*.5+.25*b1[q]+.5*b2[q]+.7*b3[q]+1.05*b4[q];
+    hf[q]=h;if(h<lo)lo=h;if(h>hi)hi=h}
+  const sh=canvas(GW,GH),sx=sh.getContext('2d'),im=sx.createImageData(GW,GH),PX=im.data,dk=[4,26,80],nv=[8,43,113],lt=[18,66,168];
+  for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const q=j*GW+i;
+    const dx=hf[j*GW+Math.min(GW-1,i+1)]-hf[j*GW+Math.max(0,i-1)],dy=hf[Math.min(GH-1,j+1)*GW+i]-hf[Math.max(0,j-1)*GW+i];
+    let s=.5+(-dx*.75-dy*.55)*6;s=s<0?0:s>1?1:s;
+    let col=s<.5?mix(dk,nv,s*2):mix(nv,lt,(s-.5)*2);col=mix(col,[14,73,192],sm(.4,2.1,hf[q])*.42);
+    PX[q*4]=col[0];PX[q*4+1]=col[1];PX[q*4+2]=col[2];PX[q*4+3]=255}
+  sx.putImageData(im,0,0);
+  const cv=canvas(1200,3600),x=cv.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(sh,0,0,1200,3600);
+  x.strokeStyle='rgba(247,247,247,.07)';x.lineWidth=1.5;x.beginPath();
+  for(let g=150;g<600;g+=150){x.moveTo(g*2,0);x.lineTo(g*2,3600)}for(let g=150;g<1800;g+=150){x.moveTo(0,g*2);x.lineTo(1200,g*2)}x.stroke();
+  x.lineCap='round';x.lineJoin='round';const P=CELL*2,INT=.045;
+  for(let idx=Math.ceil(lo/INT);idx*INT<hi;idx++){const major=idx%5===0;
+    x.beginPath();marching(hf,GW,GH,idx*INT,(p,q)=>{x.moveTo(p[0]*P,p[1]*P);x.lineTo(q[0]*P,q[1]*P)});
+    x.strokeStyle=major?'rgba(168,198,255,.8)':'rgba(84,148,255,.5)';x.lineWidth=major?2.8:1.6;x.stroke()}
+  return cv.toDataURL('image/jpeg',.94);
+}
+
+/* ───────────── the nine strips ───────────── */
 const D={
 
 nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
@@ -535,7 +679,7 @@ nb:{no:'01',name:'df.head(3)',slug:'notebook',treat:'none',rx:0,
     return {bg:`<rect width="600" height="1800" fill="#fff"/>
 <rect width="600" height="70" fill="#EEEEEE"/>
 <rect x="24" y="20" width="300" height="50" fill="#fff"/><rect x="24" y="20" width="300" height="3" fill="${C.blue}"/>
-<rect x="42" y="36" width="15" height="19" rx="2" fill="${C.blue}"/><path d="M45.5 42h8M45.5 46h8M45.5 50h5" stroke="#fff" stroke-width="1.4"/>
+${logoX(41.5,38,15,C.blue)}
 <text x="68" y="51" ${FM} font-size="15" fill="${C.black}">photobooth.ipynb</text>
 <path d="M298 40.5l9 9M307 40.5l-9 9" stroke="${C.mid}" stroke-width="1.6"/>
 <text x="552" y="51" ${FM} font-size="13" fill="${C.mid}" text-anchor="end">cxc-w27</text><circle cx="565" cy="46.5" r="6" fill="none" stroke="${C.black}" stroke-width="1.6"/>
@@ -786,8 +930,166 @@ ${T(42,1766,`CXC-W27-${pad(SERIAL,4)}`,{z:17,f:C.smoke,ls:1.6})}${T(536,1766,'GO
 <rect x="21.5" y="21.5" width="557" height="1757" rx="24.5" fill="none" stroke="#D6D6D6" stroke-width="1"/>`,
       over:this.win.map(([x,y,w,h])=>brackets(x,y,w,h,6,24,C.blue,3)).join('')+brackets(42,1560,148,148,6,18,C.blue,2.6)};
   }},
+pcb:{no:'08',name:'circuit',slug:'circuit',treat:'none',rx:0,
+  win:[232,652,1072].map(t=>[72,t+50,456,320]),
+  pal:['#181818','#C4C4C4','#EEEEEE','#1B66FF'],
+  desc:`the booth as a circuit board. a camera in a ring of twelve blue leds up top, three display modules showing your frames, and the cxc logo laser-marked on <code>U1</code>, the chip that runs them. matte black, silver pads, white silkscreen.`,
+  alt:'Circuit strip: a matte black circuit board. At the top, a camera lens inside a ring of twelve glowing blue LEDs, between a silkscreened title block and a barcode sticker. Three photos sit on blue display modules labelled DS1 to DS3, wired by bundles of traces that climb both edges of the board. At the bottom, a large chip with silver leads, laser-marked with the CXC logo, above a row of edge-connector fingers.',
+  art(u){
+    const f=v=>+v.toFixed(2),AG=`url(#ag-${u})`,SN=pad(SERIAL,4),DATE='2027.02.06';
+    const POUR='#181818',GAP='#0C0C0C',TRC='#2C2C2C',SK='#EEEEEE',LIT='#8FB4FF';
+    // module tops, bundle pitch, chamfer step that keeps nested 45° bends at constant pitch
+    const MT=this.win.map(w=>w[1]-50),P=4.4,K=2-Math.SQRT2;
+    const XL=i=>11+i*P,TX=j=>300+(j-6.5)*24,PX=j=>300+(j-3.5)*24,CX=300,CY=110;
+    // polyline → path with a chamfer at each corner (one size per corner)
+    const route=(pts,ds)=>{let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;
+      for(let i=1;i<pts.length-1;i++){const [ax,ay]=pts[i-1],[px,py]=pts[i],[bx,by]=pts[i+1],l1=Math.hypot(px-ax,py-ay),l2=Math.hypot(bx-px,by-py);
+        const k=Math.min(ds[i-1],i===1?l1:l1/2,i===pts.length-2?l2:l2/2);
+        d+=`L${f(px-(px-ax)/l1*k)} ${f(py-(py-ay)/l1*k)}L${f(px+(bx-px)/l2*k)} ${f(py+(by-py)/l2*k)}`}
+      const z=pts[pts.length-1];return d+`L${f(z[0])} ${f(z[1])}`};
+    const mir=pts=>pts.map(([x,y])=>[600-x,y]);
+
+    /* wiring: an 8-trace bundle climbs each edge from U1. two traces peel off into each display's
+       header, innermost first, and the last two run into the led ring. mirrored on the right. */
+    const RT=[],VIA=[];
+    for(let i=0;i<8;i++){
+      const x=XL(i);let pts,ds;
+      if(i<5){const ys=1641-i*24;pts=[[98,ys],[x,ys]];ds=[9]}
+      else{const lx=TX(i-5),yh=1490-(i-5)*P;pts=[[lx,1500],[lx,yh],[x,yh]];ds=[5,5+(7-i)*K*P]}
+      if(i>1){const k=(i-2)>>1,inn=i&1,gy=MT[k]-12+(inn?P/2:-P/2),px=PX(inn?0:1);pts.push([x,gy],[px,gy],[px,MT[k]+3]);ds.push(inn?6:6+K*P,6)}
+      else{const a=(i?120:150)*Math.PI/180,tx=CX+66*Math.cos(a),ty=CY+66*Math.sin(a),gy=i?180:180-P;pts.push([x,gy],[tx-(gy-ty),gy],[tx,ty]);ds.push(i?6:6+K*P,4)}
+      RT.push(route(pts,ds),route(mir(pts),ds));
+    }
+    for(let j=3;j<=10;j++){RT.push(`M${TX(j)} 1500V1466`);if(j%2)VIA.push([TX(j),1483])}
+    for(let j=0;j<14;j++){RT.push(`M${TX(j)} 1686V1762`);VIA.push([TX(j),j%2?1738:1716])}
+    MT.forEach(t=>{for(let j=2;j<=5;j++){RT.push(`M${PX(j)} ${t-12}V${t+3}`);VIA.push([PX(j),t-12])}});
+
+    const d=`<linearGradient id="ag-${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F6F6"/><stop offset=".48" stop-color="#C6C6C6"/><stop offset=".52" stop-color="#ABABAB"/><stop offset="1" stop-color="#DCDCDC"/></linearGradient>`
+      +`<radialGradient id="lc-${u}"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#DCE8FF"/><stop offset="1" stop-color="#6F9BFF"/></radialGradient>`
+      +`<radialGradient id="ln-${u}"><stop offset="0" stop-color="#03060E"/><stop offset=".5" stop-color="#071538"/><stop offset=".74" stop-color="#11409F"/><stop offset=".88" stop-color="#2D74FF"/><stop offset=".96" stop-color="#9CBBFF"/><stop offset="1" stop-color="#0B1020"/></radialGradient>`
+      +`<linearGradient id="gz-${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+      +`<filter id="gl-${u}" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter>`
+      +`<filter id="gw-${u}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter>`
+      +`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#000" flood-opacity=".85"/></filter>`
+      +`<pattern id="ht-${u}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7M0 0H7" stroke="#1E1E1E" stroke-width="1.3"/></pattern>`;
+
+    // board: hatched ground pour, clearance gaps, traces, then bare metal
+    let o=`<rect width="600" height="1800" fill="${POUR}"/><rect width="600" height="1800" fill="url(#ht-${u})"/>`
+      +`<g fill="none" stroke="${GAP}" stroke-width="7.6" stroke-linecap="round" stroke-linejoin="round">${RT.map(p=>`<path d="${p}"/>`).join('')}</g>`
+      +`<g fill="${GAP}">${VIA.map(([x,y])=>`<circle cx="${f(x)}" cy="${y}" r="7.4"/>`).join('')}</g>`
+      +`<g fill="none" stroke="${TRC}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${RT.map(p=>`<path d="${p}"/>`).join('')}</g>`
+      +VIA.map(([x,y])=>`<circle cx="${f(x)}" cy="${y}" r="4.6" fill="${AG}"/><circle cx="${f(x)}" cy="${y}" r="1.9" fill="#040404"/>`).join('');
+
+    // edge connector J2
+    for(let j=0;j<14;j++)o+=`<rect x="${f(TX(j)-9)}" y="1754" width="18" height="60" rx="4" fill="${GAP}"/><rect x="${f(TX(j)-7)}" y="1758" width="14" height="56" rx="3" fill="${AG}"/>`;
+
+    // U1, the controller, with the logo laser-marked on top
+    for(let j=0;j<14;j++){const x=TX(j);
+      o+=`<rect x="${f(x-5.5)}" y="1495" width="11" height="21" rx="1.5" fill="${AG}" opacity=".5"/><rect x="${f(x-4.25)}" y="1500" width="8.5" height="18" rx="1" fill="${AG}"/>`
+        +`<rect x="${f(x-5.5)}" y="1670" width="11" height="21" rx="1.5" fill="${AG}" opacity=".5"/><rect x="${f(x-4.25)}" y="1668" width="8.5" height="18" rx="1" fill="${AG}"/>`}
+    for(let j=0;j<5;j++){const y=1593+(j-2)*24;
+      o+=`<rect x="93" y="${y-5.5}" width="21" height="11" rx="1.5" fill="${AG}" opacity=".5"/><rect x="98" y="${y-4.25}" width="18" height="8.5" rx="1" fill="${AG}"/>`
+        +`<rect x="486" y="${y-5.5}" width="21" height="11" rx="1.5" fill="${AG}" opacity=".5"/><rect x="484" y="${y-4.25}" width="18" height="8.5" rx="1" fill="${AG}"/>`}
+    o+=`<rect x="116" y="1518" width="368" height="150" rx="4" fill="#0A0A0A"/>`
+      +`<rect x="120" y="1522" width="360" height="142" rx="2.5" fill="none" stroke="#fff" stroke-opacity=".05"/>`
+      +`<path d="M121 1518.8H479" stroke="#fff" stroke-opacity=".14"/>`
+      +`<circle cx="134" cy="1536" r="5.2" fill="#040404" stroke="#1E1E1E"/>`
+      +logo(u,165,1536,270,'#D4D4D4')
+      +TS(300,1641,'PHOTOBOOTH CTRL',{s:11.5,w:700,ls:2.6,c:'#BDBDBD',a:'middle'})
+      +TS(300,1657,`2705 · ${SN} · WATERLOO`,{s:9.5,ls:1.6,c:'#858585',a:'middle'})
+      +TS(77,1531,'U1',{s:10,w:700,c:SK})+`<circle cx="104" cy="1508" r="2.4" fill="${SK}"/>`;
+
+    // passives and the power led
+    const smd=(x,y,body,lab)=>`<rect x="${x-10}" y="${y-4.5}" width="7" height="9" rx="1" fill="${AG}"/><rect x="${x+3}" y="${y-4.5}" width="7" height="9" rx="1" fill="${AG}"/><rect x="${x-4}" y="${y-3.5}" width="8" height="7" rx=".8" fill="${body}"/>`+TS(x,y-9,lab,{s:7.5,c:SK,a:'middle'});
+    o+=smd(80,1686,'#A39684','C1')+smd(108,1686,'#A39684','C2')+smd(484,1686,'#1A1A1A','R1')
+      +`<circle cx="516" cy="1686" r="10" fill="${LIT}" filter="url(#gl-${u})"/><rect x="507" y="1681.5" width="18" height="9" rx="1.4" fill="#EEF1F6"/><rect x="511" y="1683" width="10" height="6" rx="1" fill="url(#lc-${u})"/>`+TS(516,1677,'PWR',{s:7.5,c:SK,a:'middle'});
+
+    // three display modules, DS1–DS3
+    const PIN=['GND','VCC','SCL','SDA','RES','DC','CS','BL'];
+    MT.forEach((t,k)=>{
+      o+=`<rect x="44" y="${t}" width="512" height="396" rx="9" fill="${C.blue}" filter="url(#ds-${u})"/>`
+        +`<rect x="45" y="${t+1}" width="510" height="394" rx="8" fill="none" stroke="#fff" stroke-opacity=".2"/>`;
+      [[54,t+16],[546,t+16],[54,t+386],[546,t+386]].forEach(([x,y])=>o+=`<circle cx="${x}" cy="${y}" r="6.8" fill="${AG}"/><circle cx="${x}" cy="${y}" r="3.6" fill="${POUR}"/>`);
+      PIN.forEach((p,j)=>{const x=PX(j);
+        o+=(j?`<circle cx="${x}" cy="${t+15}" r="6" fill="${AG}"/>`:`<rect x="${x-6}" y="${t+9}" width="12" height="12" rx="1" fill="${AG}"/>`)
+          +`<rect x="${x-2.2}" y="${t+12.8}" width="4.4" height="4.4" fill="#8E8E8E"/>`+TS(x,t+33,p,{s:7.4,w:700,ls:.3,c:'#fff',a:'middle'})});
+      o+=TS(70,t+26,`DS${k+1}`,{s:10,w:700,ls:1.2,c:'#fff'})+TS(530,t+26,SHOT_T[k],{s:10,ls:1,c:'#fff',a:'end'})
+        +`<rect x="64" y="${t+42}" width="472" height="336" rx="4" fill="#070707"/>`
+        +TS(300,t+391,`IPS 320×240 · SPI · CXC-DISP-0${k+1}`,{s:7,w:700,ls:1.2,c:'#fff',op:.72,a:'middle'});
+    });
+
+    // the camera, inside a ring of twelve leds
+    let bloom='',glow='',leds='';
+    for(let k=0;k<12;k++){const a=-75+30*k,r=a*Math.PI/180,x=f(CX+56.5*Math.cos(r)),y=f(CY+56.5*Math.sin(r));
+      bloom+=`<circle cx="${x}" cy="${y}" r="16" fill="${C.blue}"/>`;glow+=`<circle cx="${x}" cy="${y}" r="10.5" fill="${LIT}"/>`;
+      leds+=`<g transform="translate(${x} ${y}) rotate(${a+90})"><rect x="-6.5" y="-6.5" width="13" height="13" rx="1.8" fill="#EEF1F6"/><path d="M-6.5 3.2L-3.2 6.5H-6.5Z" fill="#B4BCC9"/><circle r="4.3" fill="url(#lc-${u})"/></g>`}
+    o+=`<g filter="url(#gw-${u})" opacity=".75">${bloom}</g>`
+      +`<path d="M${CX-70} ${CY}a70 70 0 1 0 140 0a70 70 0 1 0-140 0ZM${CX-43} ${CY}a43 43 0 1 1 86 0a43 43 0 1 1-86 0Z" fill="${C.blue}" fill-rule="evenodd" filter="url(#ds-${u})"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="69.4" fill="none" stroke="#fff" stroke-opacity=".2"/><circle cx="${CX}" cy="${CY}" r="43.6" fill="none" stroke="${C.blueD}" stroke-width="1.4"/>`
+      +[150,120,60,30].map(a=>{const r=a*Math.PI/180;return `<circle cx="${f(CX+66*Math.cos(r))}" cy="${f(CY+66*Math.sin(r))}" r="3.8" fill="${AG}"/>`}).join('')
+      +`<g filter="url(#gl-${u})" opacity=".85">${glow}</g>`+leds
+      +`<rect x="${CX-28}" y="${CY-28}" width="56" height="56" rx="7" fill="#0B0B0B" stroke="#2A2A2A"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="25" fill="#111" stroke="#303030" stroke-width="1.5"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="22.3" fill="none" stroke="#262626" stroke-width="3" stroke-dasharray="1.3 1.6"/>`
+      +`<circle cx="${CX}" cy="${CY}" r="18" fill="url(#ln-${u})"/><circle cx="${CX}" cy="${CY}" r="8.5" fill="none" stroke="#0B1D4A"/>`
+      +`<ellipse cx="${CX-6.5}" cy="${CY-7}" rx="5.6" ry="3.2" transform="rotate(-40 ${CX-6.5} ${CY-7})" fill="#fff" opacity=".85"/><circle cx="${CX+6}" cy="${CY+6.5}" r="1.7" fill="#fff" opacity=".55"/>`
+      +`<path d="M300 185l4.2 6.5h-8.4z" fill="${SK}"/>`+TS(300,203,'LOOK HERE',{s:8.5,w:700,ls:2.2,c:SK,a:'middle'});
+
+    // mounting holes, title block, serial sticker, fab marks
+    const hole=(x,y)=>`<circle cx="${x}" cy="${y}" r="19.5" fill="none" stroke="${SK}" stroke-width="1.2" stroke-dasharray="2.2 3"/><circle cx="${x}" cy="${y}" r="13" fill="${AG}"/><circle cx="${x}" cy="${y}" r="7.6" fill="#050505"/>`;
+    const rb=rng(97+SERIAL);let bc='',bx=404;
+    while(bx<544){const w=[1.4,2.8,4.2][rb()*3|0];bc+=`<rect x="${f(bx)}" y="82" width="${w}" height="36"/>`;bx+=w+(rb()<.5?1.4:2.8)}
+    o+=hole(40,40)+hole(560,40)+hole(40,1676)+hole(560,1676)
+      +TS(36,86,'CXC PHOTOBOOTH',{s:13.5,w:700,ls:1.9,c:SK})
+      +`<path d="M36 96H206" stroke="${SK}" stroke-width="1.2"/>`
+      +TS(36,113,'REV W27 · 0206—0208',{s:9.5,ls:1.1,c:SK,op:.85})
+      +TS(36,128,`${DATE} · Nº ${SN}`,{s:9.5,ls:1.1,c:SK,op:.85})
+      +TS(36,143,'STC · WATERLOO, ON',{s:9.5,ls:1.1,c:SK,op:.85})
+      +`<rect x="392" y="72" width="168" height="74" rx="3" fill="#F1F1EE"/><g fill="${C.black}">${bc}</g>`
+      +TS(476,137,`SN W27-${SN}`,{s:9,w:700,ls:1.6,c:C.black,a:'middle'})
+      +TS(30,1722,'J2 · CXC BUS',{s:10,w:700,ls:1.4,c:SK})+TS(30,1737,'94V-0 · ROHS',{s:9,ls:1.1,c:SK,op:.8})+TS(30,1751,'DC 2705',{s:9,ls:1.1,c:SK,op:.8})
+      +TS(570,1722,`Nº ${SN}`,{s:10,w:700,ls:1.4,c:SK,a:'end'})+TS(570,1737,'MADE AT CXC',{s:9,ls:1.1,c:SK,op:.8,a:'end'})+TS(570,1751,'WATERLOO, ON',{s:9,ls:1.1,c:SK,op:.8,a:'end'});
+    // screen glare sits over the photos, so it rides in the overlay
+    const over=MT.map(t=>`<rect x="72" y="${t+50}" width="456" height="320" fill="url(#gz-${u})"/>`).join('');
+    return {bg:`<defs>${d}</defs>${o}`,over};
+  }},
+
+survey:{no:'09',name:'field survey',slug:'field-survey',treat:'none',rx:0,
+  win:[[106,262,458,340],[36,676,458,340],[106,1090,458,340]],
+  pal:['#082B71','#1B66FF','#F7F7F7'],
+  desc:`a navy survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
+  alt:'Field survey strip: a navy topographic map where the CXC logo rises as a landform ringed by contour lines. Three photos sit staggered on the map with a dotted switchback trail running between them through numbered waypoints to a blue summit flag on the first C of the logo, and a white pixel-art goat stands astride the notch of the X. Header reads Curious minds. Uncharted territory.',
+  art(u){
+    const S=C.smoke,L=LOGO9,SN=pad(SERIAL,4),P=this.win.map(([x,y])=>({x:x-6,y:y-6}));
+    const d=`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#020C26" flood-opacity=".65"/></filter>`;
+    let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
+    o+=TS(32,60,'FIELD SURVEY · SHEET W27',{s:10.5,w:700,ls:1.8,c:S})
+      +`<g transform="translate(560 30)">${TS(0,9,'N',{s:11,w:700,c:S,a:'middle'})}<path d="M0 15L7 42L0 36Z" fill="${S}"/><path d="M0 15L-7 42L0 36Z" fill="none" stroke="${S}" stroke-width="1" stroke-linejoin="round"/></g>`
+      +TS(28,138,'Curious minds.',{f:GROT,s:52,w:800,ls:-2.2,c:S})
+      +TS(28,194,'Uncharted territory.',{f:GROT,s:52,w:800,ls:-2.2,c:S});
+    const tr='M50 230V598C50 626 64 640 92 640H508C536 640 550 654 550 682V1012C550 1040 536 1054 508 1054H92C64 1054 50 1068 50 1096V1446C50 1520 100 1566 154 1569';
+    o+=`<path d="${tr}" fill="none" stroke="${C.navy}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75"/>`
+      +`<path d="${tr}" fill="none" stroke="${S}" stroke-width="3.6" stroke-dasharray=".1 9" stroke-linecap="round"/>`
+      +`<circle cx="50" cy="230" r="6.5" fill="${S}"/>`+TS(66,234,'TRAILHEAD · 0206',{s:10,w:700,ls:1.4,c:S});
+    const WP=[[50,432],[550,846],[50,1260]],geo=['43°28′14″N 80°32′41″W','43°28′09″N 80°32′36″W','43°28′03″N 80°32′44″W'];
+    P.forEach((p,i)=>{
+      const [wx,wy]=WP[i],left=wx<300;
+      o+=`<rect x="${p.x}" y="${p.y}" width="470" height="352" fill="${S}" filter="url(#ds-${u})"/>`
+        +`<circle cx="${wx}" cy="${wy}" r="17" fill="${C.navy}" stroke="${S}" stroke-width="2.5"/>`+TS(wx,wy+5,i+1,{s:14,w:700,c:S,a:'middle'})
+        +TS(0,0,`WP ${pad(i+1)} · ${SHOT_T[i]} · ${geo[i]}`,{s:10,ls:1.2,c:S,op:.9,tr:`translate(${left?84:516} ${left?p.y+344:p.y+8}) rotate(${left?-90:90})`});
+    });
+    const GP=8,GX0=236.5,GY0=L.y-13*GP;
+    o+=`<g filter="url(#ds-${u})">${logo(u,L.x,L.y,L.w,S)}${pixGoat(GX0,GY0,GP,S,1)}</g>`
+      +`<path d="M160 1574V1492" stroke="${S}" stroke-width="2.6" stroke-linecap="round"/><path d="M161.3 1493l20 7.5-20 7.5z" fill="${C.blue}" stroke="${S}" stroke-width="1.6" stroke-linejoin="round"/>`
+      +TS(GX0+16*GP+14,GY0+5*GP,'SUMMIT · CXC 2027',{s:10.5,w:700,ls:1.6,c:S})
+      +`<g transform="translate(32 1724)" fill="none" stroke="${S}" stroke-width="1"><rect width="120" height="5"/><rect width="30" height="5" fill="${S}"/><rect x="60" width="30" height="5" fill="${S}"/></g>`
+      +TS(160,1729.5,'500 M',{s:9,ls:1,c:S,op:.85})
+      +TS(32,1756,'43°28′N · 80°32′W · STC, WATERLOO',{s:10.5,ls:1.4,c:S,op:.9})
+      +TS(568,1756,`0206—0208 · Nº ${SN}`,{s:10.5,ls:1.4,c:S,op:.9,a:'end'});
+    return {bg:`<defs>${d}</defs>${o}`,over:''};
+  }},
 };
-const ORDER=['nb','film','det','git','sgd','map','badge'];
+const ORDER=['nb','film','det','git','sgd','map','badge','pcb','survey'];
 
 /* ───────────── frame svg: art with holes where the photos sit ───────────── */
 let UID=0;
@@ -810,37 +1112,69 @@ function mount(el){
 }
 
 /* ───────────── page ───────────── */
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=ORDER.length;
+const BY_SLUG=Object.fromEntries(ORDER.map(id=>[D[id].slug,id]));
+let CUR=null;
+
 function build(){
-  // the fan spans ±21°, with the middle strip on top and the rest stacked down to the edges
-  const mid=(ORDER.length-1)/2,step=21/mid;
-  document.getElementById('fan').innerHTML=ORDER.map((id,k)=>{const d=D[id];
-    return `<a class="card" href="#s-${id}" style="--r:${(k-mid)*step}deg;--z:${ORDER.length-Math.abs(k-mid)}" aria-label="${d.no} ${d.name}"><span class="lbl">${d.no} ${d.name}</span><div class="strip" data-d="${id}"></div></a>`}).join('');
-  document.getElementById('main').innerHTML=ORDER.map((id,k)=>{const d=D[id];
-    return `<section class="sec wrap" id="s-${id}">
-<div class="bar"><span class="no">${d.no}</span><span class="nm">${d.name}</span></div>
-<div class="row${k%2?' rev':''}">
-  <div class="stage"><div class="strip" data-d="${id}"></div></div>
-  <aside class="info">
-    <p class="desc">${d.desc}</p>
-    <div class="acts">
-      <button class="btn" data-x="overlay" data-d="${id}">overlay png <span class="k" aria-hidden="true">↓</span></button>
-      <button class="btn" data-x="strip" data-d="${id}">strip png <span class="k" aria-hidden="true">↓</span></button>
-      <button class="btn" data-x="json" data-d="${id}">copy frame json</button>
-    </div>
-  </aside>
-</div>
-</section>`}).join('');
+  $('line').innerHTML=ORDER.map(id=>`<button class="mini" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" aria-controls="detail" tabindex="-1"><span class="clip" aria-hidden="true"></span><div class="strip" data-d="${id}"></div><span class="vh">${esc(D[id].name)}</span></button>`).join('');
+}
+
+/* ───────────── the selected strip ───────────── */
+function select(id,{feed=true,hash=true,say=false}={}){
+  if(!D[id])return;const d=D[id];
+  if(id!==CUR){
+    CUR=id;
+    // a fresh strip feeds out of the slot, bottom edge first
+    const el=document.createElement('div');el.className='strip';el.dataset.d=id;mount(el);
+    if(feed&&!RM)el.classList.add('in');
+    $('feed').replaceChildren(el);LP=null;$('lens').replaceChildren();$('loupe').classList.remove('on');
+    $('d-which').textContent=' '+d.name;
+    if(say)$('live').textContent=d.name;
+  }
+  document.querySelectorAll('.mini').forEach(b=>{const on=b.dataset.id===id;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+  if(hash)history.replaceState(null,'','#'+d.slug);
+  const m=$('tab-'+id),ln=$('line');
+  if(m&&ln.scrollWidth>ln.clientWidth)ln.scrollTo({left:m.offsetLeft-(ln.clientWidth-m.offsetWidth)/2,behavior:RM||!feed?'auto':'smooth'});
+}
+const stepBy=n=>select(ORDER[(ORDER.indexOf(CUR)+n+N)%N],{say:true});
+function idFromHash(){
+  const h=decodeURIComponent(location.hash.slice(1));if(!h)return null;
+  if(BY_SLUG[h])return BY_SLUG[h];if(D[h])return h;
+  const m=h.match(/^s-(\w+)$/);return m&&D[m[1]]?m[1]:null;   // old section links: #s-nb
+}
+
+/* ───────────── loupe: 2.6× of whatever is under the pointer ───────────── */
+let LP=null;
+function loupe(e){
+  const L=$('loupe');if(e.pointerType==='touch')return;
+  const s=$('feed').firstElementChild;
+  if(!s||s.getAnimations?.().some(a=>a.playState==='running')){L.classList.remove('on');return}
+  const r=s.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,K=2.6,RAD=110;
+  if(x<0||y<0||x>r.width||y>r.height){L.classList.remove('on');return}
+  if(!LP||LP.id!==CUR||Math.abs(LP.w-r.width)>.5){
+    const el=document.createElement('div');el.className='strip';el.dataset.d=CUR;el.style.width=r.width*K+'px';el.style.height=r.height*K+'px';mount(el);
+    $('lens').replaceChildren(el);LP={id:CUR,w:r.width,el};
+  }
+  LP.el.style.transform=`translate(${RAD-x*K}px,${RAD-y*K}px)`;
+  const b=$('bench').getBoundingClientRect();
+  L.style.left=(e.clientX-b.left-RAD)+'px';L.style.top=(e.clientY-b.top-RAD)+'px';
+  L.classList.add('on');
 }
 
 /* ───────────── photos ───────────── */
 let PH=[],PIMG=[],SRC='goat',GOATS=null;
 const loadImg=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
-async function setPhotos(urls,src){
-  PIMG=await Promise.all(urls.map(loadImg));
-  PH=urls;SRC=src;
-  document.querySelectorAll('.strip .win img').forEach(im=>{im.src=PH[im.dataset.i]});
-  [['b-goat','goat'],['b-cam','cam'],['b-up','upload']].forEach(([b,s])=>document.getElementById(b).setAttribute('aria-pressed',String(SRC===s)));
+function paint(which){
+  document.querySelectorAll('.strip .win img').forEach(im=>{const i=+im.dataset.i;if(!which.includes(i))return;im.src=PH[i];
+    if(!RM){im.classList.remove('dev');void im.offsetWidth;im.classList.add('dev')}});
+  document.querySelectorAll('.slot').forEach(s=>{const i=+s.dataset.i;s.style.backgroundImage=PH[i]?`url("${PH[i]}")`:''});
+  [['b-goat','goat'],['b-cam','cam'],['b-up','upload']].forEach(([b,s])=>$(b).setAttribute('aria-pressed',String(SRC===s)));
 }
+async function setPhotos(urls,src){PIMG=await Promise.all(urls.map(loadImg));PH=urls.slice();SRC=src;paint([0,1,2])}
+async function setPhoto(i,url){PIMG[i]=await loadImg(url);PH[i]=url;SRC='mixed';paint([i])}
 // stand-in photos: the goat plush on a seamless backdrop, three takes
 async function goatShots(){
   let g=null;try{if(window.GOAT_SRC)g=await loadImg(window.GOAT_SRC)}catch(e){}
@@ -869,8 +1203,7 @@ async function goatShots(){
   });
 }
 
-/* ───────────── camera booth ───────────── */
-const $=id=>document.getElementById(id);
+/* ───────────── camera booth: a countdown, a flash, three shots ───────────── */
 let stream=null,abort=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('vid').srcObject=null}
@@ -878,12 +1211,11 @@ function closeBooth(){abort=true;stopCam();$('booth').hidden=true;$('cd').textCo
 async function runBooth(){
   abort=false;$('booth').hidden=false;$('b-x').focus();
   const shots=[...document.querySelectorAll('.shot')];shots.forEach(s=>s.style.backgroundImage='');
-  $('bmsg').textContent='asking for the camera…';
+  $('bmsg').textContent='';
   try{stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:960},facingMode:'user'},audio:false})}
-  catch(e){$('bmsg').textContent='camera blocked or missing. use upload 3 instead, or allow the camera and try again.';return}
+  catch(e){$('bmsg').textContent='No camera access';return}
   if(abort){stopCam();return}
   const v=$('vid');v.srcObject=stream;try{await v.play()}catch(e){}
-  $('bmsg').textContent='look at the camera. three shots, three seconds each.';
   await wait(700);
   const out=[];
   for(let i=0;i<3;i++){
@@ -893,10 +1225,9 @@ async function runBooth(){
     const vw=v.videoWidth,vh=v.videoHeight,a=4/3;let sw=vw,sh=vh;if(vw/vh>a)sw=vh*a;else sh=vw/a;
     const cv=canvas(1200,900),x=cv.getContext('2d');x.translate(1200,0);x.scale(-1,1);x.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,1200,900);
     const url=cv.toDataURL('image/jpeg',.92);out.push(url);shots[i].style.backgroundImage=`url("${url}")`;
-    $('bmsg').textContent=i<2?`got ${i+1} of 3.`:'nice. dropping them into the strips…';
     await wait(i<2?900:700);
   }
-  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;toast('three photos loaded into all seven strips');
+  stopCam();await setPhotos(out,'cam');$('booth').hidden=true;$('b-cam').focus();
 }
 
 /* ───────────── export ───────────── */
@@ -928,43 +1259,109 @@ function treatPx(ctx,x,y,w,h,t){
   ctx.putImageData(id,x,y);
 }
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-async function exportPNG(id,mode){
+async function renderPNG(id,mode){
   const d=D[id],S=2,cv=canvas(600*S,1800*S),ctx=cv.getContext('2d');
-  toast('rendering '+(mode==='strip'?'strip':'overlay')+'…');
   if(mode==='strip')d.win.forEach(([x,y,w,h],i)=>{
     if(!PIMG[i])return;const X=Math.round((x-1)*S),Y=Math.round((y-1)*S),W=Math.round((w+2)*S),H=Math.round((h+2)*S);
     cover(ctx,PIMG[i],X,Y,W,H);if(!document.body.classList.contains('raw'))treatPx(ctx,X,Y,W,H,d.treat);
   });
   const svg=frameSVG(d,'x'+(UID++),await fontCSS()),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-  try{
-    const im=await loadImg(url);await wait(80);ctx.drawImage(im,0,0,cv.width,cv.height);
-    cv.toBlob(b=>{if(!b){toast('export failed in this browser');return}save(b,`cxc-w27-strip-${d.no}-${d.slug}-${mode}.png`);toast('saved '+`cxc-w27-strip-${d.no}-${d.slug}-${mode}.png`)},'image/png');
-  }catch(e){toast('export failed in this browser')}
+  try{const im=await loadImg(url);await wait(80);ctx.drawImage(im,0,0,cv.width,cv.height)}
   finally{URL.revokeObjectURL(url)}
+  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('no blob')),'image/png'));
 }
-async function copyJSON(id){
-  const d=D[id],j=JSON.stringify({strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx,treatment:d.treat});
-  try{await navigator.clipboard.writeText(j);toast('frame json copied')}catch(e){toast(j)}
+async function exportPNG(id,mode){
+  const d=D[id],name=`cxc-w27-strip-${d.no}-${d.slug}-${mode==='strip'?'mockup':mode}.png`;
+  toast('Rendering…');
+  try{save(await renderPNG(id,mode),name);toast('Saved')}catch(e){toast('Export failed')}
+}
+const frameData=id=>{const d=D[id];return {strip:d.slug,size:[600,1800],dpi:300,frames:d.win.map(([x,y,w,h])=>({x,y,w,h})),radius:d.rx,treatment:d.treat}};
+function saveJSON(id){
+  const d=D[id];save(new Blob([JSON.stringify(frameData(id),null,2)],{type:'application/json'}),`cxc-w27-strip-${d.no}-${d.slug}-frames.json`);toast('Saved');
+}
+// every overlay plus frames.json in one zip (stored, since png is already compressed)
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return ~c>>>0}
+function zipBlob(files){
+  const now=new Date(),tm=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),dy=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+  const put=f=>{const b=new DataView(new ArrayBuffer(f.reduce((s,[,n])=>s+n,0)));let o=0;f.forEach(([x,n])=>{n===4?b.setUint32(o,x,true):b.setUint16(o,x,true);o+=n});return b};
+  const enc=new TextEncoder(),body=[],dir=[];let off=0;
+  for(const f of files){
+    const nm=enc.encode(f.name),n=f.data.length,crc=crc32(f.data);
+    body.push(put([[0x04034b50,4],[20,2],[0x800,2],[0,2],[tm,2],[dy,2],[crc,4],[n,4],[n,4],[nm.length,2],[0,2]]),nm,f.data);
+    dir.push(put([[0x02014b50,4],[20,2],[20,2],[0x800,2],[0,2],[tm,2],[dy,2],[crc,4],[n,4],[n,4],[nm.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]]),nm);
+    off+=30+nm.length+n;
+  }
+  const size=dir.reduce((s,p)=>s+p.byteLength,0);
+  return new Blob([...body,...dir,put([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2]])],{type:'application/zip'});
+}
+let ZIPPING=false;
+async function zipAll(){
+  if(ZIPPING)return;ZIPPING=true;const btns=document.querySelectorAll('[data-x="zip"]');btns.forEach(b=>b.disabled=true);
+  try{
+    const files=[];
+    for(let k=0;k<N;k++){const id=ORDER[k],d=D[id];toast(`Rendering ${k+1} / ${N}`);
+      files.push({name:`cxc-w27-strip-${d.no}-${d.slug}-overlay.png`,data:new Uint8Array(await (await renderPNG(id,'overlay')).arrayBuffer())})}
+    files.push({name:'frames.json',data:new TextEncoder().encode(JSON.stringify(ORDER.map(frameData),null,2))});
+    save(zipBlob(files),'cxc-w27-strip-overlays.zip');toast('Saved');
+  }catch(e){toast('Zip failed')}
+  finally{ZIPPING=false;btns.forEach(b=>b.disabled=false)}
 }
 let tt=0;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 
 /* ───────────── wire up ───────────── */
 async function useFiles(list){
-  const fs=[...list].filter(f=>f.type.startsWith('image/')).slice(0,3);if(!fs.length){toast('no images in that drop');return}
+  const fs=[...list].filter(f=>f.type.startsWith('image/')).slice(0,3);if(!fs.length){toast('No images');return}
   const urls=fs.map(f=>URL.createObjectURL(f));while(urls.length<3)urls.push(urls[urls.length%fs.length]);
-  try{await setPhotos(urls,'upload');toast(fs.length===3?'three photos loaded':`${fs.length} photo${fs.length>1?'s':''} loaded, repeated to fill three frames`)}catch(e){toast('could not read those images')}
+  try{await setPhotos(urls,'upload')}catch(e){toast('Could not open those images')}
 }
+async function useOne(i,f){
+  if(!f||!f.type.startsWith('image/')){toast('Not an image');return}
+  try{await setPhoto(i,URL.createObjectURL(f))}catch(e){toast('Could not open that image')}
+}
+let dc=0,SLOT=0,sx=null,sy=0;
 function bind(){
   $('b-goat').onclick=()=>GOATS&&setPhotos(GOATS,'goat');
   $('b-cam').onclick=runBooth;
   $('b-x').onclick=closeBooth;
   $('b-up').onclick=()=>$('file').click();
   $('file').onchange=e=>{useFiles(e.target.files);e.target.value=''};
-  $('b-tr').onclick=e=>{const on=document.body.classList.toggle('raw');e.currentTarget.setAttribute('aria-pressed',String(!on));e.currentTarget.textContent=on?'treatment off':'treatment on'};
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('booth').hidden)closeBooth()});
-  $('main').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;b.dataset.x==='json'?copyJSON(b.dataset.d):exportPNG(b.dataset.d,b.dataset.x)});
-  let dc=0;
+  $('file1').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)useOne(SLOT,f)};
+  $('b-tr').onchange=e=>document.body.classList.toggle('raw',!e.target.checked);
+  $('b-prev').onclick=()=>stepBy(-1);
+  $('b-next').onclick=()=>stepBy(1);
+  $('exports').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x||!CUR)return;
+    const k=x.dataset.x;k==='zip'?zipAll():k==='json'?saveJSON(CUR):exportPNG(CUR,k)});
+  // one photo at a time: click a slot, or drop an image on it
+  const slots=$('slots'),slotOf=e=>e.target.closest('.slot');
+  slots.addEventListener('click',e=>{const s=slotOf(e);if(!s)return;SLOT=+s.dataset.i;$('file1').click()});
+  slots.addEventListener('dragover',e=>{const s=slotOf(e);if(!s)return;e.preventDefault();slots.querySelectorAll('.over').forEach(x=>x!==s&&x.classList.remove('over'));s.classList.add('over')});
+  slots.addEventListener('dragleave',e=>{const s=slotOf(e);if(s&&!s.contains(e.relatedTarget))s.classList.remove('over')});
+  slots.addEventListener('drop',e=>{const s=slotOf(e);if(!s)return;e.preventDefault();e.stopPropagation();s.classList.remove('over');dc=0;document.body.classList.remove('dragging');
+    useOne(+s.dataset.i,[...e.dataTransfer.files].find(f=>f.type.startsWith('image/')))});
+  // the line is a tab list: arrows, home and end move along it
+  $('line').addEventListener('click',e=>{const b=e.target.closest('.mini');if(b)select(b.dataset.id)});
+  $('line').addEventListener('keydown',e=>{const k=ORDER.indexOf(CUR);let n=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(k+1)%N;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(k-1+N)%N;else if(e.key==='Home')n=0;else if(e.key==='End')n=N-1;
+    if(n==null)return;e.preventDefault();select(ORDER[n]);$('tab-'+ORDER[n]).focus()});
+  addEventListener('hashchange',()=>{const id=idFromHash();if(id&&id!==CUR)select(id,{hash:false})});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('booth').hidden){closeBooth();return}
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!$('booth').hidden)return;
+    if(e.target.closest?.('input,textarea,select,[contenteditable],[role=tablist]'))return;
+    const r=$('bench').getBoundingClientRect();if(r.bottom<140||r.top>innerHeight*.7)return;
+    e.preventDefault();stepBy(e.key==='ArrowRight'?1:-1);
+  });
+  // magnify on hover, swipe on touch
+  const bench=$('bench');
+  bench.addEventListener('pointermove',loupe);
+  bench.addEventListener('pointerleave',()=>$('loupe').classList.remove('on'));
+  bench.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){sx=e.clientX;sy=e.clientY}});
+  bench.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(Math.abs(dx)>48&&Math.abs(dy)<Math.abs(dx)*.7)stepBy(dx<0?1:-1)});
+  bench.addEventListener('pointercancel',()=>{sx=null});
+  // drop photos anywhere
   addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dc++;document.body.classList.add('dragging')}});
   addEventListener('dragleave',()=>{if(--dc<=0){dc=0;document.body.classList.remove('dragging')}});
   addEventListener('dragover',e=>e.preventDefault());
@@ -972,10 +1369,16 @@ function bind(){
 }
 
 async function init(){
-  BM.dither=paintDither();BM.loss=paintLoss();
+  BM.dither=paintDither();BM.loss=paintLoss();BM.topo=paintTopo();
   build();
   document.querySelectorAll('.strip[data-d]').forEach(mount);
+  // the line is a picker: its strips are pictures of buttons, not images to describe
+  document.querySelectorAll('.mini .strip>svg').forEach(s=>{s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')});
   bind();
+  const h=idFromHash();select(h||ORDER[0],{feed:false,hash:!!h});
+  // the strip on the bench prints the first time you see it
+  if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;io.disconnect();
+    const s=$('feed').firstElementChild;if(s){s.classList.remove('in');void s.offsetWidth;s.classList.add('in')}},{threshold:.4});io.observe($('bench'))}
   if(document.fonts)await document.fonts.ready;
   document.body.classList.remove('loading');
   GOATS=await goatShots();await setPhotos(GOATS,'goat');
