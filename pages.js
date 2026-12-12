@@ -1,12 +1,13 @@
 /* CXC W27 merch: every page in this folder, in the order they should be listed.
 
-   index.html makes a button for each page in this list, and every merch page builds its links to the other pages
-   from it, so a page listed here is linked from everywhere. To add a page, put its .html file next to this one and
-   add an entry at the end. To give the new page those links too, load this file in it and build them the way
-   cxc-microfiber-cloths.html does (look for data-here).
+   index.html makes a button for each page in this list, and the top bar of every merch page (nav.js) lists them
+   all, so a page listed here is linked from everywhere. To add a page, put its .html file next to this one and add
+   an entry at the end. To give the new page the same top bar, link nav.css in its <head> and start its <body> with
+     <header class="cxnav" data-here="its-file.html"></header><script src="pages.js"></script><script src="nav.js"></script>
 
      href     the page file (required)
      title    what the page is called, which is also its button's label (required)
+     short    a shorter name for the top bar on a phone (optional)
      designs  one entry per design, dealt as a fan of cards on the page's button:
                 name   its name, shown when you point at its card
                 href   which design it is on its page, like '#runtime': the page opens at its top with that design
@@ -16,6 +17,7 @@ window.CXC_PAGES = [
   {
     href: 'cxc-microfiber-cloths.html',
     title: 'Microfiber cloths',
+    short: 'Cloths',
     designs: [
       { name: 'Terrain',     href: '#terrain',   img: 'assets/index/cloth-terrain.webp' },
       { name: 'Spec sheet',  href: '#spec',      img: 'assets/index/cloth-spec.webp' },
@@ -28,6 +30,7 @@ window.CXC_PAGES = [
   {
     href: 'cxc-goat-ribbons.html',
     title: 'Goat ribbons',
+    short: 'Ribbons',
     designs: [
       { name: 'Year of the Goat', href: '#year-of-the-goat', img: 'assets/index/goat-yog.webp' },
       { name: 'Blue Ribbon',      href: '#blue-ribbon',      img: 'assets/index/goat-blue.webp' },
@@ -38,6 +41,7 @@ window.CXC_PAGES = [
   {
     href: 'cxc-photobooth-strips.html',
     title: 'Photobooth strips',
+    short: 'Strips',
     designs: [
       { name: 'df.head(3)',      href: '#notebook',     img: 'assets/index/strip-notebook.webp' },
       { name: '35mm',            href: '#film',         img: 'assets/index/strip-film.webp' },

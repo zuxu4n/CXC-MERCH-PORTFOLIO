@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="fontcss" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
 <style>
 /* IDEA    a booth console on one screen: the strip feeds out of the print slot, and the photos, the nine strips and the exports sit beside it
    TEXT    buttons and the strip's name, nothing else
@@ -35,25 +36,12 @@ body{
   background-size:88px 88px;
 }
 svg.defs{position:absolute;width:0;height:0;overflow:hidden}
-.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.wrap{max-width:1640px;margin:0 auto;padding:0 clamp(16px,2.6vw,40px)}   /* the same as the top bar's */
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:disabled{cursor:progress;opacity:.6}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* ── top: back to all merch, and every merch page with this one marked ── */
-.top{display:flex;align-items:center;gap:8px 16px;padding-top:var(--pad);padding-bottom:calc(var(--pad) * .6);
-  font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.home{flex:none;display:inline-flex;align-items:center;gap:12px;height:40px;padding:0 12px 0 10px;margin-left:-10px;text-decoration:none;transition:background .15s,color .15s}
-.home svg{width:58px;height:17px;fill:currentColor}
-.home:hover{background:var(--black);color:var(--smoke)}
-.tabs{position:relative;margin-left:auto;display:flex;gap:2px;min-width:0}
-.tabs>*{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 12px;text-decoration:none;white-space:nowrap}
-.tabs a{box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .15s}
-.tabs a:hover{box-shadow:inset 0 0 0 1px var(--black)}
-.tabs a:focus-visible{outline-offset:-4px}
-.tabs [aria-current]{background:var(--black);color:var(--smoke)}
 
 /* ── buttons ──────────────────────── */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;background:var(--black);color:var(--smoke);
@@ -202,19 +190,9 @@ body.dragging .drop{opacity:1}
   .line{container-type:inline-size}
   .mini{width:clamp(48px,calc((100cqi - 96px) / 9),84px)}
 }
-/* phones: one column, and the page tabs scroll sideways */
+/* phones: one column */
 @media (max-width:620px){
   .viewer{grid-template-areas:"dock" "line" "bench" "detail";row-gap:16px}
-  .home{gap:9px;padding:0 9px;margin-left:-9px}
-  .home svg{width:44px;height:12.8px}
-  .tabs{overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);
-    /* a cut tab fades out at the edge it is cut by */
-    --fl:32px;--fr:32px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent);
-    mask-image:linear-gradient(90deg,transparent,#000 var(--fl),#000 calc(100% - var(--fr)),transparent)}
-  .tabs.start{--fl:0px}
-  .tabs.end{--fr:0px}
-  .tabs::-webkit-scrollbar{display:none}
-  .tabs>*{padding:0 10px}
   .switch{order:1}
   .chips{order:2;flex:1 1 100%}
   .chip{flex:1;justify-content:center;padding:0 8px}
@@ -225,7 +203,6 @@ body.dragging .drop{opacity:1}
   .exp{min-height:50px}
 }
 @media (max-width:360px){
-  .home .ht{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .slot{width:44px;height:33px}
 }
 @media (hover:none){.loupe{display:none}}
@@ -256,14 +233,9 @@ body.dragging .drop{opacity:1}
   </defs>
 </svg>
 
-<header class="top wrap">
-  <a class="home" href="index.html"><svg viewBox="0 0 559 163" aria-hidden="true"><use href="#cxc"/></svg><span class="ht">All merch</span></a>
-  <nav class="tabs" id="tabs" aria-label="Merch pages">
-    <a href="cxc-microfiber-cloths.html">Microfiber cloths</a>
-    <a href="cxc-goat-ribbons.html">Goat ribbons</a>
-    <span aria-current="page">Photobooth strips</span>
-  </nav>
-</header>
+<header class="cxnav" data-here="cxc-photobooth-strips.html"><a class="cxnav-home" href="index.html"><span class="t">All merch</span></a></header>
+<script src="pages.js"></script>
+<script src="nav.js"></script>
 
 <main class="wrap viewer" id="viewer">
   <h1 class="vh">CXC photobooth strips</h1>
@@ -314,7 +286,6 @@ body.dragging .drop{opacity:1}
 <div class="drop" aria-hidden="true"><span>Drop photos</span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="pages.js"></script>
 <script src="assets/goat.js"></script>
 <script>
 {
@@ -1143,24 +1114,11 @@ const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const N=ORDER.length;
 const BY_SLUG=Object.fromEntries(ORDER.map(id=>[D[id].slug,id]));
-const HERE='cxc-photobooth-strips.html';
 let CUR=null;
 
 function build(){
   $('line').innerHTML=ORDER.map(id=>`<button class="mini" role="tab" id="tab-${id}" data-id="${id}" aria-selected="false" aria-controls="detail" tabindex="-1"><span class="clip" aria-hidden="true"></span><div class="strip" data-d="${id}"></div><span class="vh">${esc(D[id].name)}</span></button>`).join('');
 }
-// every merch page, from pages.js, with this one marked
-function pages(){
-  const P=Array.isArray(window.CXC_PAGES)?window.CXC_PAGES.filter(p=>p&&p.href):[];if(!P.length)return;
-  $('tabs').innerHTML=P.map(p=>p.href===HERE?`<span aria-current="page">${esc(p.title||p.href)}</span>`:`<a href="${esc(p.href)}">${esc(p.title||p.href)}</a>`).join('');
-}
-// on a phone the page tabs scroll sideways: start with this page's tab in view
-function showTab(){
-  const t=$('tabs'),c=t.querySelector('[aria-current]');
-  if(c&&t.scrollWidth>t.clientWidth)t.scrollLeft=Math.max(0,c.offsetLeft+c.offsetWidth-t.clientWidth+parseFloat(getComputedStyle(t).paddingRight||0));
-  edges();
-}
-function edges(){const t=$('tabs');t.classList.toggle('start',t.scrollLeft<2);t.classList.toggle('end',t.scrollLeft>t.scrollWidth-t.clientWidth-2)}
 
 /* ───────────── the selected strip ───────────── */
 function select(id,{feed=true,hash=true,say=false}={}){
@@ -1369,7 +1327,6 @@ function bind(){
   $('file').onchange=e=>{useFiles(e.target.files);e.target.value=''};
   $('file1').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)useOne(SLOT,f)};
   $('b-tr').onchange=e=>document.body.classList.toggle('raw',!e.target.checked);
-  $('tabs').addEventListener('scroll',edges,{passive:true});
   $('b-prev').onclick=()=>stepBy(-1);
   $('b-next').onclick=()=>stepBy(1);
   $('exports').addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x||!CUR)return;
@@ -1411,7 +1368,7 @@ function bind(){
 
 async function init(){
   BM.dither=paintDither();BM.loss=paintLoss();BM.topo=paintTopo();
-  build();pages();showTab();
+  build();
   document.querySelectorAll('.strip[data-d]').forEach(mount);
   // the line is a picker: its strips are pictures of buttons, not images to describe
   document.querySelectorAll('.mini .strip>svg').forEach(s=>{s.removeAttribute('role');s.removeAttribute('aria-label');s.setAttribute('aria-hidden','true')});
@@ -1421,7 +1378,6 @@ async function init(){
   if(!RM&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(!es.some(x=>x.isIntersecting))return;io.disconnect();
     const s=$('feed').firstElementChild;if(s){s.classList.remove('in');void s.offsetWidth;s.classList.add('in')}},{threshold:.4});io.observe($('bench'))}
   if(document.fonts)await document.fonts.ready;
-  showTab();
   document.body.classList.remove('loading');
   GOATS=await goatShots();await setPhotos(GOATS,'goat');
 }
