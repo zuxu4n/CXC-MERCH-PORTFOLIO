@@ -97,12 +97,23 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .pn{--pp:clamp(10px,5cqmin,22px);position:relative;isolation:isolate;flex:1 1 0;min-width:0;min-height:0;container-type:size;
   display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
   background:var(--well);box-shadow:inset 0 0 0 1px rgba(16,16,16,.05);overflow:hidden}
-.pn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--black);transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease)}
-.fan{grid-row:1;grid-column:1;position:relative;min-width:0;min-height:0;pointer-events:none}
-.pn-a{grid-row:2;grid-column:1;display:flex;align-items:flex-end;padding:0 var(--pp) var(--pp);text-decoration:none;transition:color .3s}
+/* point at a button and it acts like the goat: the detector locks on (box, corners, tag) and the fan hops */
+.pn{--pi:clamp(6px,2.2cqmin,12px);--bl:clamp(14px,8cqmin,28px);--bt:3px}
+.pn::before{content:"";position:absolute;inset:var(--pi);z-index:-1;background:rgba(27,102,255,.07);border:1px dashed var(--blue);opacity:0;transition:opacity .2s}
+.pn::after{content:"";position:absolute;inset:var(--pi);z-index:70;pointer-events:none;opacity:0;transition:opacity .2s;background-repeat:no-repeat;
+  background-image:linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0),linear-gradient(var(--blue) 0 0);
+  background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+  background-size:var(--bl) var(--bt),var(--bt) var(--bl),var(--bl) var(--bt),var(--bt) var(--bl),var(--bl) var(--bt),var(--bt) var(--bl),var(--bl) var(--bt),var(--bt) var(--bl)}
+.pn-d{position:absolute;left:var(--pi);top:var(--pi);z-index:70;padding:5px 7px;background:var(--blue);color:var(--smoke);pointer-events:none;
+  font:400 12px/1 var(--mono);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .2s}
+.pn.band .pn-d{top:auto;bottom:var(--pi)}
+@keyframes lockpn{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
+.fan{grid-row:1;grid-column:1;position:relative;min-width:0;min-height:0;pointer-events:none;transform-origin:50% 100%}
+.pn.hop .fan{animation:fanhop .66s var(--ease)}
+@keyframes fanhop{0%{transform:none}30%{transform:translateY(clamp(-26px,-5cqb,-12px))}54%{transform:none}66%{transform:scale(1.05,.9)}82%{transform:none}}
+.pn-a{grid-row:2;grid-column:1;display:flex;align-items:flex-end;padding:0 var(--pp) var(--pp);text-decoration:none}
 .pn-a::after{content:"";position:absolute;inset:0;z-index:1}
 .pn-a:focus-visible{outline:none}
-.pn-a:focus-visible::after{box-shadow:inset 0 0 0 3px var(--blue)}
 .pn-t{flex:0 1 auto;min-width:0;max-width:100%;font:800 clamp(16px,7.6cqi,36px)/.95 var(--grot);letter-spacing:-.04em;text-wrap:balance}
 /* wide and short: the name on the left, the fan on the right */
 .pn.band{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
@@ -119,15 +130,15 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
   opacity:0;transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * -1.18)) translateY(6px);transition:opacity .2s,transform .3s var(--ease)}
 @media (hover:hover){
   .fc{pointer-events:auto}
-  .pn:hover::before{transform:none}
-  .pn:hover .pn-a{color:var(--smoke)}
-  .pn:hover .fc{transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * 1.18)) translateY(-6px)}
-  .pn:hover .fc.ph{border-color:rgba(247,247,247,.35);background:transparent}
+  .pn:hover::before,.pn:hover::after,.pn:hover .pn-d{opacity:1}
+  .pn:hover::after{animation:lockpn .5s var(--ease)}
+  .pn:hover .fc{transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * 1.18))}
   .pn .fc:hover{transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * 1.18)) translateY(-26px);z-index:60!important}
   .fc:hover b{opacity:1;transform:translateX(-50%) rotate(calc(var(--k) * var(--st,8deg) * -1.18))}
 }
-.pn:has(.pn-a:focus-visible)::before{transform:none}
-.pn:has(.pn-a:focus-visible) .pn-a{color:var(--smoke)}
+/* the keyboard gets the same box, drawn solid so it reads as focus */
+.pn:has(.pn-a:focus-visible)::before,.pn:has(.pn-a:focus-visible)::after,.pn:has(.pn-a:focus-visible) .pn-d{opacity:1}
+.pn:has(.pn-a:focus-visible)::before{border:2px solid var(--blue)}
 
 /* ── coming in: the sheet, the letters, the goat, the stamp, then each fan is dealt ── */
 .sheet{transition:opacity .5s ease,transform .8s var(--ease)}
@@ -160,8 +171,8 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
   .stage{height:340px}
 }
 @media (prefers-reduced-motion:reduce){
-  .fc,.fc b,.pn::before,.pn-a,.det{transition:none}
-  .goat.hop .gp,.spot .det .dc{animation:none}
+  .fc,.fc b,.pn::before,.pn::after,.pn-d,.det{transition:none}
+  .goat.hop .gp,.spot .det .dc,.pn:hover::after{animation:none}
 }
 </style>
 </head>
@@ -255,7 +266,8 @@ function build(){
     const el=document.createElement('div');
     el.className='pn';el.style.setProperty('--i',i);
     el.innerHTML=`<div class="fan" aria-hidden="true">${cards}</div>`+
-      `<a class="pn-a" href="${esc(p.href)}"><span class="pn-t">${esc(p.title||p.href)}</span></a>`;
+      `<a class="pn-a" href="${esc(p.href)}"><span class="pn-t">${esc(p.title||p.href)}</span></a>`+
+      `<i class="pn-d" aria-hidden="true">${esc(String(p.short||p.title||p.href).toLowerCase())} 0.99</i>`;
     return el;
   });
 }
@@ -337,7 +349,11 @@ function deal(pn,i){
   });
 }
 
-/* ───────────── the goat ───────────── */
+/* ───────────── the goat, and the buttons that hop like it ───────────── */
+function hopper(pn){
+  pn.addEventListener('pointerenter',e=>{if(REDUCE||e.pointerType!=='mouse')return;pn.classList.remove('hop');pn.getBoundingClientRect();pn.classList.add('hop')});
+  pn.addEventListener('animationend',e=>{if(e.animationName==='fanhop')pn.classList.remove('hop')});
+}
 function goat(){
   const g=$('goat'),mast=$('mast');let tm=0,kind='mouse';
   const hop=()=>{if(REDUCE)return;g.classList.remove('hop');g.getBoundingClientRect();g.classList.add('hop')};
@@ -354,7 +370,7 @@ function init(){
   if(!REDUCE)setTimeout(()=>root.classList.remove('pre'),50);
   goat();
   if(!PAGES.length)return;
-  build();arrange();
+  build();arrange();panels.forEach(hopper);
   panels.forEach((p,i)=>{if(REDUCE)loaded(p);else deal(p,i)});
   if('ResizeObserver' in window)new ResizeObserver(()=>arrange()).observe(deck);
   else addEventListener('resize',arrange);
