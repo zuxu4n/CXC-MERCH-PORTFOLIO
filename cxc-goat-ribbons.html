@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC Goat Ribbons">
 <meta property="og:description" content="Four printed satin ribbons for the CXC W27 goat plushies.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-goat-ribbons.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=3">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The CXC W27 merch page: microfiber cloths, goat ribbons and photobooth strips.">
@@ -229,8 +229,6 @@ const LOGO=[[0,'M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36
   [193,'M10,0H68A4,4 0 0 1 72,4V38A8,8 0 0 0 80,46H94A8,8 0 0 0 102,38V4A4,4 0 0 1 106,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H131A8,8 0 0 0 123,76V87A8,8 0 0 0 131,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H106A4,4 0 0 1 102,159V125A8,8 0 0 0 94,117H80A8,8 0 0 0 72,125V159A4,4 0 0 1 68,163H10A10,10 0 0 1 0,153V99A4,4 0 0 1 4,95H42A8,8 0 0 0 50,87V76A8,8 0 0 0 42,68H4A4,4 0 0 1 0,64V10A10,10 0 0 1 10,0Z'],
   [386,'M10,0H163A10,10 0 0 1 173,10V64A4,4 0 0 1 169,68H44A8,8 0 0 0 36,76V87A8,8 0 0 0 44,95H169A4,4 0 0 1 173,99V153A10,10 0 0 1 163,163H10A10,10 0 0 1 0,153V10A10,10 0 0 1 10,0Z']].map(([dx,d])=>({dx,p:new Path2D(d)}));
 function logo(c,x,y,h,fill){const s=h/163;c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=fill;for(const L of LOGO){c.save();c.translate(L.dx,0);c.fill(L.p);c.restore()}c.restore();return 559*s}
-const CHEV=new Path2D('M0 15 23 0h47L47 15l23 15H23z');
-function chev(c,x,y,h,fill,right){const s=h/30;c.save();c.translate(x,y);if(right){c.translate(70*s,0);c.scale(-s,s)}else c.scale(s,s);c.fillStyle=fill;c.fill(CHEV);c.restore();return 70*s}
 function T(c,s,x,y,o){
   c.font=`${o.wt||400} ${o.sz}px ${o.f||MONO}`;c.letterSpacing=(o.ls||0)+'px';c.textAlign=o.al||'left';c.textBaseline='alphabetic';
   const w=c.measureText(s).width;if(o.fill&&o.draw!==false){c.fillStyle=o.fill;c.fillText(s,x,y)}c.letterSpacing='0px';return w;
@@ -317,23 +315,18 @@ const DESIGNS=[
  bow:A=>({loopL:A.year-3,loopR:A.year+19.5,tailL:A.year-3,tailR:A.year+19.5,knot:A.mid-.98*22/2,band:A.year})},
 
 {key:'blue',no:'02',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
- alt:'Goat plush wearing an electric-blue satin bow printed in white with the CXC logo, BEST IN SHOW, and a W27 rosette.',
+ alt:'Goat plush wearing an electric-blue satin bow printed in white: seven pinstripes run the length of the ribbon, the CXC logo is printed as tall as the ribbon, and the knot shows the X from the logo.',
  paint(c,A){
-   const W=22,cy=W/2,ink=C.smoke;let x=6.5;
-   A.logo=x;x+=logo(c,x,cy-4.7,9.4,ink)+7.5;
-   A.sq=x;c.fillStyle=ink;c.fillRect(x,cy-1.05,2.1,2.1);x+=2.1+7.5;
-   A.best=x;x+=T(c,'BEST IN SHOW',x,cy+capH(GROT,800,12.6)/2,{f:GROT,wt:800,sz:12.6,ls:-.3,fill:ink})+7;
-   A.place=x;const mh=capH(MONO,700,3.3);
-   const a=T(c,'1ST PLACE',x,cy-.95,{wt:700,sz:3.3,ls:.32,fill:ink}),b=T(c,'GOAT DIVISION',x,cy+.95+mh,{sz:3.3,ls:.32,fill:ink});x+=Math.max(a,b)+7.5;
-   A.badge=x;const bx=x+7.6;
-   c.strokeStyle=ink;c.lineWidth=.42;c.beginPath();c.arc(bx,cy,5.5,0,Math.PI*2);c.stroke();
-   c.lineWidth=.36;c.beginPath();for(let i=0;i<36;i++){const t=i/36*Math.PI*2;c.moveTo(bx+Math.cos(t)*6.35,cy+Math.sin(t)*6.35);c.lineTo(bx+Math.cos(t)*7.55,cy+Math.sin(t)*7.55)}c.stroke();
-   T(c,'W27',bx,cy+capH(MONO,700,3.2)/2,{wt:700,sz:3.2,ls:.1,al:'center',fill:ink});x+=15.2+7.5;
-   A.chev=x;for(let i=0;i<3;i++)chev(c,x+i*14,cy-2.7,5.4,ink,true);x+=14*2+12.6+8;
-   c.fillStyle=ink;c.fillRect(0,1.55,x,.45);c.fillRect(0,W-2,x,.45);
-   return x;
+   // no words: seven white pinstripes the length of the ribbon, and the CXC logo as tall as the ribbon.
+   // The stripes sit on the logo's own seven-row grid, so the middle one threads through its slots.
+   const W=22,N=7,p=W/N,hair=.3,s=W/163,R=160,x0=(R-559*s)/2,ink=C.smoke;
+   c.fillStyle=ink;for(let j=0;j<N;j++)c.fillRect(0,(j+.5)*p-hair/2,R,hair);
+   logo(c,x0,0,W,ink);
+   A.c1=x0;A.x=x0+193*s;A.end=x0+559*s;A.lw=173*s;
+   return R;
  },
- bow:A=>({loopL:A.logo-2.5,loopR:A.best-1.5,tailL:A.place-2,tailR:A.chev-3,knot:A.badge+7.6-10.8,band:A.best+30})},
+ // the knot wears the X, the loops and one tail the stripes, and the other tail ends in the first C
+ bow:A=>({loopL:A.end+6,loopR:A.end+44,tailL:A.c1-30,tailR:A.end+2,knot:A.x+A.lw/2-10.8,band:A.end+2})},
 
 {key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
  alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and the CXC logo.',
