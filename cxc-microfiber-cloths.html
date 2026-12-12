@@ -72,6 +72,25 @@ main section{padding-top:120px}
 .desc code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px}
 .loading .cloth{min-height:200px}
 
+/* ── downloads, under each cloth ─────── */
+.info{container-type:inline-size}
+.dls{margin-top:36px;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.dls h3{grid-column:1/-1;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 14px 0 16px;border:0;font:inherit;text-align:left;
+  background:var(--black);color:var(--smoke);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
+.exp b{font:800 18px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
+.exp small{font:400 11.5px/1 var(--mono);letter-spacing:.1em;opacity:.78}
+.exp svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.exp:hover{background:var(--blue)}
+.exp.pri{background:var(--blue)}
+.exp.pri:hover{background:var(--blue-d)}
+.exp[disabled]{opacity:.55;cursor:progress}
+@container (max-width:379px){.dls{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
+  font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
 @media (max-width:980px){
   .hero{grid-template-columns:1fr}
   .hero-r{min-height:400px}
@@ -97,7 +116,7 @@ main section{padding-top:120px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .tilt,.card{transition:none}
+  .tilt,.card,.exp,.toast{transition:none}
 }
 </style>
 </head>
@@ -238,6 +257,7 @@ main section{padding-top:120px}
 </section>
 
 </main>
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
 <script>
 /* a cloth picked on the main page (#runtime) comes first, and the page opens at its top: no element has that id,
    so the browser does not scroll. The stage keeps alternating sides down the page. */
@@ -734,11 +754,12 @@ const overlock=(u,col,shade)=>`<defs><pattern id="ol-${u}" width="3.2" height="3
 <rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/></g>`;
 
 let UID=0;
-function clothSVG(key,small,print=false){
+function clothSVG(key,small,print=false,flat=false){
   const d=DESIGNS[key],u='c'+(UID++),s=d.seed;
   const edge=d.edge==='laser'?laser():overlock(u,d.edge[0],d.edge[1]);
   const disp=small?10:13;
   // print: no warp, no drop shadow; the edge sits flat on the art so the cut line is straight
+  // flat (the download files): also no fold, vignette or fabric texture, which only mimic the cloth on screen
   const drape=`<filter id="dr-${u}" filterUnits="userSpaceOnUse" x="-50" y="-40" width="700" height="820" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}" result="w"/>
 <feDisplacementMap in="SourceGraphic" in2="w" scale="${disp}" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -752,20 +773,20 @@ function clothSVG(key,small,print=false){
   const art=`${d.under(u)}
 ${d.img?`<image href="${d.img}" width="600" height="720" preserveAspectRatio="none"/>`:''}
 ${d.over(u)}
-<g class="fx">
+${flat?'':`<g class="fx">
 <rect width="600" height="720" filter="url(#fo-${u})" style="mix-blend-mode:soft-light" opacity="${d.fold||.95}"/>
 <rect width="600" height="720" fill="url(#vign)" style="mix-blend-mode:multiply" opacity=".45"/>
 <rect width="600" height="720" filter="url(#microtex)" style="mix-blend-mode:overlay" opacity=".13"/>
-</g>`;
+</g>`}`;
   return `<svg viewBox="${print?'0 0 600 720':'-50 -40 700 820'}" role="img" aria-label="${d.alt}">
 <defs>
 <clipPath id="cl-${u}"><rect width="600" height="720" rx="20"/></clipPath>
-${print?'':drape+'\n'}<filter id="fo-${u}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="720" color-interpolation-filters="sRGB">
+${print?'':drape+'\n'}${flat?'':`<filter id="fo-${u}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="720" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}"/>
 <feGaussianBlur stdDeviation="7"/>
 <feDiffuseLighting surfaceScale="40" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="225" elevation="45"/></feDiffuseLighting>
 <feComponentTransfer><feFuncR type="linear" slope="1.5" intercept="-.56"/><feFuncG type="linear" slope="1.5" intercept="-.56"/><feFuncB type="linear" slope="1.5" intercept="-.56"/></feComponentTransfer>
-</filter>
+</filter>`}
 </defs>
 ${print?`<g class="art" clip-path="url(#cl-${u})">
 ${art}
@@ -792,6 +813,126 @@ function buildPrint(){
   document.body.appendChild(box);
 }
 
+/* ───────────── downloads: each cloth's print file (flat, at actual size) and its mockup ───────────── */
+const CLOTHS={terrain:['01','Terrain'],spec:['02','Spec sheet'],cache:['03','Clear cache'],runtime:['04','Runtime'],inference:['05','Inference'],descent:['06','Descent']};
+const fileBase=k=>`cxc-w27-cloth-${CLOTHS[k][0]}-${CLOTHS[k][1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}`;
+const FAM={m:"'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace",g:"'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif"};
+const FONT_CSS=(document.querySelector('link[href*="fonts.googleapis.com/css2"]')||{}).href||'';
+const ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg>';
+let ready;const READY=new Promise(r=>ready=r);
+
+// four buttons under each cloth. The PDFs are files in downloads/, printed from this page one cloth at a time.
+function addDownloads(){
+  document.querySelectorAll('main section').forEach(sec=>{
+    const c=sec.querySelector('[data-cloth]'),info=sec.querySelector('.info'),k=c&&c.dataset.cloth;if(!info||!CLOTHS[k])return;
+    const n=CLOTHS[k][1],btn=(x,cls,lbl,fmt,tip)=>`<button type="button" class="exp${cls}" data-x="${x}" data-k="${k}" aria-label="Download ${n} ${lbl.toLowerCase()}, ${fmt}" title="${tip}"><span class="lbl"><b>${lbl}</b><small>${fmt}</small></span>${ICON}</button>`;
+    const box=document.createElement('div');box.className='dls';
+    box.innerHTML='<h3>download</h3>'+
+      btn('png',' pri','Artwork','PNG','Print file at actual size: 150 × 180 mm, 300 dpi')+
+      `<a class="exp" href="downloads/${fileBase(k)}-artwork.pdf" download aria-label="Download ${n} artwork, PDF" title="Print file at actual size: 150 × 180 mm, vector, fonts included"><span class="lbl"><b>Artwork</b><small>PDF</small></span>${ICON}</a>`+
+      btn('svg','','Artwork','SVG','Editable vector at actual size: 150 × 180 mm, set in Inter Tight and Atkinson Hyperlegible Mono')+
+      btn('mock','','Mockup','PNG','This cloth as it looks here, on a see-through background');
+    info.appendChild(box);
+  });
+}
+
+let tt=0;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const asDataURL=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob)});
+const fetchOK=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(`${u}: ${r.status}`);return r};
+const pngOf=cv=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('toBlob')),'image/png'));
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let x=n;for(let j=0;j<8;j++)x=x&1?0xEDB88320^(x>>>1):x>>>1;t[n]=x>>>0}return t})();
+const crc32=a=>{let x=~0;for(let i=0;i<a.length;i++)x=CRC[(x^a[i])&255]^(x>>>8);return(~x)>>>0};
+// a PNG says its own print size in a pHYs chunk, right after the header
+async function withDPI(blob,dpi){
+  const b=new Uint8Array(await blob.arrayBuffer());
+  if(String.fromCharCode(...b.subarray(12,16))!=='IHDR')return blob;
+  const ppm=Math.round(dpi/.0254),ch=new Uint8Array(21),dv=new DataView(ch.buffer);
+  dv.setUint32(0,9);ch.set([112,72,89,115],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);ch[16]=1;dv.setUint32(17,crc32(ch.subarray(4,17)));
+  const out=new Uint8Array(b.length+21);out.set(b.subarray(0,33));out.set(ch,33);out.set(b.subarray(33),54);
+  return new Blob([out],{type:'image/png'});
+}
+
+// the page's web fonts, inlined: a cloth drawn as an image cannot fetch anything, so it would lose its type
+let FONTS=null;
+function inlineFonts(){
+  return FONTS||(FONTS=(async()=>{
+    let css=await (await fetchOK(FONT_CSS)).text();
+    const urls=[...new Set(css.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g)||[])];
+    if(!urls.length)throw new Error('no web fonts found');
+    const got=await Promise.all(urls.map(async u=>[u,await asDataURL(await (await fetchOK(u)).blob())]));
+    for(const [u,d] of got)css=css.split(u).join(d);
+    return css;
+  })().catch(e=>{FONTS=null;throw e}));
+}
+// the painted layers live at blob: URLs, which mean nothing outside this tab
+const IMG={};
+const inlineImg=u=>IMG[u]||(IMG[u]=fetchOK(u).then(r=>r.blob()).then(asDataURL).catch(e=>{delete IMG[u];throw e}));
+
+// one cloth as an SVG file of its own: the shared symbols copied in, the type named outright (here it comes from
+// CSS classes) and the painted layers inlined. flat = the print file; otherwise the mockup, drape and all.
+async function cloth(k,{flat,w,h,embedFonts,xlink}){
+  const box=document.createElement('div');box.innerHTML=flat?clothSVG(k,false,true,true):clothSVG(k,false);
+  const svg=box.firstElementChild,defs=svg.querySelector('defs');
+  svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('font-family',FAM.g);
+  (flat?['cxc','chev']:['cxc','chev','microtex','vign']).forEach(id=>defs.appendChild(document.getElementById(id).cloneNode(true)));
+  svg.querySelectorAll('[font-family="var(--grot)"]').forEach(e=>e.setAttribute('font-family',FAM.g));
+  svg.querySelectorAll('.m').forEach(e=>e.setAttribute('font-family',FAM.m));
+  svg.querySelectorAll('.g').forEach(e=>{e.setAttribute('font-family',FAM.g);e.setAttribute('font-weight','800')});
+  svg.querySelectorAll('[style*="white-space:pre"]').forEach(e=>e.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve'));
+  for(const im of svg.querySelectorAll('image')){const u=im.getAttribute('href')||'';if(u.startsWith('blob:'))im.setAttribute('href',await inlineImg(u))}
+  const st=document.createElementNS('http://www.w3.org/2000/svg','style');
+  st.textContent=embedFonts?await inlineFonts():`@import url("${FONT_CSS}");`;
+  svg.insertBefore(st,svg.firstChild);
+  if(xlink){
+    svg.setAttributeNS('http://www.w3.org/2000/xmlns/','xmlns:xlink','http://www.w3.org/1999/xlink');
+    svg.querySelectorAll('[href]').forEach(e=>{e.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',e.getAttribute('href'));e.removeAttribute('href')});
+  }
+  return new XMLSerializer().serializeToString(svg);
+}
+// an SVG drawn into a canvas at the size asked for
+function raster(text,W,H){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'})),im=new Image();
+    im.onload=()=>{try{const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(im,0,0,W,H);res(cv)}catch(e){rej(e)}finally{URL.revokeObjectURL(url)}};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('could not draw the cloth'))};
+    im.src=url;
+  });
+}
+// the print file at actual size: 150 x 180 mm at 300 dpi
+async function artworkPNG(k){
+  const W=Math.round(150/25.4*300),H=Math.round(180/25.4*300);
+  return withDPI(await pngOf(await raster(await cloth(k,{flat:true,w:W,h:H,embedFonts:true}),W,H)),300);
+}
+// the same print file as vector, sized in millimetres
+async function artworkSVG(k){
+  return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n',await cloth(k,{flat:true,w:'150mm',h:'180mm',xlink:true})],{type:'image/svg+xml'});
+}
+// the cloth as it hangs on this page, on a see-through background, cropped to what is there
+async function mockupPNG(k){
+  const S=2.5,W=700*S,H=820*S,cv=await raster(await cloth(k,{flat:false,w:W,h:H,embedFonts:true}),W,H);
+  const a=cv.getContext('2d').getImageData(0,0,W,H).data;let l=W,t=H,r=-1,b=-1;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>3){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
+  if(r<l||b<t)return pngOf(cv);
+  const m=24;l=Math.max(0,l-m);t=Math.max(0,t-m);r=Math.min(W-1,r+m);b=Math.min(H-1,b+m);
+  const out=document.createElement('canvas');out.width=r-l+1;out.height=b-t+1;out.getContext('2d').drawImage(cv,-l,-t);
+  return pngOf(out);
+}
+document.querySelector('main').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-x]');if(!b||b.disabled)return;
+  b.disabled=true;toast('Rendering…');
+  try{
+    await READY;await new Promise(r=>setTimeout(r,30));
+    const k=b.dataset.k,x=b.dataset.x,base=fileBase(k);
+    if(x==='png')save(await artworkPNG(k),base+'-artwork.png');
+    else if(x==='svg')save(await artworkSVG(k),base+'-artwork.svg');
+    else save(await mockupPNG(k),base+'-mockup.png');
+    toast('Saved');
+  }catch(err){console.error(err);toast('Export failed')}
+  finally{b.disabled=false}
+});
+
 async function init(){
   DESIGNS.terrain.img=await toURL(paintTerrain());
   DESIGNS.inference.img=await toURL(paintInference());
@@ -802,6 +943,7 @@ async function init(){
   });
   buildPrint();
   document.body.classList.remove('loading');
+  ready();
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.stage').forEach(st=>{
@@ -815,6 +957,7 @@ async function init(){
   });
 }
 
+addDownloads();
 setTimeout(init,30);
 })();
 </script>
