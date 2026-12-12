@@ -337,10 +337,10 @@ const DESIGNS=[
    const tabO={wt:700,sz:2.5,ls:.06},tabN=Math.ceil((T(c,'goat 0.99',0,0,{...tabO,draw:false})+2)/P);
    const b0=5,g0=b0+tabN+1,gj=4,b1=g0+18;                     // detection box: cells b0..b1, rows 1..18; goat at (g0,gj)
    const word=pxWord('G.O.A.T.'),t0=b1+7,t1=t0+word[0].length;
-   const o1={wt:700,sz:2.75,ls:.05},o2={sz:2.5,ls:.05};
-   const cx=(t1+7)*P,cw=Math.max(T(c,'greatest_of_all_time',0,0,{...o1,draw:false}),T(c,'= True   # 14 ms',0,0,{...o2,draw:false}));
-   const lh=5.2,lw=559*lh/163,R=Math.ceil((cx+cw+lw+12)/4)*4,lx=Math.round((cx+cw+R+b0*P-lw)/2/P)*P,NI=Math.round(R/P);
-   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.code=cx;A.logo=lx;A.lw=lw;
+   // after G.O.A.T., a stretch of plain blue (gapX, gapW wide) before the logo
+   const gapX=(t1+7)*P,gapW=35.8;
+   const lh=5.2,lw=559*lh/163,R=Math.ceil((gapX+gapW+lw+12)/4)*4,lx=Math.round((gapX+gapW+R+b0*P-lw)/2/P)*P,NI=Math.round(R/P);
+   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.gap=gapX;A.logo=lx;A.lw=lw;
    // the heat map: a body lobe and a head lobe that burn through to white around the goat, stepped and
    // roughened per cell like an upsampled activation map. Everywhere else the model isn't looking: plain blue.
    const hx=(g0+7.5)*P,hy=(gj+7.5)*P,kx=(g0+12.5)*P,ky=(gj+3)*P,rnd=rng(8191),per=d=>((d%R)+R*1.5)%R-R/2;
@@ -363,11 +363,10 @@ const DESIGNS=[
    T(c,'1',(lgI+3)*P,lgJ*P+lgH,lgO);T(c,'0',(lgI+3)*P,(lgJ+6)*P,lgO);
    // G.O.A.T. in pixel letters, with a navy shadow one cell down and right
    pix(word,t0+1,5,nv);pix(word,t0,4,wh);
-   T(c,'greatest_of_all_time',cx,W/2-.75,{...o1,fill:wh});T(c,'= True   # 14 ms',cx,W/2+2.95,{...o2,fill:warm(.55)});
    logo(c,lx,W/2-lh/2,lh,wh);
    return R;
  },
- bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.code-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.code})},
+ bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.gap-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.gap})},
 
 {key:'terrain',no:'04',name:'Uncharted',w:16,base:'#1B66FF',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a blue satin bow printed as a survey map of uncharted ground: white contour lines on brand blue, the summits rising as darker blue and navy islands, summit heights 0206 to 0208, and a tiny white pixel goat on the highest peak.',
