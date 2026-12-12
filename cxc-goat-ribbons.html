@@ -308,6 +308,15 @@ const SHEEPPX=[
 '..#.#...#.#.....',
 '..#.#...#.#.....'];
 
+/* pixel letters for Goat 0.99: 11 cells tall, strokes two cells wide */
+const PXFONT={
+G:['.######.','########','##......','##......','##..####','##..####','##....##','##....##','##....##','########','.######.'],
+O:['.######.','########','##....##','##....##','##....##','##....##','##....##','##....##','##....##','########','.######.'],
+A:['.######.','########','##....##','##....##','##....##','########','########','##....##','##....##','##....##','##....##'],
+T:['########','########','...##...','...##...','...##...','...##...','...##...','...##...','...##...','...##...','...##...'],
+'.':['..','..','..','..','..','..','..','..','..','##','##']};
+const pxWord=s=>{const g=[...s].map(ch=>PXFONT[ch]);return g[0].map((_,j)=>g.map(r=>r[j]).join('.'))};
+
 /* marching squares */
 function marching(f,GW,GH,L,seg){
   for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){
@@ -371,35 +380,54 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.logo-2.5,loopR:A.best-1.5,tailL:A.place-2,tailR:A.chev-3,knot:A.badge+7.6-10.8,band:A.best+30})},
 
-{key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#141414',material:'satin',face:'single',cut:'angle',sheen:1.15,seed:8,
- alt:'Goat plush wearing a black satin bow printed like an object-detection box labelled goat 0.99, with a dashed sheep 0.01 box.',
+{key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
+ alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and a faint sheep 0.01 in a dashed box.',
  paint(c,A){
-   const W=16,cy=W/2,wh=C.smoke,bl=C.blue,by=1.1,bh=W-2.2;let x=3.4;
-   const bx=x;
-   const tw=T(c,'goat 0.99',0,0,{wt:700,sz:3,ls:.1,draw:false})+2.6;
-   c.fillStyle=bl;c.fillRect(bx,by,tw,4.9);
-   T(c,'goat 0.99',bx+1.3,by+3.55,{wt:700,sz:3,ls:.1,fill:wh});
-   T(c,'id 0001',bx+1.3,by+8.9,{sz:2.35,ls:.12,fill:wh});
-   T(c,'cls 00',bx+1.3,by+12.05,{sz:2.35,ls:.12,fill:wh});
-   A.goat=bx+tw+3.2;const gw=sprite(c,GOATPX,A.goat,cy-5.1,.8,wh);
-   let gx=A.goat+gw+3.6;A.big=gx;
-   gx+=T(c,'G.O.A.T.',gx,cy+capH(GROT,800,9.8)/2,{f:GROT,wt:800,sz:9.8,ls:-.1,fill:wh})+3.8;
-   const bw=gx-bx;
-   c.strokeStyle=bl;c.lineWidth=.3;c.strokeRect(bx+.15,by+.15,bw-.3,bh-.3);
-   corners(c,bx,by,bw,bh,3.4,.75,wh);
-   c.strokeStyle=wh;c.lineWidth=.3;c.beginPath();const mx=A.goat+gw/2;c.moveTo(mx,by+.8);c.lineTo(mx,by+2.2);c.moveTo(mx,by+bh-.8);c.lineTo(mx,by+bh-2.2);c.stroke();
-   x=gx+5.5;A.code=x;
-   const l1=T(c,'greatest_of_all_time',x,cy-.75,{wt:700,sz:2.75,ls:.05,fill:bl}),l2=T(c,'= True   # 14 ms',x,cy+2.95,{sz:2.5,ls:.05,fill:wh});
-   x+=Math.max(l1,l2)+5.5;
-   A.sheep=x;const sx=x,stw=T(c,'sheep 0.01',0,0,{wt:700,sz:2.5,draw:false})+2.2,sw=Math.max(stw,10)+1.6;
-   c.strokeStyle=wh;c.lineWidth=.3;c.setLineDash([.9,.7]);c.strokeRect(sx+.15,by+.15,sw-.3,bh-.3);c.setLineDash([]);
-   c.strokeStyle=bl;c.lineWidth=.3;c.strokeRect(sx+.15,by+.15,stw,4.3);
-   T(c,'sheep 0.01',sx+1.25,by+3.25,{wt:700,sz:2.5,fill:bl});
-   sprite(c,SHEEPPX,sx+(sw-8.8)/2,by+5.6,.55,wh);
-   x+=sw+6;A.logo=x;x+=logo(c,x,cy-2.75,5.5,bl)+6;
-   return x;
+   // the ribbon is the model's view of the goat, all on one 0.8 mm grid: blue where it looks away,
+   // warming to white where it found the goat
+   const W=16,P=.8,NJ=20,wh=C.smoke,nv=C.navy,bd=C.blueD,bl=C.blue,warm=t=>mix(bl,wh,t);
+   const box=(i,j,ni,nj,col)=>{c.fillStyle=col;c.fillRect(i*P,j*P,ni*P+.03,nj*P+.03)};
+   const pix=(rows,i0,j0,col)=>{c.fillStyle=col;rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')c.fillRect((i0+i)*P,(j0+j)*P,P+.03,P+.03)})};
+   // layout first, in cells, so the repeat comes out a whole number of them and the grid runs on unbroken
+   const tabO={wt:700,sz:2.5,ls:.06},tabN=Math.ceil((T(c,'goat 0.99',0,0,{...tabO,draw:false})+2)/P);
+   const b0=5,g0=b0+tabN+1,gj=4,b1=g0+18;                     // detection box: cells b0..b1, rows 1..18; goat at (g0,gj)
+   const word=pxWord('G.O.A.T.'),t0=b1+7,t1=t0+word[0].length;
+   const o1={wt:700,sz:2.75,ls:.05},o2={sz:2.5,ls:.05};
+   const cx=(t1+7)*P,cw=Math.max(T(c,'greatest_of_all_time',0,0,{...o1,draw:false}),T(c,'= True   # 14 ms',0,0,{...o2,draw:false}));
+   const sO={wt:700,sz:2.3,ls:.05},s0=Math.ceil((cx+cw+5)/P),stN=Math.ceil((T(c,'sheep 0.01',0,0,{...sO,draw:false})+2)/P),sN=Math.max(stN,16)+2;
+   const lh=5.2,lx=(s0+sN+7)*P,R=Math.ceil((lx+559*lh/163+6)/4)*4,NI=Math.round(R/P);
+   A.box=b0*P;A.goat=g0*P;A.big=t0*P;A.code=cx;A.sheep=s0*P;A.logo=lx;
+   // the heat map: a body lobe and a head lobe that burn through to white around the goat, stepped and
+   // roughened per cell like an upsampled activation map. Everywhere else the model isn't looking: plain blue.
+   const hx=(g0+7.5)*P,hy=(gj+7.5)*P,kx=(g0+12.5)*P,ky=(gj+3)*P,rnd=rng(8191),per=d=>((d%R)+R*1.5)%R-R/2;
+   const ramp=[warm(.12),warm(.26),warm(.44),warm(.64),warm(.84),wh],cut=[.29,.4,.52,.66,.8,.95];
+   for(let j=0;j<NJ;j++)for(let i=0;i<NI;i++){
+     const x=(i+.5)*P,y=(j+.5)*P,a=per(x-hx),b=y-hy,e=per(x-kx),f=y-ky;
+     const v=1.12*Math.exp(-a*a/(2*8.6*8.6)-b*b/(2*7.4*7.4))+.5*Math.exp(-(e*e+f*f)/(2*4*4))+(rnd()-.5)*.09;
+     let k=-1;for(let q=0;q<cut.length;q++)if(v>cut[q])k=q;
+     if(k>=0)box(i,j,1,1,ramp[k]);
+   }
+   // the box it drew, its label, and the goat it found
+   c.strokeStyle=wh;c.lineWidth=.3;c.strokeRect(b0*P+.15,P+.15,(b1-b0)*P-.3,18*P-.3);
+   corners(c,b0*P,P,(b1-b0)*P,18*P,3.2,.8,wh);
+   box(b0,1,tabN,4,wh);T(c,'goat 0.99',b0*P+1,P+1.6+capH(MONO,700,2.5)/2,{...tabO,fill:nv});
+   pix(GOATPX,g0,gj,nv);
+   // the heat scale, bottom left in the box: the six steps of the glow, 1 at the top
+   const lgI=b0+2,lgJ=8;ramp.forEach((col,q)=>box(lgI,lgJ+5-q,2,1,col));
+   c.strokeStyle=wh;c.lineWidth=.2;c.strokeRect(lgI*P-.1,lgJ*P-.1,2*P+.2,6*P+.2);
+   const lgO={sz:2,ls:.05,fill:wh},lgH=capH(MONO,400,2);
+   T(c,'1',(lgI+3)*P,lgJ*P+lgH,lgO);T(c,'0',(lgI+3)*P,(lgJ+6)*P,lgO);
+   // G.O.A.T. in pixel letters, with a navy shadow one cell down and right
+   pix(word,t0+1,5,nv);pix(word,t0,4,wh);
+   T(c,'greatest_of_all_time',cx,W/2-.75,{...o1,fill:wh});T(c,'= True   # 14 ms',cx,W/2+2.95,{...o2,fill:warm(.55)});
+   // the sheep it barely noticed
+   c.strokeStyle=wh;c.lineWidth=.3;c.setLineDash([.9,.7]);c.strokeRect(s0*P+.15,P+.15,sN*P-.3,18*P-.3);c.setLineDash([]);
+   c.strokeRect(s0*P+.15,P+.15,stN*P,4*P-.3);T(c,'sheep 0.01',s0*P+1,P+1.6+capH(MONO,700,2.3)/2,{...sO,fill:wh});
+   c.globalAlpha=.55;pix(SHEEPPX,s0+Math.round((sN-16)/2),8,nv);c.globalAlpha=1;
+   logo(c,lx,W/2-lh/2,lh,wh);
+   return R;
  },
- bow:A=>({loopL:A.goat-14,loopR:A.big-1,tailL:A.code-1.5,tailR:A.sheep-1,knot:A.logo-1,band:A.code})},
+ bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.code-1.5,tailR:A.sheep-1,knot:A.logo-1,band:A.code})},
 
 {key:'terrain',no:'04',name:'Uncharted',w:16,base:'#141414',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a black satin bow printed with blue and white topographic contours, summit heights 0206 to 0208, and a tiny pixel goat on the top peak.',
