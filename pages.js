@@ -59,9 +59,10 @@ window.CXC_PAGES = [
     title: 'Stickers',
     designs: [
       { name: 'Admit One', href: '#ticket', img: 'assets/index/sticker-ticket.webp' },
-      { name: 'Summit',    href: '#summit', img: 'assets/index/sticker-summit.webp' },
-      { name: 'LGTM',      href: '#lgtm',   img: 'assets/index/sticker-lgtm.webp' },
       { name: '0.51',      href: '#detect', img: 'assets/index/sticker-detect.webp' },
+      { name: 'Summit',    href: '#summit', img: 'assets/index/sticker-summit.webp' },
+      { name: 'On Brand',  href: '#brand',  img: 'assets/index/sticker-brand.webp' },
+      { name: 'LGTM',      href: '#lgtm',   img: 'assets/index/sticker-lgtm.webp' },
       { name: 'Strata',    href: '#strata', img: 'assets/index/sticker-strata.webp' }
     ]
   }
