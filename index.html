@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC W27 Merch · Jason Li">
 <meta property="og:description" content="Merch for CXC W27 by Jason Li: microfiber cloths, goat ribbons, photobooth strips and stickers.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=6">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=14">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The CXC W27 merch page: microfiber cloths, goat ribbons, photobooth strips and stickers.">
@@ -30,7 +30,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 <style>
 /* VOICE   nerdy, playful, print-shop precise
    IDEA    one press sheet and no scrolling: the logo with its goat, the designer's name, and a button for every page,
-           each holding a fan of that page's designs. Point at a card to open that design
+           each holding a fan of that page's designs. Point at a card to open that design.
+           Over the name, a small button to these pages on GitHub
    DATA    the buttons come from pages.js, so a page added there gets its button here on its own
    COLOUR  smoke, grey grid, cxc blue #1B66FF, black
    TYPE    Inter Tight 800, Atkinson Hyperlegible Mono for the small labels */
@@ -70,13 +71,23 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .sheet{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);row-gap:calc(var(--p) * .75);min-height:0;padding:var(--p);
   background:var(--smoke);box-shadow:0 1px 1px rgba(16,16,16,.08),0 44px 70px -50px rgba(16,16,16,.55)}
 
-/* ── the masthead: logo, goat, stamp, name ── */
+/* ── the masthead: logo, goat, stamp, GitHub button, name ── */
 .mast{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--p);padding-top:calc(var(--lh) * .36)}
 .logo{display:block;flex:none;width:calc(var(--lh) * 3.4294);height:var(--lh);overflow:visible;fill:var(--dark)}
 .side{flex:none;align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:calc(var(--lh) * -.36)}
 .stamp{display:block;width:calc(var(--lh) * .62);height:auto;aspect-ratio:1;color:var(--blue);transform:rotate(-12deg);mix-blend-mode:multiply;pointer-events:none}
 .stamp text{fill:currentColor;font:800 50px var(--grot);letter-spacing:-.04em}
 .by{font:800 clamp(16px,calc(var(--lh) * .17),40px)/.86 var(--grot);letter-spacing:-.035em;white-space:nowrap}
+/* a small button to these pages on GitHub, set like the names in the merch pages' top bar. It sits on the name;
+   its ::after reaches a little past it, so a fingertip finds it */
+.gh{position:relative;margin-top:auto;display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 8px 0 7px;
+  box-shadow:inset 0 0 0 1px var(--black);color:var(--black);text-decoration:none;white-space:nowrap;
+  font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.gh svg{display:block;flex:none;width:14px;height:14px;fill:currentColor}
+.gh::after{content:"";position:absolute;inset:-9px -8px}
+.gh:active{background:var(--black);color:var(--smoke)}
+.gh:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (hover:hover){.gh:hover{background:var(--black);color:var(--smoke)}}
 /* the goat on the first C: point at it and the detector finds it */
 .goat{cursor:default}
 .gp{fill:var(--black);transform-box:fill-box;transform-origin:50% 100%}
@@ -151,18 +162,21 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
 .pre .stamp{opacity:0;transform:rotate(-12deg) scale(1.7)}
 .by{transition:transform .7s var(--ease) .5s,opacity .5s ease .5s}
 .pre .by{opacity:0;transform:translateY(10px)}
+.gh{transition:transform .7s var(--ease) .5s,opacity .5s ease .5s,background .15s,color .15s}
+.pre .gh{opacity:0;transform:translateY(10px)}
 .pn{transition:transform .8s var(--ease) calc(.3s + var(--i,0) * .08s),opacity .5s ease calc(.3s + var(--i,0) * .08s)}
 .pre .pn{opacity:0;transform:translateY(26px)}
 .deal .fc{opacity:0;transform:translateX(-50%) translateY(30%) rotate(0deg)}
 .dealing .fc{transition:transform .9s var(--ease) calc(var(--d0,0ms) + var(--j,0) * 55ms),opacity .35s ease calc(var(--d0,0ms) + var(--j,0) * 55ms)}
 
-/* phones: the logo across the sheet, the stamp on its corner, the name under it */
+/* phones: the logo across the sheet, the stamp on its corner, the name under it, the GitHub button on the name's line at the other end */
 @media (max-width:640px){
   :root{--lh:min(calc((100vw - 2 * var(--m) - 2 * var(--p)) / 3.43),17vh)}
   @supports (height:1dvh){:root{--lh:min(calc((100vw - 2 * var(--m) - 2 * var(--p)) / 3.43),17dvh)}}
   .mast{display:grid;justify-content:stretch;padding-top:calc(var(--lh) * .46)}
   .side{display:contents}
   .stamp{position:absolute;top:calc(var(--p) * -.55);right:calc(var(--p) * -.3);width:calc(var(--lh) * .6)}
+  .gh{position:absolute;left:0;bottom:1px;margin:0}      /* it stands on the name's baseline and takes no room of its own */
   .by{justify-self:end;margin-top:calc(var(--lh) * .12);font-size:clamp(15px,calc(var(--lh) * .2),22px)}
 }
 /* too short to hold everything: let it scroll rather than crush it */
@@ -171,7 +185,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
   .stage{height:340px}
 }
 @media (prefers-reduced-motion:reduce){
-  .fc,.fc b,.pn::before,.pn::after,.pn-d,.det{transition:none}
+  .fc,.fc b,.pn::before,.pn::after,.pn-d,.det,.gh{transition:none}
   .goat.hop .gp,.spot .det .dc,.pn:hover::after{animation:none}
 }
 </style>
@@ -219,6 +233,7 @@ svg.defs{position:absolute;width:0;height:0;overflow:hidden}
             <use href="#cxc" x="62" y="62" width="76" height="22.2" fill="currentColor"/>
             <text x="100" y="138" text-anchor="middle">W27</text>
           </svg>
+          <a class="gh" href="https://github.com/zuxu4n/CXC-MERCH-PORTFOLIO" aria-label="These pages on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg>GitHub</a>
           <p class="by">Jason Li</p>
         </div>
       </header>
