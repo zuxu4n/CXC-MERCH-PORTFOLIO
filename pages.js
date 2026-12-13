@@ -60,7 +60,7 @@ window.CXC_PAGES = [
     designs: [
       { name: 'Admit One', href: '#ticket', img: 'assets/index/sticker-ticket.webp' },
       { name: '0.51',      href: '#detect', img: 'assets/index/sticker-detect.webp' },
-      { name: 'Summit',    href: '#summit', img: 'assets/index/sticker-summit.webp' },
+      { name: 'I Demoed',  href: '#demoed', img: 'assets/index/sticker-demoed.webp' },
       { name: 'On Brand',  href: '#brand',  img: 'assets/index/sticker-brand.webp' },
       { name: 'Tagged',    href: '#tagged', img: 'assets/index/sticker-tagged.webp' },
       { name: 'Strata',    href: '#strata', img: 'assets/index/sticker-strata.webp' }
