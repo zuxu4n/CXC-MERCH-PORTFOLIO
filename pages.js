@@ -62,7 +62,7 @@ window.CXC_PAGES = [
       { name: '0.51',      href: '#detect', img: 'assets/index/sticker-detect.webp' },
       { name: 'Summit',    href: '#summit', img: 'assets/index/sticker-summit.webp' },
       { name: 'On Brand',  href: '#brand',  img: 'assets/index/sticker-brand.webp' },
-      { name: 'LGTM',      href: '#lgtm',   img: 'assets/index/sticker-lgtm.webp' },
+      { name: 'Tagged',    href: '#tagged', img: 'assets/index/sticker-tagged.webp' },
       { name: 'Strata',    href: '#strata', img: 'assets/index/sticker-strata.webp' }
     ]
   }
