@@ -59,8 +59,8 @@ window.CXC_PAGES = [
     title: 'Stickers',
     designs: [
       { name: 'Strata', href: '#strata', img: 'assets/index/sticker-strata.webp' },
-      { name: 'LGTM',   href: '#lgtm',   img: 'assets/index/sticker-lgtm.webp' },
       { name: 'Summit', href: '#summit', img: 'assets/index/sticker-summit.webp' },
+      { name: 'LGTM',   href: '#lgtm',   img: 'assets/index/sticker-lgtm.webp' },
       { name: '0.51',   href: '#detect', img: 'assets/index/sticker-detect.webp' }
     ]
   }
