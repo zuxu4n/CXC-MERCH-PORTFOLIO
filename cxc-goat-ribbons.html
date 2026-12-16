@@ -44,108 +44,77 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ── the shop: the ribbon's name, the goat wearing it, the rolls on the shelf, and the counter. One screen on a computer ── */
-.shop{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.8fr) minmax(150px,.5fr);grid-template-rows:minmax(0,1fr) auto;
-  grid-template-areas:"info stage rack" "counter counter counter";column-gap:clamp(16px,2.4vw,44px);padding-bottom:clamp(10px,1.8vh,20px);
+/* ── on the left the ribbon's name, its files and the four to pick from; the goat wearing it; the ribbon laid flat
+   along the bottom. One screen on a computer ── */
+.shop{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,2fr);grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"info stage" "strip strip";column-gap:clamp(16px,2.4vw,44px);padding-bottom:clamp(16px,3vh,32px);
   overflow-x:clip;transition:opacity .5s}
 .loading .shop{opacity:0}
 @media (min-width:621px) and (min-height:521px),(min-width:1001px){
   body{height:100vh;height:100svh;display:flex;flex-direction:column}
-  .shop{flex:1 1 auto;min-height:540px}
+  .shop{flex:1 1 auto;min-height:500px}
 }
 
-/* name, goat options, downloads */
+/* name, goat options, downloads, and the four ribbons */
 .info{grid-area:info;display:flex;flex-direction:column;min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
 .name{font:800 clamp(28px,min(2.9vw,5.6vh),56px)/.92 var(--grot);letter-spacing:-.045em;text-transform:uppercase}
-.name .w{display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;padding:0 .07em;margin:0 -.07em}
-.name .w>span{display:inline-block}
-.opts{margin-top:clamp(12px,2vh,20px);display:flex;flex-wrap:wrap;gap:6px 12px}
+.name .w{display:inline-block;white-space:nowrap}
+.opts{margin-top:clamp(14px,2.2vh,22px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
 .opts[hidden]{display:none}
-.seg{display:flex;gap:6px}
-.vb{--ib:var(--smoke);display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);cursor:pointer;
-  transition:background .15s,border-color .15s,color .15s}
-.vb:hover{border-color:var(--black)}
-.vb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.vb[aria-pressed="true"]{--ib:var(--blue);background:var(--blue);border-color:var(--blue);color:var(--smoke)}
-.vb svg{display:block;width:21px;height:21px;overflow:visible}
-.vb i{display:block;width:16px;height:16px;border:1px solid rgba(16,16,16,.22)}
-.vb[aria-pressed="true"] i{border-color:var(--smoke);box-shadow:0 0 0 2px var(--blue),0 0 0 3px var(--smoke)}
-.dls{margin-top:clamp(14px,2.4vh,24px);display:flex;flex-wrap:wrap;gap:6px}
-.exp{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 13px 0 15px;border:0;background:var(--black);color:var(--smoke);
-  font:400 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;
-  transition:background .15s,color .15s,opacity .15s}
+.seg{display:flex;align-items:center;gap:2px}
+.vb{--ib:var(--grey);display:grid;place-items:center;width:30px;height:30px;border:0;background:none;color:var(--mid);cursor:pointer;transition:color .15s}
+.vb:hover,.vb[aria-pressed="true"]{color:var(--black)}
+.vb:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.vb svg{display:block;width:22px;height:22px;overflow:visible}
+.vb i{display:block;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(16,16,16,.22)}
+.vb[aria-pressed="true"] i{box-shadow:inset 0 0 0 1px rgba(16,16,16,.22),0 0 0 2.5px var(--grey),0 0 0 4px var(--black)}
+.dls{margin-top:clamp(16px,2.6vh,26px);display:flex;flex-wrap:wrap;gap:6px}
+.exp{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 12px 0 13px;border:0;background:transparent;color:var(--black);
+  box-shadow:inset 0 0 0 1px var(--black);font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;
+  white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
 .exp .lbl{display:inline-flex;align-items:baseline;gap:7px}
 .exp b{font-weight:400}
-.exp small{font-size:inherit;opacity:.6}
-.exp svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
-.exp:hover{background:var(--blue)}
-.exp.pri{background:var(--blue)}
-.exp.pri:hover{background:var(--black)}
-.exp.ghost{background:transparent;color:var(--black);box-shadow:inset 0 0 0 1px var(--black)}
-.exp.ghost:hover{background:var(--black);color:var(--smoke)}
+.exp svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.exp:hover{background:var(--black);color:var(--smoke)}
 .exp[disabled]{opacity:.55;cursor:progress}
+.list{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:flex-start}
+.pick{display:flex;align-items:baseline;gap:12px;padding:5px 0;border:0;background:none;color:var(--mid);cursor:pointer;text-align:left;transition:color .15s}
+.pick b{font:700 11px/1 var(--mono);letter-spacing:.1em}
+.pick span{font:800 clamp(17px,1.5vw,21px)/1.1 var(--grot);letter-spacing:-.025em}
+.pick:hover,.pick[aria-checked="true"]{color:var(--black)}
+.pick[aria-checked="true"]{cursor:default}
+.pick[aria-checked="true"] b{color:var(--blue)}
 
-/* the goat, in a spotlight */
+/* the goat, wearing it, in a soft light that hides the edge of the photo */
 .stage{grid-area:stage;position:relative;min-height:0;margin:0;container-type:size}
 .spot{position:absolute;left:50%;top:50%;width:min(104cqw,98cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 42%,rgba(255,255,255,0))}
-.floor{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(16,16,16,.34),rgba(16,16,16,.12) 55%,rgba(16,16,16,0))}
+.floor{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(16,16,16,.3),rgba(16,16,16,.1) 55%,rgba(16,16,16,0))}
 .stage canvas.goat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
 .stage canvas.goat.off{opacity:0}
-.loupe{position:absolute;left:0;top:0;z-index:3;border-radius:50%;overflow:hidden;background:var(--photo);border:1.5px solid var(--black);
-  box-shadow:0 18px 40px -12px rgba(16,16,16,.4);pointer-events:none;opacity:0;transition:opacity .15s}
-.loupe.on{opacity:1}
-.loupe canvas{display:block;width:100%;height:100%}
-.stage.zoom{cursor:none}
 
-/* the shelf: a roll of every ribbon. The one out on the counter leaves its ring behind */
-.rack{grid-area:rack;display:grid;grid-template-rows:repeat(4,minmax(0,clamp(72px,12.5vh,112px)));align-content:center;row-gap:clamp(6px,1.6vh,14px);min-height:0;padding:clamp(10px,3.4vh,44px) 0 clamp(4px,1vh,12px)}
-.roll{position:relative;display:block;width:100%;min-height:0;border:0;background:none;cursor:pointer;text-align:left}
-.roll canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.tag{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:7px;max-width:100%;height:16px;overflow:hidden;
-  color:var(--mid);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
-.tag b{font-weight:700;color:var(--black);transition:color .2s}
-.roll:hover canvas{transform:translateY(-5px)}
-.roll:hover .tag{color:var(--black)}
-.roll[aria-checked="true"]{cursor:default}
-.roll[aria-checked="true"] canvas{transform:none}
-.roll[aria-checked="true"] .tag,.roll[aria-checked="true"] .tag b{color:var(--blue)}
-.roll:focus-visible{outline-offset:5px}
-
-/* the counter: the ribbon pulled off its roll (its sizes are in the tooltip) */
-.counter{grid-area:counter;position:relative;height:clamp(96px,12vh,116px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
-.counter canvas{display:block}
+/* the ribbon laid flat, every one at the same scale, so the 16 mm ones are narrower (its sizes are in the tooltip) */
+.strip{grid-area:strip;position:relative;overflow:hidden}
+.strip canvas{display:block}
 
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
   font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* ── tablet: the name and downloads across the top, the goat and the shelf side by side ── */
-@media (max-width:1000px) and (min-width:621px) and (min-height:521px){
-  .shop{grid-template-columns:minmax(0,1fr) minmax(130px,170px);grid-template-rows:auto minmax(0,1fr) auto;
-    grid-template-areas:"info info" "stage rack" "counter counter"}
-  .info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name dls" "opts dls";column-gap:24px;align-items:end;padding:10px 0 4px}
-  .name{grid-area:name;font-size:clamp(26px,4.2vw,40px)}
-  .opts{grid-area:opts;margin-top:12px}
-  .dls{grid-area:dls;margin-top:0;justify-content:flex-end;max-width:330px}
-  .rack{padding-top:16px}
-}
-/* ── phone, and a phone on its side: one column, the shelf as a row ── */
+/* ── phone, and a phone on its side: one column ── */
 @media (max-width:620px),(max-width:1000px) and (max-height:520px){
-  .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "dls" "stage" "rack" "opts" "counter";padding-bottom:28px}
+  .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "stage" "list" "opts" "dls" "strip";padding-bottom:28px}
   .info{display:contents}
   .name{grid-area:name;padding-top:14px;font-size:clamp(28px,8.5vw,38px)}
-  .dls{grid-area:dls;margin-top:12px}
   .stage{height:min(92vw,56svh)}
   .spot{width:min(100cqw,104cqh)}
-  .rack{grid-template-rows:minmax(0,1fr);grid-template-columns:repeat(4,minmax(0,1fr));column-gap:8px;height:96px;padding:4px 0 0}
-  .tag{right:auto;left:0}
-  .tag .tn{display:none}
-  .opts{grid-area:opts;margin-top:16px}
-  .counter{height:118px;margin-top:14px}
+  .list{grid-area:list;margin-top:0;padding-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .opts{grid-area:opts;margin-top:14px}
+  .dls{grid-area:dls;margin-top:16px}
+  .strip{margin-top:24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .shop,.roll canvas,.stage canvas.goat,.toast,.loupe{transition:none}
+  .shop,.stage canvas.goat,.toast{transition:none}
 }
 
 /* ── print: one ribbon per landscape Letter page, actual size (Ctrl+P, and how the PDF is made) ── */
@@ -186,20 +155,19 @@ button{font:inherit;color:inherit}
     <div class="opts" id="opts" hidden></div>
     <div class="dls" id="dls">
       <h3 class="vh">Download<span id="dl-which"></span></h3>
-      <button type="button" class="exp pri" data-x="art" aria-label="Download artwork, PNG" title="One repeat of this ribbon's print at actual size, 600 dpi, for the printer"><span class="lbl"><b>Artwork</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
+      <button type="button" class="exp" data-x="art" aria-label="Download artwork, PNG" title="One repeat of this ribbon's print at actual size, 600 dpi, for the printer"><span class="lbl"><b>Artwork</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
       <button type="button" class="exp" data-x="mock" aria-label="Download mockup, PNG" title="The goat wearing this bow, on a see-through background"><span class="lbl"><b>Mockup</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></button>
-      <a class="exp ghost wide" href="cxc-goat-ribbons.pdf" download aria-label="Download all ribbons, PDF" title="All four ribbons at actual size, one per Letter page"><span class="lbl"><b>PDF</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
+      <a class="exp" href="cxc-goat-ribbons.pdf" download aria-label="Download all ribbons, PDF" title="All four ribbons at actual size, one per Letter page"><span class="lbl"><b>PDF</b></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
     </div>
+    <div class="list" id="list" role="radiogroup" aria-label="Ribbon"></div>
   </section>
   <figure class="stage" id="stage" role="img" aria-label="Goat plush wearing a ribbon bow.">
     <div class="spot" aria-hidden="true"></div>
     <div class="floor" id="floor" aria-hidden="true"></div>
     <canvas class="goat" aria-hidden="true"></canvas>
     <canvas class="goat off" aria-hidden="true"></canvas>
-    <div class="loupe" id="loupe" aria-hidden="true"><canvas></canvas></div>
   </figure>
-  <div class="rack" id="rack" role="radiogroup" aria-label="Ribbon"></div>
-  <div class="counter" id="counterbox"><canvas id="counter" role="img" aria-label="The ribbon pulled off its roll."></canvas></div>
+  <div class="strip" id="stripbox"><canvas id="strip" role="img" aria-label="The ribbon laid flat."></canvas></div>
 </main>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
@@ -596,15 +564,13 @@ function renderScene(cv,d,view){
   return{map};
 }
 const srcOf=p=>{const cs=Math.cos(GEO.th),sn=Math.sin(GEO.th),lx=p[0]*GEO.S,ly=p[1]*GEO.S;return[GEO.K[0]+lx*cs-ly*sn,GEO.K[1]+lx*sn+ly*cs]};
-/* ───────────── page: the ribbon counter ───────────── */
+/* ───────────── page ───────────── */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const slug=d=>d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const byKey=k=>DESIGNS.find(d=>d.key===k);
-const RM=matchMedia('(prefers-reduced-motion: reduce)'),PHONE=matchMedia('(max-width:620px),(max-width:1000px) and (max-height:520px)'),FINE=matchMedia('(hover:hover) and (pointer:fine)');
-const easeOut=t=>1-Math.pow(1-t,3),easeIn=t=>t*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),PHONE=matchMedia('(max-width:620px),(max-width:1000px) and (max-height:520px)');
 const sameV=(a,b)=>(!a&&!b)||(!!a&&!!b&&a.icon===b.icon&&a.col===b.col);
-const shadeOf=d=>d.shade??1;
 
 // the goat cutout's box and where its feet are (src px), measured once it loads
 const GB={x0:61,y0:24,x1:397,y1:523,fx0:150,fx1:310};
@@ -619,72 +585,7 @@ function measureGoat(){
   }catch(e){}
 }
 
-/* ── a roll of ribbon standing on end, seen from a little above: the print wraps round its side, the top shows the wound edge ── */
-function facePath(c,cx,cy,rx,ry,h){
-  c.beginPath();c.moveTo(cx+rx,cy);c.ellipse(cx,cy,rx,ry,0,0,Math.PI,false);c.lineTo(cx-rx,cy+h);c.ellipse(cx,cy+h,rx,ry,0,Math.PI,0,true);c.closePath();
-}
-function drawRoll(c,d,o){
-  const{cx,cy,rx,ry,h,k,dpr}=o,u0=o.u0||0,tex=d.tex,TW=tex.width,TH=tex.height,R=d.R,Rmm=rx/k,sh=shadeOf(d);
-  // shadow on the surface it stands on
-  c.save();c.translate(cx,cy+h+ry*.12);c.scale(1,ry/rx);
-  const gs=c.createRadialGradient(0,0,rx*.55,0,0,rx*1.22);gs.addColorStop(0,'rgba(16,16,16,.38)');gs.addColorStop(.55,'rgba(16,16,16,.14)');gs.addColorStop(1,'rgba(16,16,16,0)');
-  c.fillStyle=gs;c.fillRect(-rx*1.3,-rx*1.3,rx*2.6,rx*2.6);c.restore();
-  // side: one device-pixel column at a time, each from where that part of the ribbon sits along the print
-  c.save();c.setTransform(1,0,0,1,0,0);
-  const X0=Math.floor((cx-rx)*dpr),X1=Math.ceil((cx+rx)*dpr);
-  for(let X=X0;X<X1;X++){
-    const s=((X+.5)/dpr-cx)/rx;if(s<=-1||s>=1)continue;
-    const th=Math.asin(s),ct=Math.sqrt(1-s*s);
-    let u=u0+th*Rmm;if(o.out&&th>0)u-=2*Math.PI*Rmm;   // right of the front, the layer under the one pulled off
-    const sx=(((u%R)+R)%R)*TPPM;let sw=Math.min(TW*.25,Math.max(1,TPPM*Rmm/(dpr*rx*ct)));
-    if(sx+sw>TW)sw=Math.max(1,TW-sx);
-    c.drawImage(tex,Math.min(sx,TW-1),0,sw,TH,X,(cy+ry*ct)*dpr,1,h*dpr);
-  }
-  c.restore();
-  // round shading, and the satin catching the light
-  c.save();facePath(c,cx,cy,rx,ry,h);c.clip();
-  const dk=v=>{const g=Math.round(255-(255-v)*sh);return`rgb(${g},${g},${g})`};
-  const g=c.createLinearGradient(cx-rx,0,cx+rx,0);
-  g.addColorStop(0,dk(60));g.addColorStop(.1,dk(140));g.addColorStop(.28,dk(222));g.addColorStop(.42,'#fff');g.addColorStop(.6,dk(236));g.addColorStop(.84,dk(150));g.addColorStop(1,dk(80));
-  c.globalCompositeOperation='multiply';c.fillStyle=g;c.fillRect(cx-rx,cy-ry,2*rx,h+2*ry+1);
-  const hl=c.createLinearGradient(cx-rx,0,cx+rx,0);
-  hl.addColorStop(.2,'rgba(255,255,255,0)');hl.addColorStop(.31,`rgba(255,255,255,${.26*d.sheen})`);hl.addColorStop(.36,`rgba(255,255,255,${.3*d.sheen})`);hl.addColorStop(.47,'rgba(255,255,255,0)');
-  c.globalCompositeOperation='screen';c.fillStyle=hl;c.fillRect(cx-rx,cy-ry,2*rx,h+2*ry+1);
-  c.restore();
-  c.save();c.beginPath();c.ellipse(cx,cy+h,rx-.3,ry-.3,0,0,Math.PI,false);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();c.restore();
-  // top: the ribbon's edge wound round and round a core with the number on it
-  const rc=rx*.4;
-  c.save();c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,2*Math.PI);c.clip();
-  c.fillStyle=mix(d.base,d.light?'#000000':'#ffffff',d.light?.05:.08);c.fillRect(cx-rx,cy-ry,2*rx,2*ry);
-  const n=Math.max(6,Math.min(30,Math.round((rx-rc)/2.2)));
-  for(let i=0;i<=n;i++){const r=rc+(rx-rc)*i/n;c.beginPath();c.ellipse(cx,cy,r,r*ry/rx,0,0,2*Math.PI);
-    c.strokeStyle=i%3===0?'rgba(0,0,0,.2)':'rgba(255,255,255,.07)';c.lineWidth=i%3===0?.8:.6;c.stroke()}
-  const lg=c.createLinearGradient(cx-rx,cy-ry,cx+rx*.6,cy+ry);
-  lg.addColorStop(0,'rgba(255,255,255,.3)');lg.addColorStop(.45,'rgba(255,255,255,.05)');lg.addColorStop(1,'rgba(0,0,0,.24)');
-  c.fillStyle=lg;c.fillRect(cx-rx,cy-ry,2*rx,2*ry);
-  c.restore();
-  c.save();c.beginPath();c.ellipse(cx,cy,rx-.4,ry-.4,0,Math.PI,2*Math.PI);c.strokeStyle=d.light?'rgba(0,0,0,.14)':'rgba(255,255,255,.34)';c.lineWidth=.9;c.stroke();c.restore();
-  // core
-  c.save();c.beginPath();c.ellipse(cx,cy,rc,rc*ry/rx,0,0,2*Math.PI);
-  const gc=c.createLinearGradient(cx-rc,cy-rc*ry/rx,cx+rc,cy+rc*ry/rx);gc.addColorStop(0,'#FFFFFF');gc.addColorStop(1,'#DCDCDC');
-  c.fillStyle=gc;c.fill();c.strokeStyle='rgba(16,16,16,.55)';c.lineWidth=1;c.stroke();
-  if(o.label!==false&&rc>9){
-    c.translate(cx,cy);c.scale(1,ry/rx);c.fillStyle=C.black;c.textAlign='center';c.textBaseline='alphabetic';
-    const fs=rc*.92;c.font=`800 ${fs}px ${GROT}`;c.letterSpacing=`${-.04*fs}px`;
-    const ch=capH(GROT,800,fs);c.fillText(d.no,0,ch/2);c.letterSpacing='0px';
-  }
-  c.restore();
-}
-// the ring a roll leaves when it is out on the counter
-function drawFootprint(c,o){
-  const{cx,cy,rx,ry,h}=o,y=cy+h;
-  c.save();c.beginPath();c.ellipse(cx,y,rx,ry,0,0,2*Math.PI);c.fillStyle='rgba(27,102,255,.08)';c.fill();
-  c.setLineDash([5,4]);c.strokeStyle=C.blue;c.lineWidth=1.5;c.stroke();c.setLineDash([]);
-  c.beginPath();c.ellipse(cx,y,rx*.4,ry*.4,0,0,2*Math.PI);c.strokeStyle='rgba(27,102,255,.55)';c.lineWidth=1;c.stroke();
-  c.restore();
-}
-
-/* ── a length of ribbon off the roll, flat, its cut end at the right ── */
+/* ── a length of ribbon, flat, its cut end at the right ── */
 function stripPath(c,x0,y,len,h,cut){
   const xe=x0+len;c.beginPath();c.moveTo(x0,y);c.lineTo(xe,y);
   if(cut==='v'){c.lineTo(xe-.62*h,y+h/2);c.lineTo(xe,y+h)}else if(cut==='angle'){c.lineTo(xe-.6*h,y+h)}else c.lineTo(xe,y+h);
@@ -699,29 +600,24 @@ function tileStrip(d,ppm,len){
 }
 function drawStrip(c,d,o){
   const{x0,y,k,dpr,tiles}=o,len=o.L*k,h=d.w*k;if(len<=.5)return;
-  c.save();c.beginPath();c.rect(x0,y-60,len+60,h+120);c.clip();
-  // shadow, then the print, then the satin
-  c.save();c.shadowColor='rgba(16,16,16,.3)';c.shadowBlur=(o.blur??12)*dpr;c.shadowOffsetY=(o.drop??6)*dpr;
+  // a soft shadow, then the print, then the satin
+  c.save();c.shadowColor='rgba(16,16,16,.22)';c.shadowBlur=8*dpr;c.shadowOffsetY=3*dpr;
   stripPath(c,x0,y,len,h,d.cut);c.fillStyle=d.base;c.fill();c.restore();
-  stripPath(c,x0,y,len,h,d.cut);c.clip();
-  const u0=((o.u0%d.R)+d.R)%d.R;
-  if(tiles){const p=tiles.ppm;c.drawImage(tiles,u0*p,0,Math.min(tiles.width-u0*p,(o.L+1)*p),tiles.height,x0,y,Math.min(tiles.width-u0*p,(o.L+1)*p)/p*k,h)}
-  else{let u=u0,x=x0;while(x<x0+len){const take=Math.min(d.R-u,(x0+len-x)/k+.01);c.drawImage(d.tex,u*TPPM,0,Math.max(1,take*TPPM),d.tex.height,x,y,take*k,h);x+=take*k;u=0}}
+  c.save();stripPath(c,x0,y,len,h,d.cut);c.clip();
+  const p=tiles.ppm,sw=Math.min(tiles.width,(o.L+1)*p);
+  c.drawImage(tiles,0,0,sw,tiles.height,x0,y,sw/p*k,h);
   const gv=c.createLinearGradient(0,y,0,y+h);
   gv.addColorStop(0,'rgba(255,255,255,0)');gv.addColorStop(.26,`rgba(255,255,255,${.15*d.sheen})`);gv.addColorStop(.56,'rgba(255,255,255,0)');
   c.globalCompositeOperation='screen';c.fillStyle=gv;c.fillRect(x0,y,len,h);
   const gb=c.createLinearGradient(0,y,0,y+h);
   gb.addColorStop(0,'rgb(228,228,228)');gb.addColorStop(.16,'#fff');gb.addColorStop(.82,'#fff');gb.addColorStop(1,'rgb(214,214,214)');
   c.globalCompositeOperation='multiply';c.fillStyle=gb;c.fillRect(x0,y,len,h);
-  // where it comes off the roll it is still curling round, so a little darker
-  const gr=c.createLinearGradient(x0,0,x0+Math.min(len,h*.9),0);gr.addColorStop(0,'rgb(196,196,196)');gr.addColorStop(1,'#fff');
-  c.fillStyle=gr;c.fillRect(x0,y,Math.min(len,h*.9),h);
   c.restore();
 }
 
-/* ── the stage: the goat in a spotlight, wearing the bow ── */
+/* ── the stage: the goat wearing the bow ── */
 const stage=$('stage'),goatCv=[...stage.querySelectorAll('canvas.goat')];
-let front=0,SV=null;
+let front=0;
 function stageView(){
   const W=stage.clientWidth,H=stage.clientHeight;if(W<40||H<40)return null;
   // no taller than 580 px on a big screen, and then in the middle of the stage
@@ -733,7 +629,7 @@ function paintGoat(cv,d,v){
   renderScene(cv,d,{x0:v.x0,y0:v.y0,sc:v.sc});
 }
 function drawStage(d,fade){
-  const v=stageView();if(!v)return;SV=v;
+  const v=stageView();if(!v)return;
   const fx0=(GB.fx0-v.x0)*v.sc,fx1=(GB.fx1-v.x0)*v.sc,fy=(GB.y1-v.y0)*v.sc,w=(fx1-fx0)*1.5,h=Math.max(16,w*.17);
   Object.assign($('floor').style,{left:((fx0+fx1)/2-w/2)+'px',top:(fy-h*.52)+'px',width:w+'px',height:h+'px'});
   if(fade&&!RM.matches){const nx=1-front;paintGoat(goatCv[nx],d,v);goatCv[nx].classList.remove('off');goatCv[front].classList.add('off');front=nx}
@@ -741,97 +637,48 @@ function drawStage(d,fade){
   stage.setAttribute('aria-label',d.alt);
 }
 
-// magnifier: with a mouse or pen, the bow under the pointer up close
-const loupe=$('loupe'),lcv=loupe.querySelector('canvas');let lp=null,lraf=0;
-function drawLoupe(){
-  lraf=0;if(!lp||!SV||!cur)return;
-  const sx=SV.x0+lp[0]/SV.sc,sy=SV.y0+lp[1]/SV.sc,m=8;
-  const on=sx>GB.x0-m&&sx<GB.x1+m&&sy>GB.y0-m&&sy<GB.y1+m;
-  loupe.classList.toggle('on',on);stage.classList.toggle('zoom',on);if(!on)return;
-  const D=Math.round(Math.max(130,Math.min(240,SV.H*.38))),dpr=DPR(),sc=SV.sc*2.5,px=Math.round(D*dpr);
-  if(lcv.width!==px){lcv.width=lcv.height=px;loupe.style.width=loupe.style.height=D+'px'}
-  loupe.style.transform=`translate(${lp[0]-D/2}px,${lp[1]-D/2}px)`;
-  renderScene(lcv,cur,{x0:sx-D/2/sc,y0:sy-D/2/sc,sc});
+/* ── the four ribbons, to pick from ── */
+const list=$('list');
+function buildList(){
+  list.innerHTML=DESIGNS.map(d=>`<button type="button" class="pick" role="radio" aria-checked="false" tabindex="-1" data-k="${d.key}"><b>${d.no}</b><span>${esc(d.name)}</span></button>`).join('');
 }
-stage.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'||!FINE.matches)return;
-  const r=stage.getBoundingClientRect();lp=[e.clientX-r.left,e.clientY-r.top];if(!lraf)lraf=requestAnimationFrame(drawLoupe);
-});
-stage.addEventListener('pointerleave',()=>{lp=null;loupe.classList.remove('on');stage.classList.remove('zoom')});
-
-/* ── the shelf ── */
-const rack=$('rack');
-function buildRack(){
-  rack.innerHTML=DESIGNS.map(d=>`<button type="button" class="roll" role="radio" aria-checked="false" tabindex="-1" data-k="${d.key}" aria-label="${esc(d.no+' '+d.name)}" title="${esc(d.no+' '+d.name)}"><canvas aria-hidden="true"></canvas><span class="tag" aria-hidden="true"><b>${d.no}</b><span class="tn">${esc(d.name)}</span></span></button>`).join('');
-}
-function drawRack(){
-  const bs=[...rack.querySelectorAll('.roll')];if(!bs.length)return;
-  const cv0=bs[0].querySelector('canvas'),W=cv0.clientWidth,H=cv0.clientHeight;if(W<24||H<24)return;
-  // one scale for all four, so the 16 mm ribbons stand shorter than the 22 mm ones; a short end hangs off where there is room
-  const RR=26,TL=.34,tail=W/H>1.45?RR*1.05:0;
-  const k=Math.min(1.5,(H-8)/(2*TL*RR+22+1),(W-6)/(2*RR+tail)),rx=RR*k,ry=rx*TL,dpr=DPR(),ext=Math.max(rx,tail*k),left=PHONE.matches?(W-rx-ext)/2:W-2-rx-ext;
-  bs.forEach(b=>{
-    const d=byKey(b.dataset.k),cv=b.querySelector('canvas'),c=cv.getContext('2d');
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-    const h=d.w*k,cy=H-3-ry-h,o={cx:left+rx,cy,rx,ry,h,k,dpr,u0:(d.offs?.tailR??0)+3,out:tail>0};
-    if(d===cur){drawFootprint(c,o);return}
-    drawRoll(c,d,o);
-    if(tail>0)drawStrip(c,d,{x0:o.cx,y:cy+ry,k,dpr,L:tail,u0:o.u0,blur:5,drop:3});
-  });
+function markList(){
+  list.querySelectorAll('.pick').forEach(b=>{const on=b.dataset.k===want.d.key;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
 }
 
-/* ── the counter: the ribbon off its roll ── */
-const cbox=$('counterbox'),ccv=$('counter');
-let CT=null,tiles=null;
-function counterLayout(){
-  // as tall as the page allows (the same sizes as the CSS); when the width is what limits the ribbon, only as tall as it needs
-  const W=cbox.clientWidth;if(W<60)return null;
-  const RR=28,TL=.3,TOP=6,BOT=16,phone=PHONE.matches,Rmax=Math.max(...DESIGNS.map(d=>d.R)),right=12;
-  const Hmax=phone?118:Math.max(96,Math.min(116,innerHeight*.12));
-  let k=(Hmax-TOP-BOT)/(2*TL*RR+22);
-  if(!phone)k=Math.min(k,(W-right-4)/(RR+Rmax*1.04));
-  k=Math.max(phone?1.9:1.4,Math.min(4,k));
-  cbox.style.height=Math.min(Hmax,Math.ceil(TOP+(2*TL*RR+22)*k+BOT))+'px';
-  const H=cbox.clientHeight;if(H<50)return null;
-  const rx=RR*k,ry=rx*TL,cx=rx+2,cy=TOP+ry,yS=cy+ry;
-  let Lfull=(W-right-cx)/k,CW=W;
-  if(phone&&cur){Lfull=Math.max(Lfull,cur.R*1.08);CW=Math.ceil(cx+Lfull*k+right)}
-  return{W:CW,H,k,rx,ry,cx,cy,yS,Lfull,dpr:DPR()};
+/* ── the ribbon laid flat along the bottom, from the start of its print to its cut end ── */
+const sbox=$('stripbox'),scv=$('strip'),WMAX=Math.max(...DESIGNS.map(d=>d.w));
+let ST=null,tiles=null;
+function sizeStrip(){
+  const W=sbox.clientWidth;if(W<60||!cur){ST=null;return}
+  // one scale for all four, from the height of the screen; room above and below for the shadow
+  const k=PHONE.matches?2:Math.max(2,Math.min(3,innerHeight/360)),pad=12,dpr=DPR(),H=Math.ceil(WMAX*k+2*pad);
+  sbox.style.height=H+'px';
+  ST={W,H,k,pad,dpr,L:(W-2)/k};
+  scv.style.width=W+'px';scv.style.height=H+'px';scv.width=Math.round(W*dpr);scv.height=Math.round(H*dpr);
+  tiles=tileStrip(cur,k*dpr,ST.L+cur.R);
+  scv.setAttribute('aria-label',`${cur.name} ribbon, ${cur.w} mm wide, laid flat. The print repeats every ${cur.R} mm.`);
+  sbox.title=`${cur.w} mm wide, repeats every ${cur.R} mm`;
 }
-let L=0,uEnd=0;
-function sizeCounter(){
-  CT=counterLayout();if(!CT||!cur)return;
-  ccv.style.width=CT.W+'px';ccv.style.height=CT.H+'px';ccv.width=Math.round(CT.W*CT.dpr);ccv.height=Math.round(CT.H*CT.dpr);
-  tiles=tileStrip(cur,CT.k*CT.dpr,CT.Lfull+cur.R);
-  if(phase==='idle'){L=CT.Lfull;uEnd=CT.Lfull}
-  ccv.setAttribute('aria-label',`${cur.name} ribbon, ${cur.w} mm wide, pulled off its roll. The print repeats every ${cur.R} mm.`);
-  cbox.title=`${cur.w} mm wide, repeats every ${cur.R} mm`;
-}
-function drawCounter(){
-  if(!CT||!cur)return;
-  const T=CT,d=cur,c=ccv.getContext('2d'),dpr=T.dpr,k=T.k,h=d.w*k;
-  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,ccv.width,ccv.height);c.setTransform(dpr,0,0,dpr,0,0);
-  const u0=uEnd-L;
-  drawRoll(c,d,{cx:T.cx,cy:T.cy,rx:T.rx,ry:T.ry,h,k,dpr,u0,out:true});
-  drawStrip(c,d,{x0:T.cx,y:T.yS,k,dpr,L,u0,tiles});
+function paintStrip(){
+  if(!ST||!cur)return;
+  const T=ST,c=scv.getContext('2d');
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,scv.width,scv.height);c.setTransform(T.dpr,0,0,T.dpr,0,0);
+  drawStrip(c,cur,{x0:0,y:T.pad+(WMAX-cur.w)*T.k/2,k:T.k,dpr:T.dpr,L:T.L,tiles});
 }
 
-/* ── picking a ribbon: the one out goes back on its roll, the new one comes off ── */
-let cur=null,want=null,phase='idle',t0=0,L0=0,raf=0;
-const DUR_IN=300,DUR_OUT=820;
+/* ── picking a ribbon ── */
+let cur=null,want=null;
 const nameEl=$('r-name'),optsEl=$('opts');
 function fitName(){
   nameEl.style.fontSize='';const ws=[...nameEl.querySelectorAll('.w')];if(!ws.length)return;
   const max=Math.max(...ws.map(w=>w.scrollWidth)),avail=nameEl.clientWidth;
   if(max>avail&&avail>0)nameEl.style.fontSize=(parseFloat(getComputedStyle(nameEl).fontSize)*avail/max*.98)+'px';
 }
-function setName(d,anim){
-  nameEl.innerHTML=d.name.split(' ').map(w=>`<span class="w"><span>${esc(w)}</span></span>`).join(' ');
+function setName(d){
+  nameEl.innerHTML=d.name.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
   $('dl-which').textContent=' '+d.name;
   fitName();
-  if(anim&&!RM.matches){
-    nameEl.querySelectorAll('.w>span').forEach((s,i)=>s.animate([{transform:'translateY(104%)'},{transform:'none'}],{duration:620,delay:60+i*70,easing:'cubic-bezier(.2,.85,.25,1)',fill:'backwards'}));
-  }
 }
 function optsHTML(d,v){
   const b=(k,val,on,inner,label)=>`<button type="button" class="vb" data-k="${k}" data-v="${val}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${inner}</button>`;
@@ -844,45 +691,24 @@ function showOpts(){
   optsEl.querySelectorAll('.vb').forEach(x=>x.setAttribute('aria-pressed',String(want.v[x.dataset.k]===x.dataset.v)));
   optsEl.hidden=false;
 }
-function markRack(){
-  rack.querySelectorAll('.roll').forEach(b=>{const on=b.dataset.k===want.d.key;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
-}
 function request(d,v,opts={}){
   if(!d)return;
   want={d,v:d.v?{...(v||d.v)}:null};
-  markRack();showOpts();
+  markList();showOpts();
   if(!opts.keepHash)try{history.replaceState(null,'',location.pathname+location.search+'#'+slug(d))}catch(e){}
-  if(cur===d&&sameV(want.v,d.v)&&phase!=='in')return;
-  if(RM.matches){swap(false);L=CT?CT.Lfull:0;uEnd=L;phase='idle';drawCounter();return}
-  if(phase!=='in'){phase='in';t0=performance.now();L0=L}
-  if(!raf)raf=requestAnimationFrame(tick);
+  if(cur===d&&sameV(want.v,d.v))return;
+  swap(true);
 }
-let swapWait=[];
 function swap(anim){
   const{d,v}=want,prev=cur;
   if(v&&!sameV(v,d.v)){d.v={...v};applyVar(d);buildTextures(d)}
-  cur=d;sizeCounter();
-  drawStage(d,anim&&!!prev);setName(d,anim);drawRack();
-  if(anim&&prev&&prev!==d&&!RM.matches){const b=rack.querySelector(`.roll[data-k="${prev.key}"] canvas`);b&&b.animate([{transform:'translateY(-16px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.85,.25,1)'})}
-  if(lp)drawLoupe();
-  swapWait.splice(0).forEach(f=>f());
-}
-const settled=()=>new Promise(r=>{if(cur===want.d&&sameV(want.v,cur.v)&&phase!=='in')r();else swapWait.push(r)});
-function tick(now){
-  raf=0;
-  if(phase==='in'){
-    const dur=DUR_IN*Math.max(.4,Math.min(1,L0/(CT?CT.Lfull:1))),t=Math.min(1,(now-t0)/dur);L=L0*(1-easeIn(t));
-    if(t>=1){L=0;swap(true);uEnd=CT?CT.Lfull:0;phase='out';t0=now}
-  }else if(phase==='out'){
-    const t=Math.max(0,Math.min(1,(now-t0)/DUR_OUT));L=(CT?CT.Lfull:0)*easeOut(t);if(t>=1)phase='idle';
-  }
-  drawCounter();
-  if(phase!=='idle')raf=requestAnimationFrame(tick);
+  cur=d;sizeStrip();paintStrip();
+  drawStage(d,anim&&!!prev);setName(d);
 }
 
-rack.addEventListener('click',e=>{const b=e.target.closest('.roll');if(b)request(byKey(b.dataset.k))});
-rack.addEventListener('keydown',e=>{
-  const bs=[...rack.querySelectorAll('.roll')],i=bs.findIndex(b=>b.dataset.k===want.d.key);let j=-1;
+list.addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)request(byKey(b.dataset.k))});
+list.addEventListener('keydown',e=>{
+  const bs=[...list.querySelectorAll('.pick')],i=bs.findIndex(b=>b.dataset.k===want.d.key);let j=-1;
   if(e.key==='ArrowDown'||e.key==='ArrowRight')j=(i+1)%bs.length;else if(e.key==='ArrowUp'||e.key==='ArrowLeft')j=(i-1+bs.length)%bs.length;
   else if(e.key==='Home')j=0;else if(e.key==='End')j=bs.length-1;else return;
   e.preventDefault();bs[j].focus();request(byKey(bs[j].dataset.k));
@@ -932,7 +758,7 @@ $('dls').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-x]');if(!b||b.disabled)return;
   b.disabled=true;toast('Rendering…');
   try{
-    await settled();const d=cur,x=b.dataset.x;
+    const d=cur,x=b.dataset.x;
     await new Promise(r=>setTimeout(r,30));
     const blob=x==='art'?await artwork(d):await mockup(d);
     save(blob,`${fileBase(d)}-${x==='art'?'artwork':'mockup'}.png`);toast('Saved');
@@ -964,24 +790,21 @@ async function init(){
   try{
     GOAT=await loadImg(GOAT_SRC);measureGoat();
     DESIGNS.forEach(d=>{if(d.v)applyVar(d);buildTextures(d)});
-    buildRack();
+    buildList();
     const d0=fromHash()||DESIGNS[0];
-    want={d:d0,v:d0.v?{...d0.v}:null};markRack();showOpts();
+    want={d:d0,v:d0.v?{...d0.v}:null};markList();showOpts();
     swap(false);
     addEventListener('beforeprint',buildPrint);
     const seen=new Map();
     const ro=new ResizeObserver(es=>{
-      let st=false,rk=false,ct=false;
+      let st=false,sp=false;
       for(const e of es){const r=e.borderBoxSize&&e.borderBoxSize[0],k=r?Math.round(r.inlineSize)+'x'+Math.round(r.blockSize):Math.round(e.contentRect.width)+'x'+Math.round(e.contentRect.height);if(seen.get(e.target)===k)continue;seen.set(e.target,k);
-        if(e.target===stage)st=true;else if(e.target===rack)rk=true;else ct=true}
-      if(st&&cur){drawStage(cur,false);if(lp)drawLoupe()}
-      if(rk)drawRack();
-      if(ct){sizeCounter();drawCounter()}
+        if(e.target===stage)st=true;else sp=true}
+      if(st&&cur)drawStage(cur,false);
+      if(sp||st){sizeStrip();paintStrip()}
       fitName();
     });
-    [stage,rack,cbox].forEach(el=>{const r=el.getBoundingClientRect();seen.set(el,Math.round(r.width)+'x'+Math.round(r.height));ro.observe(el,{box:'border-box'})});
-    if(RM.matches){L=CT?CT.Lfull:0;uEnd=L;drawCounter()}
-    else{L=0;uEnd=CT?CT.Lfull:0;phase='out';t0=performance.now()+260;raf=requestAnimationFrame(tick)}
+    [stage,sbox].forEach(el=>{const r=el.getBoundingClientRect();seen.set(el,Math.round(r.width)+'x'+Math.round(r.height));ro.observe(el,{box:'border-box'})});
   }finally{document.body.classList.remove('loading')}
 }
 init();
