@@ -77,17 +77,15 @@ button{font:inherit;color:inherit}
 .exp svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
 .exp:hover{background:var(--black);color:var(--smoke)}
 .exp[disabled]{opacity:.55;cursor:progress}
-.list{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;align-items:flex-start}
-.pick{display:flex;align-items:baseline;gap:12px;padding:5px 0;border:0;background:none;color:var(--mid);cursor:pointer;text-align:left;transition:color .15s}
-.pick b{font:700 11px/1 var(--mono);letter-spacing:.1em}
-.pick span{font:800 clamp(17px,1.5vw,21px)/1.1 var(--grot);letter-spacing:-.025em}
-.pick:hover,.pick[aria-checked="true"]{color:var(--black)}
-.pick[aria-checked="true"]{cursor:default}
-.pick[aria-checked="true"] b{color:var(--blue)}
+.list{margin-top:auto;padding-top:28px;display:grid;grid-template-columns:minmax(0,300px);gap:6px}
+.pick{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1px solid var(--semi);background:var(--smoke);color:var(--black);
+  font:800 17px/1.1 var(--grot);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.pick:hover{border-color:var(--black)}
+.pick[aria-checked="true"]{background:var(--black);border-color:var(--black);color:var(--smoke);cursor:default}
 
 /* the goat, wearing it, in a soft light that hides the edge of the photo */
 .stage{grid-area:stage;position:relative;min-height:0;margin:0;container-type:size}
-.spot{position:absolute;left:50%;top:50%;width:min(104cqw,98cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+.spot{position:absolute;left:50%;top:50%;width:min(80cqw,76cqh);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,255,255,.92),rgba(255,255,255,.6) 42%,rgba(255,255,255,0))}
 .floor{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(16,16,16,.3),rgba(16,16,16,.1) 55%,rgba(16,16,16,0))}
 .stage canvas.goat{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
@@ -106,9 +104,9 @@ button{font:inherit;color:inherit}
   .shop{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"name" "stage" "list" "opts" "dls" "strip";padding-bottom:28px}
   .info{display:contents}
   .name{grid-area:name;padding-top:14px;font-size:clamp(28px,8.5vw,38px)}
-  .stage{height:min(92vw,56svh)}
-  .spot{width:min(100cqw,104cqh)}
-  .list{grid-area:list;margin-top:0;padding-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .stage{height:min(76vw,46svh)}
+  .spot{width:min(84cqw,88cqh)}
+  .list{grid-area:list;margin-top:0;padding-top:0;grid-template-columns:1fr 1fr}
   .opts{grid-area:opts;margin-top:14px}
   .dls{grid-area:dls;margin-top:16px}
   .strip{margin-top:24px}
@@ -620,8 +618,8 @@ const stage=$('stage'),goatCv=[...stage.querySelectorAll('canvas.goat')];
 let front=0;
 function stageView(){
   const W=stage.clientWidth,H=stage.clientHeight;if(W<40||H<40)return null;
-  // no taller than 580 px on a big screen, and then in the middle of the stage
-  const gw=GB.x1-GB.x0,gh=GB.y1-GB.y0,sc=Math.min(H*.8/gh,W*.76/gw,580/gh),feet=Math.min(H*.92,(H+gh*sc)/2+H*.03);
+  // no taller than 430 px on a big screen, and then in the middle of the stage
+  const gw=GB.x1-GB.x0,gh=GB.y1-GB.y0,sc=Math.min(H*.6/gh,W*.58/gw,430/gh),feet=Math.min(H*.92,(H+gh*sc)/2+H*.03);
   return{W,H,sc,x0:(GB.x0+GB.x1)/2-W/2/sc,y0:GB.y1-feet/sc};
 }
 function paintGoat(cv,d,v){
@@ -640,7 +638,7 @@ function drawStage(d,fade){
 /* ── the four ribbons, to pick from ── */
 const list=$('list');
 function buildList(){
-  list.innerHTML=DESIGNS.map(d=>`<button type="button" class="pick" role="radio" aria-checked="false" tabindex="-1" data-k="${d.key}"><b>${d.no}</b><span>${esc(d.name)}</span></button>`).join('');
+  list.innerHTML=DESIGNS.map(d=>`<button type="button" class="pick" role="radio" aria-checked="false" tabindex="-1" data-k="${d.key}">${esc(d.name)}</button>`).join('');
 }
 function markList(){
   list.querySelectorAll('.pick').forEach(b=>{const on=b.dataset.k===want.d.key;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
