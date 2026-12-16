@@ -33,9 +33,9 @@ window.CXC_PAGES = [
     short: 'Ribbons',
     designs: [
       { name: 'Year of the Goat', href: '#year-of-the-goat', img: 'assets/index/goat-yog.webp' },
-      { name: 'Blue Ribbon',      href: '#blue-ribbon',      img: 'assets/index/goat-blue.webp' },
-      { name: 'Goat 0.99',        href: '#goat-0-99',        img: 'assets/index/goat-goat.webp' },
-      { name: 'Uncharted',        href: '#uncharted',        img: 'assets/index/goat-terrain.webp' }
+      { name: 'Pinstripe',        href: '#pinstripe',        img: 'assets/index/goat-blue.webp' },
+      { name: 'Heat Map',         href: '#heat-map',         img: 'assets/index/goat-goat.webp' },
+      { name: 'Contour Map',      href: '#contour-map',      img: 'assets/index/goat-terrain.webp' }
     ]
   },
   {

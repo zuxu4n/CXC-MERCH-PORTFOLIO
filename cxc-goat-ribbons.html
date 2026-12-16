@@ -227,7 +227,7 @@ const GOATPX=[
 '...#.#....#.#...',
 '...#.#....#.#...'];
 
-/* pixel letters for Goat 0.99: 11 cells tall, strokes two cells wide */
+/* pixel letters for Heat Map: 11 cells tall, strokes two cells wide */
 const PXFONT={
 G:['.######.','########','##......','##......','##..####','##..####','##....##','##....##','##....##','########','.######.'],
 O:['.######.','########','##....##','##....##','##....##','##....##','##....##','##....##','##....##','########','.######.'],
@@ -280,7 +280,7 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.year-3,loopR:A.year+19.5,tailL:A.year-3,tailR:A.year+19.5,knot:A.mid-.98*22/2,band:A.year})},
 
-{key:'blue',no:'02',name:'Blue Ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
+{key:'blue',no:'02',name:'Pinstripe',was:'blue-ribbon',w:22,base:'#1B66FF',material:'satin',face:'single',cut:'v',sheen:.9,seed:3,
  alt:'Goat plush wearing an electric-blue satin bow printed in white: seven pinstripes run the length of the ribbon, the CXC logo is printed as tall as the ribbon, and the knot shows the X from the logo.',
  paint(c,A){
    // no words: seven white pinstripes the length of the ribbon, and the CXC logo as tall as the ribbon.
@@ -294,7 +294,7 @@ const DESIGNS=[
  // the knot wears the X, the loops and one tail the stripes, and the other tail ends in the first C
  bow:A=>({loopL:A.end+6,loopR:A.end+44,tailL:A.c1-30,tailR:A.end+2,knot:A.x+A.lw/2-10.8,band:A.end+2})},
 
-{key:'goat',no:'03',name:'Goat 0.99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
+{key:'goat',no:'03',name:'Heat Map',was:'goat-0-99',w:16,base:'#1B66FF',material:'satin',face:'single',cut:'angle',sheen:.9,seed:8,
  alt:'Goat plush wearing a blue satin bow printed the way a vision model sees it: a pixel heat map glowing white around a pixel goat, boxed and labelled goat 0.99, G.O.A.T. in pixel letters, and the CXC logo.',
  paint(c,A){
    // the ribbon is the model's view of the goat, all on one 0.8 mm grid: blue where it looks away,
@@ -337,7 +337,7 @@ const DESIGNS=[
  },
  bow:A=>({loopL:A.big-1.5,loopR:A.box-1,tailL:A.gap-1.5,tailR:A.logo+A.lw+.5,knot:A.logo+A.lw/2-8,band:A.gap})},
 
-{key:'terrain',no:'04',name:'Uncharted',w:16,base:'#1B66FF',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
+{key:'terrain',no:'04',name:'Contour Map',was:'uncharted',w:16,base:'#1B66FF',material:'satin',face:'double',cut:'v',sheen:1.1,seed:21,
  alt:'Goat plush wearing a blue satin bow printed as a survey map of uncharted ground: white contour lines on brand blue, the summits rising as darker blue and navy islands, summit heights 0206 to 0208, and a tiny white pixel goat on the highest peak.',
  paint(c,A){
    // a survey of uncharted ground in brand blue: the land darkens toward navy as it climbs, under white
@@ -718,7 +718,7 @@ optsEl.addEventListener('click',e=>{
   request(want.d,{...want.v,[b.dataset.k]:b.dataset.v});
 });
 addEventListener('hashchange',()=>{const d=fromHash();if(d&&d!==want.d)request(d,null,{keepHash:true})});
-function fromHash(){let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}return k?DESIGNS.find(d=>slug(d)===k||d.key===k||'d'+d.no===k)||null:null}
+function fromHash(){let k='';try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}return k?DESIGNS.find(d=>slug(d)===k||d.key===k||'d'+d.no===k||d.was===k)||null:null}   // was: its link before it was renamed
 
 /* ── downloads ── */
 let tt=0;
