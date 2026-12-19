@@ -84,6 +84,17 @@ main section{padding-top:120px}
 .desc{font:400 16px/1.8 var(--mono);color:var(--dark);letter-spacing:.005em;max-width:52ch}
 .desc code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px}
 .loading .cloth{min-height:200px}
+/* 02, 04 and 06 print on both sides: the two faces share one spot and turn over together */
+.flip{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip>.cloth{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip>.back{transform:rotateY(180deg)}
+.flipped .flip{transform:rotateY(180deg)}
+.stage.turns{cursor:pointer}
+.sides{display:inline-flex;margin-top:28px;border:1px solid var(--black)}
+.sides button{min-height:42px;padding:0 20px;border:0;background:transparent;color:var(--black);font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.sides button+button{border-left:1px solid var(--black)}
+.sides button:hover{background:rgba(16,16,16,.07)}
+.sides button[aria-pressed="true"]{background:var(--black);color:var(--smoke);cursor:default}
 
 /* ── downloads, under each cloth ─────── */
 .info{container-type:inline-size}
@@ -130,7 +141,7 @@ main section{padding-top:120px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .tilt,.card,.exp,.toast{transition:none}
+  .tilt,.flip,.card,.exp,.sides button,.toast{transition:none}
 }
 </style>
 </head>
@@ -168,7 +179,7 @@ main section{padding-top:120px}
 <div class="wrap hero" id="top">
   <div class="hero-l">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <a class="xlink pdf" href="cxc-microfiber-cloths.pdf" download aria-label="Download PDF" title="All six cloths at actual size, one per Letter page (34 MB)">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
+    <a class="xlink pdf" href="cxc-microfiber-cloths.pdf" download aria-label="Download PDF" title="All six cloths and the backs of 02, 04 and 06 at actual size, one per Letter page (50 MB)">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
   </div>
   <div class="hero-r">
     <div class="fan">
@@ -199,10 +210,11 @@ main section{padding-top:120px}
 <section class="wrap" id="d2">
   <div class="design rev">
     <div class="stage">
-      <div class="tilt"><div class="cloth" data-cloth="spec"></div></div>
+      <div class="tilt"><div class="flip"><div class="cloth" data-cloth="spec"></div><div class="cloth back" data-cloth="spec" data-side="back" aria-hidden="true"></div></div></div>
     </div>
     <aside class="info">
       <p class="desc">drawn as a technical drawing of the cloth itself.</p>
+      <p class="desc back" hidden>the back carries the blueprint grid round, with a small logo.</p>
     </aside>
   </div>
 </section>
@@ -223,10 +235,11 @@ main section{padding-top:120px}
 <section class="wrap" id="d4">
   <div class="design rev">
     <div class="stage">
-      <div class="tilt"><div class="cloth" data-cloth="runtime"></div></div>
+      <div class="tilt"><div class="flip"><div class="cloth" data-cloth="runtime"></div><div class="cloth back" data-cloth="runtime" data-side="back" aria-hidden="true"></div></div></div>
     </div>
     <aside class="info">
       <p class="desc">a fake hackathon git log, redrawn as a transit map.</p>
+      <p class="desc back" hidden>the back stays black, with a small logo.</p>
     </aside>
   </div>
 </section>
@@ -247,10 +260,11 @@ main section{padding-top:120px}
 <section class="wrap" id="d6">
   <div class="design rev">
     <div class="stage">
-      <div class="tilt"><div class="cloth" data-cloth="descent"></div></div>
+      <div class="tilt"><div class="flip"><div class="cloth" data-cloth="descent"></div><div class="cloth back" data-cloth="descent" data-side="back" aria-hidden="true"></div></div></div>
     </div>
     <aside class="info">
       <p class="desc">loss landscape from warped noise, banded into twelve blues. two optimizers run downhill, one gets stuck.</p>
+      <p class="desc back" hidden>the back is the same landscape mirrored, so the bands meet the front at every edge. a small logo in the middle.</p>
     </aside>
   </div>
 </section>
@@ -745,6 +759,28 @@ ${X(s[0],s[1],ink(s[0],s[1]),6)}${X(a[0],a[1],C.smoke,9)}
 ${logo(30,642,170,C.black)}`;}},
 };
 
+/* ───────────── backs: the front's colours carried round, and a small logo ───────────── */
+const backLogo=fill=>logo(245,344,110,fill);
+DESIGNS.spec.back={alt:'Spec sheet cloth, back: the smoke ground and blue blueprint grid of the front carried round to the back, with a small blue CXC logo in the middle.',
+  under:(u)=>`<defs>
+<pattern id="b10-${u}" x="25" y="25" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="${C.blue}" stroke-opacity=".11" stroke-width=".6"/></pattern>
+<pattern id="b50-${u}" x="25" y="25" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="${C.blue}" stroke-opacity=".24" stroke-width=".8"/></pattern>
+</defs>
+<rect width="600" height="720" fill="${C.smoke}"/>
+<rect width="600" height="720" fill="url(#b10-${u})"/><rect width="600" height="720" fill="url(#b50-${u})"/>
+${backLogo(C.blue)}`,
+  over:()=>''};
+DESIGNS.runtime.back={alt:'Runtime cloth, back: plain black, the colour of the front, with a small smoke CXC logo in the middle.',
+  under:()=>`<rect width="600" height="720" fill="${C.black}"/>
+${backLogo(C.smoke)}`,
+  over:()=>''};
+// the landscape mirrored: seen from behind, each edge meets the same blue it has on the front
+DESIGNS.descent.back={alt:'Descent cloth, back: the banded blue loss landscape of the front, mirrored so its colours meet the front at every edge, with a small smoke CXC logo in the middle.',
+  under:()=>`<rect width="600" height="720" fill="${C.navy}"/>
+<image href="${DESIGNS.descent.img}" width="600" height="720" preserveAspectRatio="none" transform="matrix(-1 0 0 1 600 0)"/>
+${backLogo(C.smoke)}`,
+  over:()=>''};
+
 /* ───────────── cloth renderer ───────────── */
 const laser=()=>`<g class="stitch"><rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/></g>`;
 const overlock=(u,col,shade)=>`<defs><pattern id="ol-${u}" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><rect width="3.2" height="3.2" fill="${shade}"/><rect width="2" height="3.2" fill="${col}"/></pattern></defs>
@@ -753,8 +789,8 @@ const overlock=(u,col,shade)=>`<defs><pattern id="ol-${u}" width="3.2" height="3
 <rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/></g>`;
 
 let UID=0;
-function clothSVG(key,small,print=false,flat=false){
-  const d=DESIGNS[key],u='c'+(UID++),s=d.seed;
+function clothSVG(key,small,print=false,flat=false,back=false){
+  const f=DESIGNS[key],d=back&&f.back?Object.assign({},f,{img:null},f.back):f,u='c'+(UID++),s=d.seed;
   const edge=d.edge==='laser'?laser():overlock(u,d.edge[0],d.edge[1]);
   const disp=small?10:13;
   // print: no warp, no drop shadow; the edge sits flat on the art so the cut line is straight
@@ -808,13 +844,14 @@ const toURL=cv=>new Promise(res=>cv.toBlob(async b=>{
 function buildPrint(){
   const secs=[...document.querySelectorAll('main section')],box=document.createElement('div');
   box.className='print';
-  box.innerHTML=secs.map(sec=>`<section class="sheet">${clothSVG(sec.querySelector('[data-cloth]').dataset.cloth,false,true)}</section>`).join('');
+  box.innerHTML=secs.map(sec=>{const k=sec.querySelector('[data-cloth]').dataset.cloth;
+    return `<section class="sheet">${clothSVG(k,false,true)}</section>`+(DESIGNS[k].back?`<section class="sheet">${clothSVG(k,false,true,false,true)}</section>`:'')}).join('');
   document.body.appendChild(box);
 }
 
 /* ───────────── downloads: each cloth's print file (flat, at actual size) and its mockup ───────────── */
 const CLOTHS={terrain:['01','Terrain'],spec:['02','Spec sheet'],cache:['03','Clear cache'],runtime:['04','Runtime'],inference:['05','Inference'],descent:['06','Descent']};
-const fileBase=k=>`cxc-w27-cloth-${CLOTHS[k][0]}-${CLOTHS[k][1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}`;
+const fileBase=(k,back)=>`cxc-w27-cloth-${CLOTHS[k][0]}-${CLOTHS[k][1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}${back?'-back':''}`;
 const FAM={m:"'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace",g:"'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif"};
 const FONT_CSS=(document.querySelector('link[href*="fonts.googleapis.com/css2"]')||{}).href||'';
 const ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg>';
@@ -824,14 +861,37 @@ let ready;const READY=new Promise(r=>ready=r);
 function addDownloads(){
   document.querySelectorAll('main section').forEach(sec=>{
     const c=sec.querySelector('[data-cloth]'),info=sec.querySelector('.info'),k=c&&c.dataset.cloth;if(!info||!CLOTHS[k])return;
-    const n=CLOTHS[k][1],btn=(x,cls,lbl,fmt,tip)=>`<button type="button" class="exp${cls}" data-x="${x}" data-k="${k}" aria-label="Download ${n} ${lbl.toLowerCase()}, ${fmt}" title="${tip}"><span class="lbl"><b>${lbl}</b><small>${fmt}</small></span>${ICON}</button>`;
+    const n=CLOTHS[k][1],btn=(x,cls,lbl,fmt,tip)=>`<button type="button" class="exp${cls}" data-x="${x}" data-k="${k}" data-what="${lbl.toLowerCase()}, ${fmt}" aria-label="Download ${n} ${lbl.toLowerCase()}, ${fmt}" title="${tip}"><span class="lbl"><b>${lbl}</b><small>${fmt}</small></span>${ICON}</button>`;
     const box=document.createElement('div');box.className='dls';
     box.innerHTML='<h3>download</h3>'+
       btn('png',' pri','Artwork','PNG','Print file at actual size: 150 × 180 mm, 300 dpi')+
-      `<a class="exp" href="downloads/${fileBase(k)}-artwork.pdf" download aria-label="Download ${n} artwork, PDF" title="Print file at actual size: 150 × 180 mm, vector, fonts included"><span class="lbl"><b>Artwork</b><small>PDF</small></span>${ICON}</a>`+
+      `<a class="exp" href="downloads/${fileBase(k)}-artwork.pdf" download data-what="artwork, PDF" aria-label="Download ${n} artwork, PDF" title="Print file at actual size: 150 × 180 mm, vector, fonts included"><span class="lbl"><b>Artwork</b><small>PDF</small></span>${ICON}</a>`+
       btn('svg','','Artwork','SVG','Editable vector at actual size: 150 × 180 mm, set in Inter Tight and Atkinson Hyperlegible Mono')+
       btn('mock','','Mockup','PNG','This cloth as it looks here, on a see-through background');
     info.appendChild(box);
+  });
+}
+
+// the front / back switch on cloths with a back; a click on the cloth turns it over too
+function setSide(sec,back){
+  const k=sec.querySelector('[data-cloth]').dataset.cloth,n=CLOTHS[k][1]+(back?' back':'');
+  sec.classList.toggle('flipped',back);
+  sec.querySelectorAll('.sides button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.side==='back')===back)));
+  sec.querySelectorAll('.info .desc').forEach(p=>{p.hidden=p.classList.contains('back')!==back});
+  sec.querySelectorAll('.flip>.cloth').forEach(c=>c.setAttribute('aria-hidden',String(c.classList.contains('back')!==back)));
+  const h=sec.querySelector('.dls h3');if(h)h.textContent=back?'download · back':'download';
+  sec.querySelectorAll('.dls [data-what]').forEach(e=>e.setAttribute('aria-label',`Download ${n} ${e.dataset.what}`));
+  const pdf=sec.querySelector('.dls a.exp');if(pdf)pdf.href=`downloads/${fileBase(k,back)}-artwork.pdf`;
+}
+function addSides(){
+  document.querySelectorAll('main section').forEach(sec=>{
+    const flip=sec.querySelector('.flip'),info=sec.querySelector('.info');if(!flip||!info)return;
+    const box=document.createElement('div');box.className='sides';box.setAttribute('role','group');box.setAttribute('aria-label','Side');
+    box.innerHTML='<button type="button" data-side="front" aria-pressed="true">Front</button><button type="button" data-side="back" aria-pressed="false">Back</button>';
+    info.insertBefore(box,info.querySelector('.dls'));
+    box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSide(sec,b.dataset.side==='back')});
+    const st=sec.querySelector('.stage');st.classList.add('turns');
+    st.addEventListener('click',()=>setSide(sec,!sec.classList.contains('flipped')));
   });
 }
 
@@ -871,8 +931,8 @@ const inlineImg=u=>IMG[u]||(IMG[u]=fetchOK(u).then(r=>r.blob()).then(asDataURL).
 
 // one cloth as an SVG file of its own: the shared symbols copied in, the type named outright (here it comes from
 // CSS classes) and the painted layers inlined. flat = the print file; otherwise the mockup, drape and all.
-async function cloth(k,{flat,w,h,embedFonts,xlink}){
-  const box=document.createElement('div');box.innerHTML=flat?clothSVG(k,false,true,true):clothSVG(k,false);
+async function cloth(k,{flat,w,h,embedFonts,xlink,back}){
+  const box=document.createElement('div');box.innerHTML=flat?clothSVG(k,false,true,true,back):clothSVG(k,false,false,false,back);
   const svg=box.firstElementChild,defs=svg.querySelector('defs');
   svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('font-family',FAM.g);
   (flat?['cxc','chev']:['cxc','chev','microtex','vign']).forEach(id=>defs.appendChild(document.getElementById(id).cloneNode(true)));
@@ -900,17 +960,17 @@ function raster(text,W,H){
   });
 }
 // the print file at actual size: 150 x 180 mm at 300 dpi
-async function artworkPNG(k){
+async function artworkPNG(k,back){
   const W=Math.round(150/25.4*300),H=Math.round(180/25.4*300);
-  return withDPI(await pngOf(await raster(await cloth(k,{flat:true,w:W,h:H,embedFonts:true}),W,H)),300);
+  return withDPI(await pngOf(await raster(await cloth(k,{flat:true,w:W,h:H,embedFonts:true,back}),W,H)),300);
 }
 // the same print file as vector, sized in millimetres
-async function artworkSVG(k){
-  return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n',await cloth(k,{flat:true,w:'150mm',h:'180mm',xlink:true})],{type:'image/svg+xml'});
+async function artworkSVG(k,back){
+  return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n',await cloth(k,{flat:true,w:'150mm',h:'180mm',xlink:true,back})],{type:'image/svg+xml'});
 }
 // the cloth as it hangs on this page, on a see-through background, cropped to what is there
-async function mockupPNG(k){
-  const S=2.5,W=700*S,H=820*S,cv=await raster(await cloth(k,{flat:false,w:W,h:H,embedFonts:true}),W,H);
+async function mockupPNG(k,back){
+  const S=2.5,W=700*S,H=820*S,cv=await raster(await cloth(k,{flat:false,w:W,h:H,embedFonts:true,back}),W,H);
   const a=cv.getContext('2d').getImageData(0,0,W,H).data;let l=W,t=H,r=-1,b=-1;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(a[(y*W+x)*4+3]>3){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>b)b=y}
   if(r<l||b<t)return pngOf(cv);
@@ -923,10 +983,10 @@ document.querySelector('main').addEventListener('click',async e=>{
   b.disabled=true;toast('Rendering…');
   try{
     await READY;await new Promise(r=>setTimeout(r,30));
-    const k=b.dataset.k,x=b.dataset.x,base=fileBase(k);
-    if(x==='png')save(await artworkPNG(k),base+'-artwork.png');
-    else if(x==='svg')save(await artworkSVG(k),base+'-artwork.svg');
-    else save(await mockupPNG(k),base+'-mockup.png');
+    const k=b.dataset.k,x=b.dataset.x,back=b.closest('section').classList.contains('flipped'),base=fileBase(k,back);
+    if(x==='png')save(await artworkPNG(k,back),base+'-artwork.png');
+    else if(x==='svg')save(await artworkSVG(k,back),base+'-artwork.svg');
+    else save(await mockupPNG(k,back),base+'-mockup.png');
     toast('Saved');
   }catch(err){console.error(err);toast('Export failed')}
   finally{b.disabled=false}
@@ -938,7 +998,7 @@ async function init(){
   DESIGNS.descent.img=await toURL(paintDescent());
   document.querySelectorAll('[data-cloth]').forEach(el=>{
     const inStage=!!el.closest('.stage');
-    el.innerHTML=clothSVG(el.dataset.cloth,!inStage)+(inStage?'<div class="sheen"></div>':'');
+    el.innerHTML=clothSVG(el.dataset.cloth,!inStage,false,false,el.dataset.side==='back')+(inStage?'<div class="sheen"></div>':'');
   });
   buildPrint();
   document.body.classList.remove('loading');
@@ -946,17 +1006,18 @@ async function init(){
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.stage').forEach(st=>{
-    const t=st.querySelector('.tilt'),sh=st.querySelector('.sheen');
+    const t=st.querySelector('.tilt'),shs=st.querySelectorAll('.sheen');
     st.addEventListener('pointermove',e=>{
       const r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
       if(!reduce)t.style.transform=`rotateX(${((.5-py)*9).toFixed(2)}deg) rotateY(${((px-.5)*11).toFixed(2)}deg)`;
-      if(sh){sh.style.setProperty('--sx',(px*100).toFixed(1)+'%');sh.style.setProperty('--sy',(py*100).toFixed(1)+'%')}
+      shs.forEach(sh=>{const x=sh.closest('.back')?1-px:px;sh.style.setProperty('--sx',(x*100).toFixed(1)+'%');sh.style.setProperty('--sy',(py*100).toFixed(1)+'%')});
     });
     st.addEventListener('pointerleave',()=>{t.style.transform=''});
   });
 }
 
 addDownloads();
+addSides();
 setTimeout(init,30);
 })();
 </script>
