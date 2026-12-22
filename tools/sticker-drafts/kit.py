@@ -5,6 +5,7 @@ from shapely.geometry import Polygon, MultiPolygon, LineString, Point, box
 from shapely.ops import unary_union
 from shapely import affinity
 from svgpathtools import parse_path
+from scipy.ndimage import map_coordinates
 HERE=os.path.dirname(os.path.abspath(__file__))
 SMOKE,GREY,MID,DARK,BLACK='#F7F7F7','#E8E8E8','#CECECE','#333130','#101010'
 BLUE,DEEP,NAVY='#1B66FF','#0E49C0','#082B71'
@@ -167,6 +168,19 @@ size=lambda g,k,o=(0,0):affinity.scale(g,k,k,origin=o)
 def pixels(rows,u,on='#',x=0,y=0):
     """pixel art: rows of text, u units to a pixel"""
     return unary_union([box(x+i*u,y+j*u,x+(i+1)*u,y+(j+1)*u) for j,r in enumerate(rows) for i,c in enumerate(r) if c in on])
+# ── made by hand: ink that creeps along the paper, blades that wander ──
+def grain(seed,size):
+    """smooth noise over the plane, roughly -1 to 1, its lumps about `size` across"""
+    g=np.random.RandomState(seed).normal(0,1,(61,61))
+    return lambda p:map_coordinates(g,(np.asarray(p,float)/size).T%61,order=3,mode='grid-wrap')*.8
+def rough(g,by,size,seed=0,step=None):
+    """push an outline in and out by about `by`, in waves about `size` long"""
+    f=grain(seed,size); step=step or size/3
+    def r(c):
+        c=np.array(c.coords)[:,:2]; s=np.concatenate([[0],np.cumsum(np.hypot(*np.diff(c,axis=0).T))]); u=np.linspace(0,s[-1],max(8,int(s[-1]/step)),endpoint=False)
+        p=np.stack([np.interp(u,s,c[:,0]),np.interp(u,s,c[:,1])],1); d=np.roll(p,-1,0)-np.roll(p,1,0); d/=np.maximum(np.hypot(*d.T),1e-9)[:,None]
+        return p+np.stack([-d[:,1],d[:,0]],1)*(by*f(p))[:,None]
+    return unary_union([Polygon(r(q.exterior),[r(i) for i in q.interiors if Polygon(i).area>4]).buffer(0) for q in (g.geoms if hasattr(g,'geoms') else [g]) if q.area>4])
 class Sticker:
     def __init__(s,key,name,alt,cut,art,back=WHITE,defs=''):
         s.key,s.name,s.alt,s.cut,s.art,s.back,s.defs=key,name,alt,cut,art,back,defs

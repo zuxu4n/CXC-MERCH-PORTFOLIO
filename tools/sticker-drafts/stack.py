@@ -4,6 +4,7 @@ from kit import *
 TOP,SECOND,THIRD,BOTTOM=GREEN,BLACK,PINK,BLUE          # one colour a goat, top to bottom
 W=14                                                   # the white line
 V=lambda *p:np.array(p,float)
+EYES=[(176,158,7,3.4),(462,216,8,3.6),(38,820,8.5,3.8),(512,862,8.5,3.8)]      # top to bottom: centre, half width, half height
 to=lambda a,b:(V(*b)-V(*a))/np.hypot(*(V(*b)-V(*a)))   # the direction from a to b
 xy=lambda p:f'{p[0]:.2f} {p[1]:.2f}'
 def bez(a,b,c,d,m=48): return [tuple((1-t)**3*V(*a)+3*t*(1-t)**2*V(*b)+3*t*t*(1-t)*V(*c)+t**3*V(*d)) for t in np.linspace(0,1,m+1)]
@@ -36,9 +37,9 @@ def bottom():
       L 410 1212 L 420 1240 L 336 1240 L 338 1070 C 306 1096 252 1098 216 1066 C 192 1083 177 1102 178 1128 L 180 1212 L 191 1240 L 105 1240 L 86 1122
       C 122 1066 30 958 116 912 C 108 890 110 864 122 840 C 124 868 130 892 152 892 Z"""),W,[(374,1094),(374,1260)],[(134,1134),(150,1260)])
 def third():
-    """faces left, reaches down past the rump below; its long horn stands up behind the goat above"""
+    """faces left, reaches down past the rump below; its horn stands up behind the goat above"""
     i,j=20,29; a=past(RUMP[i],RUMP[i+1],60); b=past(RUMP[j],RUMP[j-1],42)
-    return part(pen("""M 417 614 L 178 614 C 134 614 112 676 74 766 C 46 690 60 506 114 396 C 26 442 -26 640 24 770 L 0 886 L 3 901 L 36 904
+    return part(pen("""M 417 614 L 178 614 C 134 614 112 676 78 772 C 66 700 84 604 142 520 C 58 548 8 660 26 770 L 0 886 L 3 901 L 36 904
       C 32 932 42 958 66 976 C 58 950 58 926 61 902 L 100 824 C 114 796 133 762 158 762 C 181 762 190 784 191 812
       L 192 867 L 183 892 L 183 896 L 257 896 L 257 784 C 278 792 304 792 324 780 C 341 791 352 809 351 832 L 349 867 L 338 892 L 338 896 L 415 896 L 434 814
       C 408 776 """+xy(a)+' '+xy(RUMP[i]),RUMP[i+1:j+1],'C '+xy(b)+' 464 629 442 624 C 446 600 442 572 432 546 C 434 584 433 614 417 614 Z'),
@@ -60,6 +61,6 @@ def build():
     goats=[top(),second(),third(),bottom()]                                         # each lower goat covers the hooves on its back
     chins=[g.intersection(box(*b)).convex_hull for g,b in zip(goats,((135,180,184,240),(462,240,545,330),(-5,884,64,980),(452,930,545,1025)))]
     whole=unary_union(goats+chins+[box(105,1050,420,1240),box(100,520,190,700)])     # the cut runs straight past the beards and the foot is flat
-    cut=die(whole,W,45)
+    cut=die(whole,W,45); goats=[g.difference(slot(x-w,y-h,x+w,y+h,h)) for g,(x,y,w,h) in zip(goats,EYES)]
     return Sticker('stack','Goat stack','Three goats and a kid standing on one another, each a flat silhouette in its own colour: the bottom goat tucks in its chin, the next reaches down and the next looks out ahead, its horn curled over the kid on its back.',
                    cut,''.join(G(g,c) for g,c in zip(goats,(TOP,SECOND,THIRD,BOTTOM))),back=WHITE)

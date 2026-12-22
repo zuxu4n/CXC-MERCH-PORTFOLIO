@@ -1,7 +1,7 @@
 """Peek: a goat looking over the edge.
 
 Only the bone leans. Whatever a goat does with its head its pupils stay level with the ground, so the pupils, the lids
-and the cut are all dead level here, one ear hangs, and the skull and horns are tipped over between them."""
+and the cut are all dead level here, and the skull, the horns and the ears are tipped over between them."""
 from kit import *
 SKIN,HORN,EYE,PUPIL=VIOLET,BLACK,WHITE,BLACK
 LEAN=13                                                               # degrees the skull is tipped over
@@ -13,19 +13,21 @@ def horn(s):
     """one of the pair, s is -1 or 1. Two edges: the hollow one climbs slowly, the full one comes over the crest fast and meets it at a point"""
     f=lambda *p:[at(s*x,y) for x,y in p]
     return path(f((151,200),(148,330),(167,452),(214,552),(246,596)),f((246,596),(184,590),(101,528),(30,398),(-15,200)))
+EAR=curve([(0,46),(100,70),(195,88),(285,70),(360,16)])                         # how wide the ear is on its way out: thin where it joins, then a leaf
+def ear(*line): return rnd(taper(curve(line),np.interp(np.linspace(0,360,90),*zip(*EAR)),round_end=False),13)
 def eye(x,y,w=110,h=45,belly=.35):
     """hung from a level lid. The belly is under the pupil and the rest runs out behind it, so the shape is already looking"""
     b=w*belly; t=np.linspace(0,math.pi/2,50); q=lambda n:list(zip(np.cos(t)**(2/n),np.sin(t)**(2/n)))
     return Polygon([(x+b-b*c,y+h*s) for c,s in q(2.6)]+[(x+b+(w-b)*c,y+h*s) for c,s in q(1.9)[::-1]]).buffer(0)
 def build():
     # the head is one line, from the root of the high horn round to the root of the low one. A goat's skull is narrow: hardly wider
-    # than its horns at the top, a socket pushed out at each side, then in again fast towards the muzzle, with ears as long as it is wide between them
-    head=path([(-4,-348),(-105,-341),(-233,-361),(-365,-346),(-461,-289)],                           # the ear that is listening: a dip, a hump, a long run out
-              [(-461,-289),(-373,-280),(-251,-281),(-129,-286)],                                     # its underside, level
+    # than its horns at the top, a socket pushed out at each side, then in again fast towards the muzzle
+    head=path([(-4,-348),(-105,-341)],
               [(-129,-286),(-151,-220),(-193,-159),(-207,-115),(-189,-31),(-157,48)],                # temple, eye socket, cheek
               [(54,97),(117,40),(171,-30),(177,-80),(169,-166),(182,-245)],                          # the same on the low side
-              [(182,-245),(268,-223),(356,-161),(434,-87)],                                          # the ear that is not
-              [(434,-87),(420,-195),(338,-281),(224,-299),(122,-311)])
+              (122,-311))
+    # two ears, the same one twice: it stands out on the high side and hangs on the low side
+    head=inr(unary_union([head,ear((-90,-312),(-215,-344),(-345,-336),(-462,-280)),ear((138,-272),(262,-268),(366,-202),(434,-86))]),14)
     crown=lambda w,d:curve([at(-w,293-d),at(0,293),at(w,293-d)])                                     # where hair stops and horn starts
     head=rnd(head.union(Polygon(crown(126,10)+[(0,0)]).buffer(0)),11)
     pair=[horn(-1),horn(1)]

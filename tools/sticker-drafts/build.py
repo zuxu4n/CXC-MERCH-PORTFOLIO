@@ -21,12 +21,12 @@ KEYS='demoed long plush bitten relief'.split()+'goose moth stack snail doodle ov
 S=[importlib.import_module(k).build() for k in KEYS]
 # where each lies on the desk, all to one scale and none covering another: centre x, centre y, turn. The peeking goat looks over the long goat's back.
 # One desk for wide screens, a taller one for phones
-WIDE=(4260,2376,dict(demoed=(2715,914,6.2), long=(2097,1566,-2), plush=(3841,1616,-3.9), bitten=(1530,2192,-0.2), relief=(2947,271,-2.8),
-    goose=(3944,728,-2), moth=(3192,2006,2.1), stack=(3324,1074,2.6), snail=(1129,424,2.8), doodle=(722,1976,1.5),
-    overfit=(1156,1108,-0.7), fainted=(2036,401,0), win=(2199,2031,-0.9), peek=(2030,1178,-2), eyetest=(379,1053,-6.5)))
-TALL=(2028,5160,dict(demoed=(1707,3386,-6.2), long=(1005,2826,-2), plush=(393,2111,6.7), bitten=(1468,186,-4.9), relief=(579,271,6.4),
-    goose=(1724,2049,-4.1), moth=(1328,4825,-2.4), stack=(524,1110,1.3), snail=(1391,679,-0.9), doodle=(992,3359,-6.4),
-    overfit=(1301,4099,5.4), fainted=(452,3857,0), win=(602,4568,-6.8), peek=(938,2438,-2), eyetest=(1148,1545,6.7)))
+WIDE=(4368,2400,dict(demoed=(420,1335,0.2), long=(969,2118,-2), plush=(4015,1938,-6.4), bitten=(1370,532,-3.9), relief=(3293,2091,2.3),
+    goose=(4064,597,-4.1), moth=(3154,335,-0.8), stack=(3522,1180,-2.4), snail=(2263,501,-5.1), doodle=(1292,1060,0.4),
+    overfit=(2101,1263,6.9), fainted=(500,605,0), win=(2344,1970,-1.1), peek=(896,1731,-2), eyetest=(2886,1296,-0.6)))
+TALL=(2028,5148,dict(demoed=(290,1973,0.7), long=(1005,1302,-2), plush=(1670,2348,-4.1), bitten=(422,3832,-4), relief=(696,4895,5.2),
+    goose=(1711,3226,-6.6), moth=(492,382,-7), stack=(1124,3558,1.2), snail=(662,4339,4.6), doodle=(1014,1811,4.8),
+    overfit=(1007,2581,-4.2), fainted=(488,3101,0), win=(1506,331,3.3), peek=(932,915,-2), eyetest=(1665,4568,-2.3)))
 def spot(s,v,D):
     W,H,at=D; x,y,r=at[s.key]
     return f'--{v}x:{(x-s.box[2]/2)/W*100:.2f}%;--{v}y:{(y-s.box[3]/2)/H*100:.2f}%;--{v}w:{s.box[2]/W*100:.2f}%;--{v}r:{r}deg'
