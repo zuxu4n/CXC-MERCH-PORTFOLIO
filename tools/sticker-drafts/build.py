@@ -1,28 +1,43 @@
-"""Draws the five sticker drafts and lays them into ../../cxc-sticker-drafts.html.
+"""Draws the sticker drafts and lays them into ../../cxc-sticker-drafts.html.
    pip install numpy scipy pillow shapely contourpy svgpathtools ; python build.py
    The page's styles and script are taken from ../../cxc-stickers.html, so the two pages stay alike."""
-import re, html, urllib.parse
-import demoed, long, plush, bitten, relief
+import sys, re, html, struct, zlib, urllib.parse, importlib
+sys.dont_write_bytecode=True
 from kit import *
 ROOT=HERE+'/../..'
 src=open(ROOT+'/cxc-stickers.html').read()
 css=re.search(r'<style>(.*?)</style>',src,re.S).group(1)
 js=src[src.index('<div class="toast"'):]
+# the buttons promise 600 dpi, so the PNG says so itself: a pHYs chunk (23622 dots to the metre) straight after the 33 byte header.
+# Without it print software takes the picture for 72 dpi and opens it eight times too big
+dpi=b'pHYs'+struct.pack('>IIB',23622,23622,1); dpi=struct.pack('>I',9)+dpi+struct.pack('>I',zlib.crc32(dpi))
+plain="if(blob)save(blob,name+'.png'"; assert js.count(plain)==1
+js=js.replace(plain,f"if(blob)save(new Blob([blob.slice(0,33),new Uint8Array({list(dpi)}),blob.slice(33)],{{type:'image/png'}}),name+'.png'".replace(', ',','))
 lift=re.search(r'<filter id="lift".*?</filter>',src,re.S).group(0)
 icons=re.findall(r'(<svg viewBox="0 0 16 16".*?</svg>)</button>',src,re.S)[:3]
 fonts=re.search(r'<link rel="preconnect".*?rel="stylesheet">',src,re.S).group(0)
-S=[m.build() for m in (demoed,long,plush,bitten,relief)]
-# where each lies on the desk (2080 x 1400, all to one scale): centre x, centre y, turn, order
-LAY={'demoed':(350,400,-6,0),'plush':(985,425,5,1),'bitten':(1625,225,4,2),'relief':(1610,640,-3,3),'long':(1030,1075,-2,4)}
-DW,DH,K=2080,1400,1
-pile=''.join(f'<a class="pk" href="#s{i:02d}" draggable="false" aria-label="{i:02d} {s.name}" style="left:{(x-s.box[2]*K/2)/DW*100:.2f}%;top:{(y-s.box[3]*K/2)/DH*100:.2f}%;width:{s.box[2]*K/DW*100:.2f}%;aspect-ratio:{s.box[2]:.1f}/{s.box[3]:.1f};--r:{r}deg;--i:{z};z-index:{z}"><svg viewBox="0 0 {s.box[2]:.2f} {s.box[3]:.2f}" aria-hidden="true" focusable="false"><use href="#st-{s.key}" width="{s.box[2]:.2f}" height="{s.box[3]:.2f}"/></svg></a>'
-    for i,s in enumerate(S,1) for x,y,r,z in [LAY[s.key]])
+# the stickers in order. The number is part of the file name, so add new ones at the end
+KEYS='demoed long plush bitten relief'.split()+'goose moth stack snail doodle overfit fainted win peek eyetest'.split()
+S=[importlib.import_module(k).build() for k in KEYS]
+# where each lies on the desk, all to one scale and none covering another: centre x, centre y, turn. The peeking goat looks over the long goat's back.
+# One desk for wide screens, a taller one for phones
+WIDE=(4260,2376,dict(demoed=(2715,914,6.2), long=(2097,1566,-2), plush=(3841,1616,-3.9), bitten=(1530,2192,-0.2), relief=(2947,271,-2.8),
+    goose=(3944,728,-2), moth=(3192,2006,2.1), stack=(3324,1074,2.6), snail=(1129,424,2.8), doodle=(722,1976,1.5),
+    overfit=(1156,1108,-0.7), fainted=(2036,401,0), win=(2199,2031,-0.9), peek=(2030,1178,-2), eyetest=(379,1053,-6.5)))
+TALL=(2028,5160,dict(demoed=(1707,3386,-6.2), long=(1005,2826,-2), plush=(393,2111,6.7), bitten=(1468,186,-4.9), relief=(579,271,6.4),
+    goose=(1724,2049,-4.1), moth=(1328,4825,-2.4), stack=(524,1110,1.3), snail=(1391,679,-0.9), doodle=(992,3359,-6.4),
+    overfit=(1301,4099,5.4), fainted=(452,3857,0), win=(602,4568,-6.8), peek=(938,2438,-2), eyetest=(1148,1545,6.7)))
+def spot(s,v,D):
+    W,H,at=D; x,y,r=at[s.key]
+    return f'--{v}x:{(x-s.box[2]/2)/W*100:.2f}%;--{v}y:{(y-s.box[3]/2)/H*100:.2f}%;--{v}w:{s.box[2]/W*100:.2f}%;--{v}r:{r}deg'
+pile=''.join(f'<a class="pk" href="#s{i:02d}" draggable="false" aria-label="{i:02d} {s.name}" style="{spot(s,"d",WIDE)};{spot(s,"p",TALL)};--i:{i*.6:.1f};z-index:{int(s.key!="peek")};aspect-ratio:{s.box[2]:.1f}/{s.box[3]:.1f}"><svg viewBox="0 0 {s.box[2]:.2f} {s.box[3]:.2f}" aria-hidden="true" focusable="false"><use href="#st-{s.key}" width="{s.box[2]:.2f}" height="{s.box[3]:.2f}"/></svg></a>'
+    for i,s in enumerate(S,1))
 def section(i,s):
     x,y,w,h=s.box; box_=f'x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}"'
     cut=urllib.parse.quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{s.vb()}"><path d="{geo(s.cut,.3)}"/></svg>',safe='')
     b=''.join(f'<button class="exp{" ghost" if k=="copy" else ""}" type="button" data-dl="{k}" data-id="{s.key}" aria-label="{v} {s.name} as {f}"><span class="lbl"><b>{t}</b><small>{m}</small></span>{ic}</button>'
         for (k,v,f,t,m),ic in zip((('svg','Download','SVG','SVG','Vector'),('png','Download','PNG','PNG','600 dpi'),('copy','Copy','SVG','Copy','SVG')),icons))
-    return f'''<section class="st" id="s{i:02d}" data-key="{s.key}" style="--ar:{w/h:.4f}">
+    return f'''<section class="st{" wide" if w>3.4*h else ""}" id="s{i:02d}" data-key="{s.key}" style="--ar:{w/h:.4f}">
   <div class="big"><div class="tilt"><svg viewBox="{s.vb()}" role="img" aria-label="{html.escape(s.alt)}"><g filter="url(#lift)"><use href="#st-{s.key}" {box_}/></g></svg><div class="sheen" style="--cut:url('data:image/svg+xml,{cut}')"></div></div></div>
   <div class="tag"><h2><i>{i:02d}</i>{s.name}</h2><p>{s.mm[0]:.0f} × {s.mm[1]:.0f} mm</p><div class="dls">{b}</div></div>
 </section>'''
@@ -33,16 +48,18 @@ page=f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Sticker Drafts</title>
-<meta name="description" content="Five sticker drafts for CXC W27, each as an SVG and a 600 dpi PNG.">
+<meta name="description" content="Fifteen sticker drafts for CXC W27, each as an SVG and a 600 dpi PNG.">
 {fonts}
 <!-- Generated by tools/sticker-drafts/build.py. Edit the drawings there, not this file. One file, nothing beside it is needed. -->
 <style>{open(ROOT+'/nav.css').read()}</style>
 <style>{css}
-.pile{{aspect-ratio:{DW}/{DH}}}
+.top .pile{{width:min(100%,1480px);aspect-ratio:{WIDE[0]}/{WIDE[1]}}}
+.pk{{left:var(--dx);top:var(--dy);width:var(--dw);rotate:var(--dr)}}
+@media (max-width:760px){{.top .pile{{aspect-ratio:{TALL[0]}/{TALL[1]}}}.pk{{left:var(--px);top:var(--py);width:var(--pw);rotate:var(--pr)}}}}
 @media (min-width:761px){{.st{{--tall:clamp(300px,72vh,640px)}}}}
-#s02{{grid-template-columns:minmax(0,1080px)}}
-#s02 .big{{width:100%}}
-@media (min-width:761px){{#s02 .tag{{flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px 28px}}#s02 .tag p{{margin:0}}#s02 .dls{{flex:1 1 520px;grid-template-columns:repeat(3,minmax(0,1fr))}}}}
+.st.wide{{grid-template-columns:minmax(0,1080px)}}
+.st.wide .big{{width:100%}}
+@media (min-width:761px){{.st.wide .tag{{flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px 28px}}.st.wide .tag p{{margin:0}}.st.wide .dls{{flex:1 1 520px;grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 </style>
 </head>
 <body>
