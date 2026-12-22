@@ -1,8 +1,8 @@
 """Draws the five sticker drafts and lays them into ../../cxc-sticker-drafts.html.
-   pip install numpy shapely fonttools uharfbuzz contourpy svgpathtools ; python build.py
+   pip install numpy scipy pillow shapely contourpy svgpathtools ; python build.py
    The page's styles and script are taken from ../../cxc-stickers.html, so the two pages stay alike."""
 import re, html, urllib.parse
-import demoed, minimum, organic, noodles, captcha
+import demoed, long, plush, bitten, relief
 from kit import *
 ROOT=HERE+'/../..'
 src=open(ROOT+'/cxc-stickers.html').read()
@@ -11,10 +11,10 @@ js=src[src.index('<div class="toast"'):]
 lift=re.search(r'<filter id="lift".*?</filter>',src,re.S).group(0)
 icons=re.findall(r'(<svg viewBox="0 0 16 16".*?</svg>)</button>',src,re.S)[:3]
 fonts=re.search(r'<link rel="preconnect".*?rel="stylesheet">',src,re.S).group(0)
-S=[m.build() for m in (demoed,minimum,organic,noodles,captcha)]
-# where each lies on the desk (1580 x 1190, all to one scale): centre x, centre y, turn, order
-LAY={'noodles':(262,345,-5,1),'organic':(786,250,4,0),'captcha':(1310,350,5,2),'minimum':(1120,900,-3,3),'demoed':(480,850,-6,4)}
-DW,DH,K=1580,1190,.76
+S=[m.build() for m in (demoed,long,plush,bitten,relief)]
+# where each lies on the desk (2080 x 1400, all to one scale): centre x, centre y, turn, order
+LAY={'demoed':(350,400,-6,0),'plush':(985,425,5,1),'bitten':(1625,225,4,2),'relief':(1610,640,-3,3),'long':(1030,1075,-2,4)}
+DW,DH,K=2080,1400,1
 pile=''.join(f'<a class="pk" href="#s{i:02d}" draggable="false" aria-label="{i:02d} {s.name}" style="left:{(x-s.box[2]*K/2)/DW*100:.2f}%;top:{(y-s.box[3]*K/2)/DH*100:.2f}%;width:{s.box[2]*K/DW*100:.2f}%;aspect-ratio:{s.box[2]:.1f}/{s.box[3]:.1f};--r:{r}deg;--i:{z};z-index:{z}"><svg viewBox="0 0 {s.box[2]:.2f} {s.box[3]:.2f}" aria-hidden="true" focusable="false"><use href="#st-{s.key}" width="{s.box[2]:.2f}" height="{s.box[3]:.2f}"/></svg></a>'
     for i,s in enumerate(S,1) for x,y,r,z in [LAY[s.key]])
 def section(i,s):
@@ -24,7 +24,7 @@ def section(i,s):
         for (k,v,f,t,m),ic in zip((('svg','Download','SVG','SVG','Vector'),('png','Download','PNG','PNG','600 dpi'),('copy','Copy','SVG','Copy','SVG')),icons))
     return f'''<section class="st" id="s{i:02d}" data-key="{s.key}" style="--ar:{w/h:.4f}">
   <div class="big"><div class="tilt"><svg viewBox="{s.vb()}" role="img" aria-label="{html.escape(s.alt)}"><g filter="url(#lift)"><use href="#st-{s.key}" {box_}/></g></svg><div class="sheen" style="--cut:url('data:image/svg+xml,{cut}')"></div></div></div>
-  <div class="tag"><h2><i>{i:02d}</i>{s.name}</h2><p>{s.kind} · {s.mm[0]:.0f} × {s.mm[1]:.0f} mm</p><div class="dls">{b}</div></div>
+  <div class="tag"><h2><i>{i:02d}</i>{s.name}</h2><p>{s.mm[0]:.0f} × {s.mm[1]:.0f} mm</p><div class="dls">{b}</div></div>
 </section>'''
 mark=f'<svg viewBox="0 0 559 163" aria-hidden="true">{logo(0,0,559,"currentColor")}</svg>'
 page=f'''<!doctype html>
@@ -40,6 +40,9 @@ page=f'''<!doctype html>
 <style>{css}
 .pile{{aspect-ratio:{DW}/{DH}}}
 @media (min-width:761px){{.st{{--tall:clamp(300px,72vh,640px)}}}}
+#s02{{grid-template-columns:minmax(0,1080px)}}
+#s02 .big{{width:100%}}
+@media (min-width:761px){{#s02 .tag{{flex-direction:row;align-items:center;flex-wrap:wrap;gap:20px 28px}}#s02 .tag p{{margin:0}}#s02 .dls{{flex:1 1 520px;grid-template-columns:repeat(3,minmax(0,1fr))}}}}
 </style>
 </head>
 <body>
