@@ -1,14 +1,14 @@
 """Peek: a goat looking over the edge.
 
-Only the bone leans. Whatever a goat does with its head its pupils stay level with the ground, so the pupils, the lids
-and the cut are all dead level here, and the skull, the horns and the ears are tipped over between them."""
+The whole head is tipped over in one piece, eyes and all. Only the edge is level."""
 from kit import *
 SKIN,HORN,EYE,PUPIL=VIOLET,BLACK,WHITE,BLACK
 LEAN=13                                                               # degrees the skull is tipped over
+UP=38                                                                 # how far it has come up: just enough for both eyes to clear the edge
 RIM=13                                                                # violet left showing round the horns, so they hold on a black lid
 def at(x,y,c=(-20,-64)):                                              # a point on the leaning skull: x across the brow, y up the forehead
     t=math.radians(LEAN); return c[0]+x*math.cos(t)+y*math.sin(t),c[1]+x*math.sin(t)-y*math.cos(t)
-def above(g): return g.intersection(box(-2000,-2000,2000,0))          # the edge it is standing behind is y=0
+def above(g): return move(g,0,-UP).intersection(box(-2000,-2000,2000,0))      # the edge it is standing behind is y=0
 def horn(s):
     """one of the pair, s is -1 or 1. Two edges: the hollow one climbs slowly, the full one comes over the crest fast and meets it at a point"""
     f=lambda *p:[at(s*x,y) for x,y in p]
@@ -32,7 +32,7 @@ def build():
     head=rnd(head.union(Polygon(crown(126,10)+[(0,0)]).buffer(0)),11)
     pair=[horn(-1),horn(1)]
     horns=unary_union([rnd(h.buffer(-RIM,join_style=2,mitre_limit=20),1.5) for h in pair]).difference(Polygon(crown(190,22)+[at(400,-200),at(-400,-200)]).buffer(0))
-    eyes=[(-196,-108),(48,-36)]                                                                      # where each lid starts. The edge cuts the low eye
+    tip=lambda g,x,y:above(turn(g,LEAN,(x+45,y+8))); eyes=[(-196,-108),(48,-36)]                     # where each lid starts
     cut=above(inr(unary_union([head]+[rnd(h,6) for h in pair]),8))
     return Sticker('peek','Peek','A violet goat with black horns, head tipped to one side, looking past you over a straight edge.',cut,
-                   G(horns,HORN)+''.join(G(above(eye(x,y)),EYE)+G(slot(x+11,y+7,x+78,y+27,5),PUPIL) for x,y in eyes),back=SKIN)
+                   G(above(horns),HORN)+''.join(G(tip(eye(x,y),x,y),EYE)+G(tip(slot(x+11,y+7,x+78,y+27,5),x,y),PUPIL) for x,y in eyes),back=SKIN)

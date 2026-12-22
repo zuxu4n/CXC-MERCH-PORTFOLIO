@@ -32,15 +32,13 @@ def build():
     middle=LineString(curve([head(36,2),(x+59,y+62),(x+12,y+129),(x-116,y+172)])); rings=unary_union([across(middle,t,RING) for t in RINGS])
     # the ear hangs by its own weight, well clear of the horn
     lobe=(x-118,y+96); ear=path([(x-58,y-34),(x-98,y+20),lobe],[lobe,(x-74,y+76),(x-38,y+38),(x-30,y-14)])
-    # the beard still stands up off the tip of the chin, only just. It is hair, so it is the colour of the hide: in black it is a second horn
-    bx,by=chin; beard=path([(bx-34,by+19),(bx-38,by-10),(bx-22,by-50),(bx+16,by-86)],[(bx+16,by-86),(bx+6,by-44),(bx+8,by+4)])
     tail=path([(-23,-97),(-52,-62),(-84,0)],[(-84,0),(-16,-33),(-1,-79)]).intersection(above)
     shins,toes=zip(*[leg(q) for q in LEGS])
     eye=move(slot(-18,-7,18,7,7),*head(70,32)); mouth=LineString([head(262,50),head(178,50)]).buffer(LIPS/2,cap_style=2)
-    hide=unary_union([body,ear,tail,beard,*shins]); hide=hide.difference(eye).difference(mouth)
+    hide=unary_union([body,ear,tail,*shins]); hide=hide.difference(eye).difference(mouth)
     # cut: stiff tabs round the legs, a thin even edge round the rest, and nothing at all under the goat: the floor is the cut
     tabs=[box(a-21-EDGE,SOLE-EDGE,b+21+EDGE,-300) for a,b in (LEGS[:2],LEGS[2:])]; trunk=inr(unary_union([unary_union([body,tail,box(-60,-8,100,0)]).buffer(EDGE,quad_segs=48),*tabs]),18)
-    rest=unary_union([ear,horn,beard]).buffer(EDGE,quad_segs=48)
+    rest=unary_union([ear,horn]).buffer(EDGE,quad_segs=48)
     cut=rnd(solid(inr(trunk.union(rest),13)).intersection(above),5)
     g=lambda a,c:G(size(a,SCALE),c)
     return Sticker('fainted','Fainted','A magenta goat lying flat on its back, four legs straight up in the air, its ringed black horn resting on the floor.',

@@ -30,8 +30,8 @@ def build():
     # the bird in one outline: bill, brow, crown, nape, straight neck, straight back, tail, straight underside, breast, throat, chin
     bird=Polygon(curve([head(-172,8.4),head(-118,-11),head(-76,-23),brow])+curve([poll,head(67,-8),head(60,16),on(0,344)])+[NAPE,on(end+17,0),on(end+13,-14),vent]
         +curve([*(breast(f) for f in np.linspace(touch,math.pi,8)),on(-122,-4),on(-86,58),on(-76,150),on(-72,270)])+[chin,lip]).buffer(0)
-    # white strap: a slot laid along the neck, from behind the eye down and out through the throat
-    strap=unary_union([Polygon([on(-110,274),on(-28,274),on(-28,386),on(-72,386),chin,(chin[0]-40,chin[1]+40*tan(HANG)+1)]),Point(on(-50,386)).buffer(22,quad_segs=64)])
+    # the white cheek: a slab laid along the neck behind the eye, with black the whole way round so it never runs into the vinyl
+    strap=unary_union([rnd(slab(-58,-22,266,420),4).intersection(slab(-900,900,0,388)),Point(on(-40,388)).buffer(18,quad_segs=64)])
     black=bird.intersection(slab(-900,900,0,900)).difference(strap); low=bird.intersection(slab(-900,900,-900,0))
     # the wing tip lies over the root of the tail, so the white of the rump only shows underneath
     tail=low.intersection(Polygon([on(end-78,10),on(end+90,10),on(end+90,-300),on(end-190,-300)]))

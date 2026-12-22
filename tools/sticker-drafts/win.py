@@ -3,6 +3,7 @@ where it falls fast enough to leave a wider strip behind, you can see the blue."
 from kit import *
 CW,CH,LW,R,MARGIN=150,206,4,12,16             # card, line, corner, white edge round the picture
 VX,GRAV,KEEP,FLOOR,STEPS=11,1.35,.76,330,65
+STEP=8.4                                      # the least one copy may sit above or below the last. Closer than this they share a line, as they did on a screen
 FACE,U='''
 .##.........##.
 ##...........##
@@ -30,7 +31,7 @@ def build():
     card,inner=block(CW,CH,R,R,R,R),block(CW-2*LW,CH-2*LW,R-LW+1,R-LW+1,R-LW+1,R-LW+1,LW,LW); back=block(CW-2*MARGIN,CH-2*MARGIN,5,5,5,5,MARGIN,MARGIN)
     x=y=vy=0.; pos=[]
     for _ in range(STEPS):
-        pos.append((x,y)); x+=VX; vy+=GRAV; y+=vy
+        pos.append((x,y if not pos or abs(y-pos[-1][1])>=STEP else pos[-1][1])); x+=VX; vy+=GRAV; y+=vy
         if y>FLOOR: y,vy=FLOOR,-vy*KEEP
     ink,blue,cover=[],[],Polygon()
     for X,Y in reversed(pos):                                  # from the front card back: only what still shows

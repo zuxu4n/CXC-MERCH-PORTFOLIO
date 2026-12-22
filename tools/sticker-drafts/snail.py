@@ -45,4 +45,7 @@ def wheel(seed=3,slip=4.5):
 def build():
     body=rough(animal().simplify(.3),2,80,8,8).simplify(1.8); body=rnd(inr(body,6),6); shell=Point(CX,CY).buffer(R+13,quad_segs=64)
     cut=solid(inr(solid(body.buffer(EDGE,quad_segs=32).union(shell)),14))
+    # two holes punched for eyes, and one flat snip of a mouth: it has been waiting a while
+    eyes=[rough(Point(x,y).buffer(9),1.1,14,5+i,4) for i,(x,y) in enumerate(((589,-438),(775,-385)))]
+    body=body.difference(unary_union(eyes+[Polygon([(688,-150),(742,-163),(743,-155),(690,-141)])]))
     return Sticker('snail','Snail','A black snail whose shell is a rainbow wait wheel, all cut out of coloured paper.',cut,G(body.difference(shell),BODY)+''.join(G(g,c) for g,c in wheel()),VINYL)
