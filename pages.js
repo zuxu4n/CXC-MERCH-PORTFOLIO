@@ -58,10 +58,11 @@ window.CXC_PAGES = [
     href: 'cxc-stickers.html',
     title: 'Stickers',
     designs: [
-      { name: '0.51',     href: '#detect', img: 'assets/index/sticker-detect.webp' },
-      { name: 'I Demoed', href: '#demoed', img: 'assets/index/sticker-demoed.webp' },
-      { name: 'On Brand', href: '#brand',  img: 'assets/index/sticker-brand.webp' },
-      { name: 'Strata',   href: '#strata', img: 'assets/index/sticker-strata.webp' }
+      { name: '0.51',      href: '#detect', img: 'assets/index/sticker-detect.webp' },
+      { name: 'I Demoed',  href: '#demoed', img: 'assets/index/sticker-demoed.webp' },
+      { name: 'On Brand',  href: '#brand',  img: 'assets/index/sticker-brand.webp' },
+      { name: 'Live Demo', href: '#cable',  img: 'assets/index/sticker-cable.webp' },
+      { name: 'Strata',    href: '#strata', img: 'assets/index/sticker-strata.webp' }
     ]
   }
 ];
