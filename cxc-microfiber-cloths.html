@@ -44,8 +44,8 @@ a{color:inherit}
 
 /* ── under the top bar: logo + cloth selector ──────── */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;padding-top:clamp(8px,1.6vw,24px)}
-.hero-logo{display:block;width:min(100%,540px);aspect-ratio:559/163;fill:var(--dark)}
-.xlink{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
+.hero-logo{display:block;width:min(100%,380px);aspect-ratio:559/163;fill:var(--dark)}
+.xlink{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:12px 16px 12px 18px;background:var(--black);color:var(--smoke);
   font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .15s}
 .xlink:hover{background:var(--blue)}
 .xlink:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -53,26 +53,21 @@ a{color:inherit}
 .xlink.pdf{background:var(--blue)}
 .xlink.pdf:hover{background:var(--black)}
 .xlink.pdf svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5}
-.hero-r{position:relative;min-height:430px;container-type:inline-size}
-.fan{--cw:min(264px,33cqi);position:absolute;left:50%;bottom:24px;width:0;height:0}
+.hero-r{position:relative;min-height:300px;container-type:inline-size}
+.fan{--cw:min(184px,30cqi);position:absolute;left:50%;bottom:18px;width:0;height:0}
 .card{position:absolute;left:calc(var(--cw) / -2);bottom:0;width:var(--cw);display:block;transform-origin:50% 200%;z-index:var(--z);
   transform:rotate(calc(var(--r) * var(--k,1)));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-36px);z-index:9}
+.card:hover,.card:focus-visible{transform:rotate(calc(var(--r) * var(--k,1))) translateY(-26px);z-index:9}
 .card .lbl{position:absolute;left:50%;top:0;transform:translate(-50%,-110%);font:400 12px var(--mono);letter-spacing:.1em;background:var(--black);color:var(--smoke);padding:4px 9px;opacity:0;transition:opacity .25s;white-space:nowrap;pointer-events:none}
 .card:hover .lbl,.card:focus-visible .lbl{opacity:1}
 .card:focus-visible{outline:none}
 
-/* ── cloths ──────────────────────────── */
-main{padding-bottom:136px}
-main section{padding-top:120px}
-.design{
-  /* a cloth is at most as wide as the CXC logo up top, and never taller than the screen; it keeps to the page edge,
-     its text beside it */
-  --art:clamp(320px,calc((100vh - 150px) * .8537),540px);
-  display:grid;grid-template-columns:var(--art) minmax(0,520px);justify-content:start;gap:clamp(32px,5vw,84px);align-items:center}
-@supports (height:100svh){.design{--art:clamp(320px,calc((100svh - 150px) * .8537),540px)}}
-.design.rev{grid-template-columns:minmax(0,520px) var(--art);justify-content:end}
-.design.rev .stage{order:2}
+/* ── cloths: two across, each with its text beside it; one across on a phone ── */
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.6vh,48px) clamp(24px,3.4vw,56px);
+  max-width:1640px;margin:0 auto;padding:clamp(36px,6vh,60px) clamp(16px,2.6vw,40px) 104px}   /* the sides: the same as the top bar's */
+main section{min-width:0;scroll-margin-top:24px}
+.design{--art:clamp(190px,20vw,300px);
+  display:grid;grid-template-columns:var(--art) minmax(0,400px);gap:clamp(18px,2.2vw,32px);align-items:center}
 .stage{position:relative;perspective:1600px}
 .tilt{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .cloth{position:relative}
@@ -81,51 +76,69 @@ main section{padding-top:120px}
   background:radial-gradient(circle at var(--sx,35%) var(--sy,25%),rgba(255,255,255,.55),rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 58%);
   mix-blend-mode:soft-light;opacity:0;transition:opacity .45s}
 .stage:hover .sheen{opacity:1}
-.desc{font:400 16px/1.8 var(--mono);color:var(--dark);letter-spacing:.005em;max-width:52ch}
+.desc{font:400 14px/1.7 var(--mono);color:var(--dark);letter-spacing:.005em;max-width:52ch}
 .desc code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px}
-.loading .cloth{min-height:200px}
+.loading .cloth{aspect-ratio:700/820}
 /* 02, 04 and 06 print on both sides: the two faces share one spot and turn over together */
 .flip{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .flip>.cloth{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip>.back{transform:rotateY(180deg)}
 .flipped .flip{transform:rotateY(180deg)}
 .stage.turns{cursor:pointer}
-.sides{display:inline-flex;margin-top:28px;border:1px solid var(--black)}
-.sides button{min-height:42px;padding:0 20px;border:0;background:transparent;color:var(--black);font:400 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
+.sides{display:inline-flex;margin-top:16px;border:1px solid var(--black)}
+.sides button{min-height:34px;padding:0 15px;border:0;background:transparent;color:var(--black);font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
 .sides button+button{border-left:1px solid var(--black)}
 .sides button:hover{background:rgba(16,16,16,.07)}
 .sides button[aria-pressed="true"]{background:var(--black);color:var(--smoke);cursor:default}
 
 /* ── downloads, under each cloth ─────── */
 .info{container-type:inline-size}
-.dls{margin-top:36px;max-width:460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.dls h3{grid-column:1/-1;font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
-.exp{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:0 14px 0 16px;border:0;font:inherit;text-align:left;
+.dls{margin-top:20px;max-width:400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.dls h3{grid-column:1/-1;font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:4px}
+.exp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:0 10px 0 12px;border:0;font:inherit;text-align:left;
   background:var(--black);color:var(--smoke);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
-.exp .lbl{display:inline-flex;align-items:baseline;gap:7px;min-width:0}
-.exp b{font:800 18px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
-.exp small{font:400 11.5px/1 var(--mono);letter-spacing:.1em;opacity:.78}
-.exp svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
+.exp .lbl{display:inline-flex;align-items:baseline;gap:6px;min-width:0}
+.exp b{font:800 14px/1 var(--grot);letter-spacing:-.015em;white-space:nowrap}
+.exp small{font:400 10px/1 var(--mono);letter-spacing:.1em;opacity:.78}
+.exp svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.5}
 .exp:hover{background:var(--blue)}
 .exp.pri{background:var(--blue)}
 .exp.pri:hover{background:var(--blue-d)}
 .exp[disabled]{opacity:.55;cursor:progress}
-@container (max-width:379px){.dls{grid-template-columns:minmax(0,1fr)}}
+/* beside a narrow cloth the files go by format alone */
+@container (max-width:259px){
+  .desc{font-size:13px}
+  .exp:not([data-x="mock"]) b,.exp[data-x="mock"] small{display:none}
+  .exp small{font:800 14px/1 var(--grot);letter-spacing:-.015em;opacity:1}
+}
 .toast{position:fixed;left:50%;bottom:24px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--black);color:var(--smoke);
   font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:980px){
+/* on a narrower screen the files go under the cloth and its text, four across and by format alone */
+@media (max-width:899px){
+  .design{--art:clamp(140px,21vw,190px);grid-template-columns:var(--art) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:12px 16px;align-items:start}
+  .info{display:contents}
+  .stage{grid-row:1/span 2}
+  .desc{grid-column:2;font-size:12.5px;line-height:1.6}
+  .sides{grid-column:2;justify-self:start;margin-top:0}
+  .dls{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin-top:2px}
+  .exp{justify-content:center;min-height:40px;padding:0 6px}
+  .exp svg,.exp:not([data-x="mock"]) b,.exp[data-x="mock"] small{display:none}
+  .exp small{font:800 13.5px/1 var(--grot);letter-spacing:-.015em;opacity:1}
+}
+@media (max-width:720px){
   .hero{grid-template-columns:1fr;padding-top:clamp(20px,4vw,32px)}
-  .hero-r{min-height:400px}
-  .design,.design.rev{grid-template-columns:minmax(0,var(--art));justify-content:start}
-  .design.rev .stage{order:0}
+}
+@media (max-width:699px){
+  main{grid-template-columns:minmax(0,1fr);row-gap:40px}
+  .design{--art:clamp(150px,44vw,220px)}
 }
 @media (max-width:620px){
-  .fan{--cw:140px}
+  .fan{--cw:112px}
   .card{--k:.7}
-  .hero-r{min-height:300px;overflow:hidden;margin-inline:-8px}
-  main section{padding-top:88px}
+  .hero-logo{width:min(62%,380px)}
+  .hero-r{min-height:204px;overflow:hidden;margin-inline:-8px}
 }
 /* ── print: one actual-size cloth per page, straight cut edges (Ctrl+P or headless) ── */
 .print{display:none}
@@ -195,7 +208,7 @@ main section{padding-top:120px}
 
 <main>
 <!-- 01 ─────────────────────────────── -->
-<section class="wrap" id="d1">
+<section id="d1">
   <div class="design">
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="terrain"></div></div>
@@ -207,8 +220,8 @@ main section{padding-top:120px}
 </section>
 
 <!-- 02 ─────────────────────────────── -->
-<section class="wrap" id="d2">
-  <div class="design rev">
+<section id="d2">
+  <div class="design">
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="spec"></div><div class="cloth back" data-cloth="spec" data-side="back" aria-hidden="true"></div></div></div>
     </div>
@@ -220,7 +233,7 @@ main section{padding-top:120px}
 </section>
 
 <!-- 03 ─────────────────────────────── -->
-<section class="wrap" id="d3">
+<section id="d3">
   <div class="design">
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="cache"></div></div>
@@ -232,8 +245,8 @@ main section{padding-top:120px}
 </section>
 
 <!-- 04 ─────────────────────────────── -->
-<section class="wrap" id="d4">
-  <div class="design rev">
+<section id="d4">
+  <div class="design">
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="runtime"></div><div class="cloth back" data-cloth="runtime" data-side="back" aria-hidden="true"></div></div></div>
     </div>
@@ -245,7 +258,7 @@ main section{padding-top:120px}
 </section>
 
 <!-- 05 ─────────────────────────────── -->
-<section class="wrap" id="d5">
+<section id="d5">
   <div class="design">
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="inference"></div></div>
@@ -257,8 +270,8 @@ main section{padding-top:120px}
 </section>
 
 <!-- 06 ─────────────────────────────── -->
-<section class="wrap" id="d6">
-  <div class="design rev">
+<section id="d6">
+  <div class="design">
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="descent"></div><div class="cloth back" data-cloth="descent" data-side="back" aria-hidden="true"></div></div></div>
     </div>
@@ -273,13 +286,12 @@ main section{padding-top:120px}
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 <script>
 /* a cloth picked on the main page (#runtime) comes first, and the page opens at its top: no element has that id,
-   so the browser does not scroll. The stage keeps alternating sides down the page. */
+   so the browser does not scroll */
 (function(){
   var k='';try{k=decodeURIComponent(location.hash.slice(1))}catch(e){}
   var m=document.querySelector('main');if(!k||!m||!window.CSS)return;
   var c=m.querySelector('[data-cloth="'+CSS.escape(k)+'"]'),s=c&&c.closest('main>section');if(!s)return;
   m.insertBefore(s,m.firstElementChild);
-  [].forEach.call(m.querySelectorAll('main>section>.design'),function(d,i){d.classList.toggle('rev',i%2===1)});
 })();
 </script>
 

@@ -24,7 +24,7 @@
 :root{--grey:#E8E8E8;--dark:#333130;--black:#101010;--blue:#1B66FF;
   --mono:'Atkinson Hyperlegible Mono',ui-monospace,Menlo,Consolas,monospace;
   --grot:'Alte Haas Grotesk','Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
-  --pad:clamp(16px,2.6vw,40px);--bar:calc(40px + 1.6 * clamp(14px,2vw,30px));color-scheme:light}   /* --bar: the top bar, see nav.css */
+  --pad:clamp(16px,2.6vw,40px);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 *{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -32,27 +32,36 @@ body{background-color:var(--grey);color:var(--black);font-family:var(--grot);-we
   background-image:linear-gradient(rgba(16,16,16,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(16,16,16,.045) 1px,transparent 1px);background-size:88px 88px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,96px)}
-.pc{--side:clamp(250px,22vw,300px);display:grid;justify-content:center;align-items:end;gap:clamp(20px,3vw,48px);
-  grid-template-columns:minmax(0,min(1160px,calc((100vh - var(--bar) - var(--pad)) * 4 / 3))) var(--side)}
+/* all nine in view: three across, two on a narrower screen and on a phone. Under each mockup its name, its ink and
+   its files, and beside them the flat artwork */
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5.6vh,56px) clamp(16px,1.9vw,28px);
+  max-width:1640px;margin:0 auto;padding:clamp(4px,.8vw,12px) var(--pad) clamp(48px,8vh,96px)}
+.pc{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0;container-type:inline-size}      /* in a row the files line up, whatever stands over them */
 .shot{display:block;width:100%;height:auto;background:#d9dadc}
-.tag{display:flex;flex-direction:column;gap:18px;min-width:0}
-.tag h2{display:flex;align-items:baseline;gap:12px;font:800 30px/1.05 var(--grot);letter-spacing:-.03em;word-spacing:.07em}
-.tag i{font:700 12px/1 var(--mono);letter-spacing:.1em;color:var(--blue)}
-.tag p{margin-top:-10px;font:400 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dark)}
-.flat{aspect-ratio:170/120;background:var(--bg);border:4px solid var(--trim);border-radius:17.6%/25%;overflow:hidden;filter:drop-shadow(0 1px 1.5px rgba(16,16,16,.28))}
+.tag{display:grid;grid-template-columns:minmax(0,1fr) 28%;grid-template-rows:auto auto 1fr;column-gap:clamp(10px,1.1vw,16px);min-width:0}
+.tag h2{display:flex;align-items:baseline;gap:9px;font:800 22px/1.05 var(--grot);font-size:clamp(18px,5.6cqi,22px);letter-spacing:-.03em;word-spacing:.07em}
+.tag i{font:700 11px/1 var(--mono);letter-spacing:.1em;color:var(--blue)}
+.tag p{margin-top:6px;font:400 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dark)}
+.tag p span{white-space:nowrap}
+.flat{grid-area:1/2/4/3;align-self:start;aspect-ratio:170/120;background:var(--bg);border:2px solid var(--trim);border-radius:17.6%/25%;overflow:hidden;
+  filter:drop-shadow(0 1px 1.5px rgba(16,16,16,.28))}
 .flat img{display:block;width:100%;height:100%}
 .flat.r19{border-radius:11.2%/15.8%}   /* 06 to 09: the corners of the pouch in their mockups, 19 mm */
-.dls{display:grid;gap:6px}
-.exp{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 14px;background:var(--black);color:#fff;text-decoration:none;transition:background .15s}
+.dls{align-self:end;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:12px}
+.exp{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:30px;padding:0 8px 0 9px;background:var(--black);color:#fff;text-decoration:none;transition:background .15s}
 .exp:hover{background:var(--blue)}
-.exp span{display:flex;align-items:baseline;gap:10px}
-.exp b{font:800 15px/1 var(--grot);letter-spacing:-.01em}
-.exp small{font:400 11px/1 var(--mono);letter-spacing:.06em;color:#d8d8d8}
-.exp:hover small{color:#fff}
-.exp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
-@media (max-width:860px){.pc{grid-template-columns:minmax(0,1fr);gap:18px}.shot{width:calc(100% + 2 * var(--pad));margin-inline:calc(var(--pad) * -1)}
-  .dls{grid-template-columns:repeat(3,minmax(0,1fr))}.exp{padding:0 12px}.exp small{display:none}}
+.exp b{font:800 12.5px/1 var(--grot);letter-spacing:-.01em}
+.exp svg{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media (max-width:979px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:619px){main{row-gap:30px}}
+/* a narrow card names its files by format alone, and a narrower one, on a phone, leaves the flat artwork out */
+@container (max-width:279px){.exp{justify-content:center}.exp svg{display:none}}
+@container (max-width:259px){
+  .tag{grid-template-columns:minmax(0,1fr)}
+  .tag h2{gap:7px;font-size:clamp(14px,9cqi,20px)}
+  .flat{display:none}
+}
+@media (pointer:coarse){.exp{min-height:40px}.exp b{font-size:13.5px}}      /* under a finger */
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -68,7 +77,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h01"><i>01</i>Long C</h2>
     <p>Black ink</p>
     <div class="flat" style="--bg:#E3D9C6;--trim:#141414"><img src="downloads/pouch/cxc-pouch-01-long-c.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.svg" download aria-label="Download Long C as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.pdf" download aria-label="Download Long C as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.png" download aria-label="Download Long C as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.svg" download aria-label="Download Long C as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.pdf" download aria-label="Download Long C as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-01-long-c.png" download aria-label="Download Long C as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="tab" aria-labelledby="h02">
@@ -77,7 +86,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h02"><i>02</i>Tab</h2>
     <p>Blue ink</p>
     <div class="flat" style="--bg:#DADCDE;--trim:#141414"><img src="downloads/pouch/cxc-pouch-02-tab.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.svg" download aria-label="Download Tab as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.pdf" download aria-label="Download Tab as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.png" download aria-label="Download Tab as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.svg" download aria-label="Download Tab as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.pdf" download aria-label="Download Tab as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-02-tab.png" download aria-label="Download Tab as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="double" aria-labelledby="h03">
@@ -86,7 +95,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h03"><i>03</i>Double</h2>
     <p>Transparent blue ink</p>
     <div class="flat" style="--bg:#E6E4DE;--trim:#FFFFFF"><img src="downloads/pouch/cxc-pouch-03-double.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-03-double.svg" download aria-label="Download Double as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-03-double.pdf" download aria-label="Download Double as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-03-double.png" download aria-label="Download Double as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-03-double.svg" download aria-label="Download Double as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-03-double.pdf" download aria-label="Download Double as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-03-double.png" download aria-label="Download Double as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="tape" aria-labelledby="h04">
@@ -95,7 +104,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h04"><i>04</i>Tape</h2>
     <p>Black ink</p>
     <div class="flat" style="--bg:#C2603F;--trim:#141414"><img src="downloads/pouch/cxc-pouch-04-tape.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.svg" download aria-label="Download Tape as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.pdf" download aria-label="Download Tape as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.png" download aria-label="Download Tape as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.svg" download aria-label="Download Tape as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.pdf" download aria-label="Download Tape as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-04-tape.png" download aria-label="Download Tape as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="corners" aria-labelledby="h05">
@@ -104,7 +113,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h05"><i>05</i>Corners</h2>
     <p>Blue ink</p>
     <div class="flat" style="--bg:#DADCDD;--trim:#FFFFFF"><img src="downloads/pouch/cxc-pouch-05-corners.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.svg" download aria-label="Download Corners as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.pdf" download aria-label="Download Corners as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.png" download aria-label="Download Corners as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.svg" download aria-label="Download Corners as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.pdf" download aria-label="Download Corners as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-05-corners.png" download aria-label="Download Corners as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="stuff-zip" aria-labelledby="h06">
@@ -113,7 +122,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h06"><i>06</i>stuff.zip</h2>
     <p>Blue and white ink</p>
     <div class="flat r19" style="--bg:#D3CAB7;--trim:#F2EEE6"><img src="downloads/pouch/cxc-pouch-06-stuff-zip.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.svg" download aria-label="Download stuff.zip as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.pdf" download aria-label="Download stuff.zip as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.png" download aria-label="Download stuff.zip as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.svg" download aria-label="Download stuff.zip as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.pdf" download aria-label="Download stuff.zip as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-06-stuff-zip.png" download aria-label="Download stuff.zip as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="handle-with-care" aria-labelledby="h07">
@@ -122,16 +131,16 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h07"><i>07</i>Handle With Care</h2>
     <p>Black and blue ink</p>
     <div class="flat r19" style="--bg:#D3CAB7;--trim:#F2EEE6"><img src="downloads/pouch/cxc-pouch-07-handle-with-care.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.svg" download aria-label="Download Handle With Care as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.pdf" download aria-label="Download Handle With Care as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.png" download aria-label="Download Handle With Care as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.svg" download aria-label="Download Handle With Care as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.pdf" download aria-label="Download Handle With Care as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-07-handle-with-care.png" download aria-label="Download Handle With Care as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="peek" aria-labelledby="h08">
   <img class="shot" src="assets/pouch/08-peek.jpg" width="2000" height="1500" alt="Peek, mocked up on a clear zip pouch. A small white goat with a blue outline looks out over the bottom seam. The CXC logo sits small at the bottom right." loading="lazy">
   <div class="tag">
     <h2 id="h08"><i>08</i>Peek</h2>
-    <p>Blue and white ink · runs off the bottom edge</p>
+    <p>Blue and white ink <span>· bottom bleed</span></p>
     <div class="flat r19" style="--bg:#D3CAB7;--trim:#F2EEE6"><img src="downloads/pouch/cxc-pouch-08-peek.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.svg" download aria-label="Download Peek as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.pdf" download aria-label="Download Peek as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.png" download aria-label="Download Peek as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.svg" download aria-label="Download Peek as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.pdf" download aria-label="Download Peek as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-08-peek.png" download aria-label="Download Peek as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 <section class="pc" data-key="outliers" aria-labelledby="h09">
@@ -140,7 +149,7 @@ main{display:grid;gap:clamp(40px,7vh,80px);padding:0 var(--pad) clamp(48px,8vh,9
     <h2 id="h09"><i>09</i>Outliers</h2>
     <p>Black and blue ink</p>
     <div class="flat r19" style="--bg:#D3CAB7;--trim:#F2EEE6"><img src="downloads/pouch/cxc-pouch-09-outliers.svg" width="170" height="120" alt="The flat artwork"></div>
-    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.svg" download aria-label="Download Outliers as SVG"><span><b>SVG</b><small>Vector</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.pdf" download aria-label="Download Outliers as PDF"><span><b>PDF</b><small>17 × 12 cm</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.png" download aria-label="Download Outliers as PNG"><span><b>PNG</b><small>600 dpi</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
+    <div class="dls"><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.svg" download aria-label="Download Outliers as SVG" title="Vector"><b>SVG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.pdf" download aria-label="Download Outliers as PDF" title="17 × 12 cm"><b>PDF</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a><a class="exp" href="downloads/pouch/cxc-pouch-09-outliers.png" download aria-label="Download Outliers as PNG" title="600 dpi"><b>PNG</b><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5v9.5M3.5 6.8 8 11.3l4.5-4.5M1.5 14.5h13"/></svg></a></div>
   </div>
 </section>
 </main>
