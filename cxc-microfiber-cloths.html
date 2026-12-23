@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CXC Microfiber Cloths</title>
 <meta name="description" content="Six microfiber cloth merch drafts for CXC W27, built on the CXC landing page and hacker dashboard design system.">
-<!-- link previews (Discord, Slack, iMessage…): every page shares the main page's picture -->
+<!-- link previews (Discord, Slack, iMessage…): each page has its own picture, assets/preview-….jpg; add 1 to ?v= when it changes -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="CXC Microfiber Cloths">
 <meta property="og:description" content="Six microfiber cloth merch drafts for CXC W27, built on the CXC landing page and hacker dashboard design system.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-microfiber-cloths.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview.png?v=22">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-cloths.jpg?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The CXC W27 merch page: microfiber cloths, goat ribbons, photobooth strips, stickers and clear pouches.">
+<meta property="og:image:alt" content="Six CXC microfiber cloths, fanned out.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ a{color:inherit}
 .card:hover .lbl,.card:focus-visible .lbl{opacity:1}
 .card:focus-visible{outline:none}
 
-/* ── cloths: two across, each with its text beside it; one across on a phone ── */
+/* ── cloths: two across, each with its files beside it; one across on a phone ── */
 main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4.6vh,48px) clamp(24px,3.4vw,56px);
   max-width:1640px;margin:0 auto;padding:clamp(36px,6vh,60px) clamp(16px,2.6vw,40px) 104px}   /* the sides: the same as the top bar's */
 main section{min-width:0;scroll-margin-top:24px}
@@ -76,8 +76,6 @@ main section{min-width:0;scroll-margin-top:24px}
   background:radial-gradient(circle at var(--sx,35%) var(--sy,25%),rgba(255,255,255,.55),rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 58%);
   mix-blend-mode:soft-light;opacity:0;transition:opacity .45s}
 .stage:hover .sheen{opacity:1}
-.desc{font:400 14px/1.7 var(--mono);color:var(--dark);letter-spacing:.005em;max-width:52ch}
-.desc code{font:inherit;background:var(--black);color:var(--smoke);padding:1px 6px}
 .loading .cloth{aspect-ratio:700/820}
 /* 02, 04 and 06 print on both sides: the two faces share one spot and turn over together */
 .flip{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -85,15 +83,15 @@ main section{min-width:0;scroll-margin-top:24px}
 .flip>.back{transform:rotateY(180deg)}
 .flipped .flip{transform:rotateY(180deg)}
 .stage.turns{cursor:pointer}
-.sides{display:inline-flex;margin-top:16px;border:1px solid var(--black)}
+.sides{display:inline-flex;margin-bottom:20px;border:1px solid var(--black)}
 .sides button{min-height:34px;padding:0 15px;border:0;background:transparent;color:var(--black);font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s,color .15s}
 .sides button+button{border-left:1px solid var(--black)}
 .sides button:hover{background:rgba(16,16,16,.07)}
 .sides button[aria-pressed="true"]{background:var(--black);color:var(--smoke);cursor:default}
 
-/* ── downloads, under each cloth ─────── */
+/* ── downloads, beside each cloth ─────── */
 .info{container-type:inline-size}
-.dls{margin-top:20px;max-width:400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.dls{max-width:400px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 .dls h3{grid-column:1/-1;font:400 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:4px}
 .exp{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:0 10px 0 12px;border:0;font:inherit;text-align:left;
   background:var(--black);color:var(--smoke);text-decoration:none;cursor:pointer;transition:background .15s,color .15s,opacity .15s}
@@ -107,7 +105,6 @@ main section{min-width:0;scroll-margin-top:24px}
 .exp[disabled]{opacity:.55;cursor:progress}
 /* beside a narrow cloth the files go by format alone */
 @container (max-width:259px){
-  .desc{font-size:13px}
   .exp:not([data-x="mock"]) b,.exp[data-x="mock"] small{display:none}
   .exp small{font:800 14px/1 var(--grot);letter-spacing:-.015em;opacity:1}
 }
@@ -115,14 +112,10 @@ main section{min-width:0;scroll-margin-top:24px}
   font:400 12px/1.4 var(--mono);letter-spacing:.06em;padding:12px 16px;max-width:calc(100vw - 32px);transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* on a narrower screen the files go under the cloth and its text, four across and by format alone */
+/* on a narrower screen the files go by format alone, two by two */
 @media (max-width:899px){
-  .design{--art:clamp(140px,21vw,190px);grid-template-columns:var(--art) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:12px 16px;align-items:start}
-  .info{display:contents}
-  .stage{grid-row:1/span 2}
-  .desc{grid-column:2;font-size:12.5px;line-height:1.6}
-  .sides{grid-column:2;justify-self:start;margin-top:0}
-  .dls{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin-top:2px}
+  .design{--art:clamp(140px,21vw,190px);grid-template-columns:var(--art) minmax(0,1fr);gap:16px}
+  .dls{max-width:240px}
   .exp{justify-content:center;min-height:40px;padding:0 6px}
   .exp svg,.exp:not([data-x="mock"]) b,.exp[data-x="mock"] small{display:none}
   .exp small{font:800 13.5px/1 var(--grot);letter-spacing:-.015em;opacity:1}
@@ -213,9 +206,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="terrain"></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">noise heightfield traced into contours. the same terrain sliced row by row into the lines on the left.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -225,10 +216,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="spec"></div><div class="cloth back" data-cloth="spec" data-side="back" aria-hidden="true"></div></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">drawn as a technical drawing of the cloth itself.</p>
-      <p class="desc back" hidden>the back carries the blueprint grid round, with a small logo.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -238,9 +226,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="cache"></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">started from ctrl + shift + r. keyboard drawn to scale, every other key faded out.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -250,10 +236,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="runtime"></div><div class="cloth back" data-cloth="runtime" data-side="back" aria-hidden="true"></div></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">a fake hackathon git log, redrawn as a transit map.</p>
-      <p class="desc back" hidden>the back stays black, with a small logo.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -263,9 +246,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="cloth" data-cloth="inference"></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">terrain dithered to three blues, then tagged with detection boxes.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -275,10 +256,7 @@ main section{min-width:0;scroll-margin-top:24px}
     <div class="stage">
       <div class="tilt"><div class="flip"><div class="cloth" data-cloth="descent"></div><div class="cloth back" data-cloth="descent" data-side="back" aria-hidden="true"></div></div></div>
     </div>
-    <aside class="info">
-      <p class="desc">loss landscape from warped noise, banded into twelve blues. two optimizers run downhill, one gets stuck.</p>
-      <p class="desc back" hidden>the back is the same landscape mirrored, so the bands meet the front at every edge. a small logo in the middle.</p>
-    </aside>
+    <aside class="info"></aside>
   </div>
 </section>
 
@@ -889,7 +867,6 @@ function setSide(sec,back){
   const k=sec.querySelector('[data-cloth]').dataset.cloth,n=CLOTHS[k][1]+(back?' back':'');
   sec.classList.toggle('flipped',back);
   sec.querySelectorAll('.sides button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.side==='back')===back)));
-  sec.querySelectorAll('.info .desc').forEach(p=>{p.hidden=p.classList.contains('back')!==back});
   sec.querySelectorAll('.flip>.cloth').forEach(c=>c.setAttribute('aria-hidden',String(c.classList.contains('back')!==back)));
   const h=sec.querySelector('.dls h3');if(h)h.textContent=back?'download · back':'download';
   sec.querySelectorAll('.dls [data-what]').forEach(e=>e.setAttribute('aria-label',`Download ${n} ${e.dataset.what}`));
