@@ -64,5 +64,17 @@ window.CXC_PAGES = [
       { name: 'Foil Header', href: '#foil',   img: 'assets/index/sticker-foil.webp' },
       { name: 'Strata',      href: '#strata', img: 'assets/index/sticker-strata.webp' }
     ]
+  },
+  {
+    href: 'cxc-clear-pouches.html',
+    title: 'Clear pouches',
+    short: 'Pouches',
+    designs: [
+      { name: 'Long C',  href: '#long-c',  img: 'assets/index/pouch-long-c.webp' },
+      { name: 'Tab',     href: '#tab',     img: 'assets/index/pouch-tab.webp' },
+      { name: 'Double',  href: '#double',  img: 'assets/index/pouch-double.webp' },
+      { name: 'Tape',    href: '#tape',    img: 'assets/index/pouch-tape.webp' },
+      { name: 'Corners', href: '#corners', img: 'assets/index/pouch-corners.webp' }
+    ]
   }
 ];
