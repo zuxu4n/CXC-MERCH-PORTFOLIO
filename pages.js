@@ -69,12 +69,18 @@ window.CXC_PAGES = [
     href: 'cxc-clear-pouches.html',
     title: 'Clear pouches',
     short: 'Pouches',
+    // left to right as the fan lies: the fifth of the nine lies on top. The page itself shows them by number,
+    // 01 Long C to 09 Outliers
     designs: [
-      { name: 'Long C',  href: '#long-c',  img: 'assets/index/pouch-long-c.webp' },
-      { name: 'Tab',     href: '#tab',     img: 'assets/index/pouch-tab.webp' },
-      { name: 'Double',  href: '#double',  img: 'assets/index/pouch-double.webp' },
-      { name: 'Tape',    href: '#tape',    img: 'assets/index/pouch-tape.webp' },
-      { name: 'Corners', href: '#corners', img: 'assets/index/pouch-corners.webp' }
+      { name: 'Outliers',         href: '#outliers',         img: 'assets/index/pouch-outliers.webp' },
+      { name: 'Handle With Care', href: '#handle-with-care', img: 'assets/index/pouch-handle-with-care.webp' },
+      { name: 'Long C',           href: '#long-c',           img: 'assets/index/pouch-long-c.webp' },
+      { name: 'Tab',              href: '#tab',              img: 'assets/index/pouch-tab.webp' },
+      { name: 'Double',           href: '#double',           img: 'assets/index/pouch-double.webp' },
+      { name: 'Tape',             href: '#tape',             img: 'assets/index/pouch-tape.webp' },
+      { name: 'Corners',          href: '#corners',          img: 'assets/index/pouch-corners.webp' },
+      { name: 'Peek',             href: '#peek',             img: 'assets/index/pouch-peek.webp' },
+      { name: 'stuff.zip',        href: '#stuff-zip',        img: 'assets/index/pouch-stuff-zip.webp' }
     ]
   }
 ];
