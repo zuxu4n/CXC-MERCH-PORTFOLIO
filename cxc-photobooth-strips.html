@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC Photobooth Strips">
 <meta property="og:description" content="Nine photobooth strip drafts for CXC W27, 2 × 6 in with three photo frames each.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-photobooth-strips.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-strips.jpg?v=1">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-strips.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nine CXC photobooth strips, fanned out.">
@@ -579,8 +579,8 @@ function qr(cx,cy,size,text,fill){
 }
 
 /* ───────────── helpers for 08 circuit and 09 field survey ───────────── */
-// text with o = {s size, w weight, ls tracking, c fill, a anchor, op opacity, tr transform, f family}
-const TS=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||MONO}" font-size="${o.s||12}"${o.w?` font-weight="${o.w}"`:''}${o.ls!=null?` letter-spacing="${o.ls}"`:''} fill="${o.c||C.black}"${o.a?` text-anchor="${o.a}"`:''}${o.op!=null?` fill-opacity="${o.op}"`:''}${o.tr?` transform="${o.tr}"`:''}>${esc(s)}</text>`;
+// text with o = {s size, w weight, ls tracking, c fill, a anchor, op opacity, tr transform, f family, h halo colour}
+const TS=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||MONO}" font-size="${o.s||12}"${o.w?` font-weight="${o.w}"`:''}${o.ls!=null?` letter-spacing="${o.ls}"`:''} fill="${o.c||C.black}"${o.a?` text-anchor="${o.a}"`:''}${o.op!=null?` fill-opacity="${o.op}"`:''}${o.tr?` transform="${o.tr}"`:''}${o.h?` stroke="${o.h}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`:''}>${esc(s)}</text>`;
 const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
 function boxBlur(src,w,h,r){
   let a=Float32Array.from(src);const b=new Float32Array(w*h),R=Math.max(1,Math.round(r)),D=2*R+1;
@@ -789,38 +789,38 @@ ${logo(u,36,1556,380,C.smoke)}
   }},
 
 git:{no:'04',name:'git log --graph',slug:'git-log',rx:0,
-  win:[[92,236,476,357],[92,649,476,357],[92,1062,476,357]],
+  win:[[92,254,476,357],[92,677,476,357],[92,1100,476,357]],
   pal:['#1B66FF','#F7F7F7','#101010'],
-  desc:`your three photos as commits. the <code>photobooth</code> branch forks off an initial commit, picks up <code>feat: say cheese</code> and <code>fix: someone blinked</code>, then merges back into main at HEAD. drawn as a transit map, and it ends where <code>less</code> does: <code>(END)</code>.`,
-  alt:'Git log strip: electric blue, a white main line and a black photobooth branch run down the left edge like a transit map. Each photo is a commit: merge photobooth at HEAD, fix someone blinked, feat say cheese, down to the initial commit. CXC logo at the top, shipped. at the bottom.',
+  desc:`your three photos as commits. the <code>photobooth</code> branch forks off an initial commit, picks up <code>feat: say cheese</code> and <code>fix: someone blinked</code>, then merges back into main at HEAD, commit <code>c0ffee1</code>. drawn as a transit map, and it ends where <code>less</code> does: <code>(END)</code>.`,
+  alt:'Git log strip: electric blue, a white main line and a black photobooth branch run down the left edge like a transit map. Each photo is a commit, labelled in large type: c0ffee1 at HEAD on main, fix someone blinked, feat say cheese, down to the initial commit. CXC logo and the dates at the top, shipped. at the bottom.',
+  // printed at 2 in wide, 1 pt is 4.17 units: nothing here is set under 34 (8 pt), so it reads at arm's length
   art(u){
-    const L1=30,L2=62,X=92,ry=this.win.map(w=>w[1]-23),yI=this.win[2][1]+this.win[2][3]+40;
+    const L1=30,L2=62,X=92,Z=36,ry=this.win.map(w=>w[1]-33),yI=this.win[2][1]+this.win[2][3]+37;
     const br=`M${L1} ${yI}C${L1} ${yI-30} ${L2} ${yI-28} ${L2} ${yI-58}V${ry[0]+58}C${L2} ${ry[0]+28} ${L1} ${ry[0]+30} ${L1} ${ry[0]}`;
-    const cx=X+MW('c0ffee1 ',15),cw=MW('HEAD → main',15)+14,mx=cx+cw+9;
-    const line=(y,hash,msg)=>`<text x="${X}" y="${y+5}"><tspan font-weight="700" fill="${C.black}">${hash}</tspan> ${msg}</text>`;
+    const cx=X+MW('c0ffee1',Z)+16,cw=MW('HEAD → main',Z)+28,ew=MW('(END)',Z)+24;
+    const line=(y,type,msg)=>`<text x="${X}" y="${y+12}"><tspan font-weight="700" fill="${C.black}">${type}</tspan> ${msg}</text>`;
     return {bg:`<rect width="600" height="1800" fill="${C.blue}"/>
-<text x="30" y="50" ${FM} font-size="15" fill="${C.smoke}"><tspan fill="${C.black}" font-weight="700">$</tspan> git log --graph --oneline</text>
-${logo(u,30,76,330,C.smoke)}
-<g ${FM} font-size="12.5" fill="${C.smoke}" fill-opacity=".85" text-anchor="end">
-<text x="570" y="104">on branch main</text><text x="570" y="126">3 commits · 0 conflicts</text><text x="570" y="148">w27 · feb 06–08</text></g>
+<text x="28" y="62" ${FM} font-size="42" font-weight="600" fill="${C.smoke}"><tspan fill="${C.black}" font-weight="700">$</tspan> git log --graph</text>
+${logo(u,30,90,300,C.smoke)}
+<g ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}" text-anchor="end">
+<text x="570" y="115">feb 06–08</text><text x="570" y="177">2027</text></g>
 <path d="${br}" fill="none" stroke="${C.black}" stroke-width="12"/>
 <path d="M${L1} ${ry[0]}V${yI}" stroke="${C.smoke}" stroke-width="12"/>
-<rect x="${L1-14}" y="${ry[0]-13}" width="${L2-L1+28}" height="26" rx="13" fill="${C.smoke}" stroke="${C.black}" stroke-width="4.5"/>
-<circle cx="${L2}" cy="${ry[1]}" r="9" fill="${C.smoke}" stroke="${C.black}" stroke-width="4.5"/>
-<circle cx="${L2}" cy="${ry[2]}" r="9" fill="${C.smoke}" stroke="${C.black}" stroke-width="4.5"/>
-<rect x="${L1-17}" y="${yI-7}" width="34" height="14" rx="2" fill="${C.smoke}" stroke="${C.black}" stroke-width="4"/>
-<rect x="${cx.toFixed(1)}" y="${ry[0]-13}" width="${cw.toFixed(1)}" height="25" fill="${C.smoke}"/>
-<g ${FM} font-size="15" fill="${C.smoke}">
-<text x="${X}" y="${ry[0]+5}" font-weight="700" fill="${C.black}">c0ffee1</text>
-<text x="${(cx+7).toFixed(1)}" y="${ry[0]+5}" font-weight="700" fill="${C.blue}">HEAD → main</text>
-<text x="${mx.toFixed(1)}" y="${ry[0]+5}">merge 'photobooth'</text>
-${line(ry[1],'7c44a80','fix: someone blinked')}
-${line(ry[2],'3e9b2d1','feat: say cheese')}
-${line(yI,'a1f0c3e','initial commit')}</g>
-<text x="20" y="1652" ${FG} font-size="128" letter-spacing="-5.5" fill="${C.smoke}">shipped.</text>
-<text x="30" y="1704" ${FM} font-size="13" letter-spacing="1" fill="${C.smoke}" fill-opacity=".85">FEB 06–08 2027 · WATERLOO, ON</text>
-<rect x="30" y="1736" width="${(MW('(END)',14)+12).toFixed(1)}" height="24" fill="${C.smoke}"/>
-<text x="36" y="1753" ${FM} font-size="14" fill="${C.black}">(END)</text>`,over:''};
+<rect x="${L1-14}" y="${ry[0]-15}" width="${L2-L1+28}" height="30" rx="15" fill="${C.smoke}" stroke="${C.black}" stroke-width="5"/>
+<circle cx="${L2}" cy="${ry[1]}" r="12" fill="${C.smoke}" stroke="${C.black}" stroke-width="5"/>
+<circle cx="${L2}" cy="${ry[2]}" r="12" fill="${C.smoke}" stroke="${C.black}" stroke-width="5"/>
+<rect x="${L1-17}" y="${yI-9}" width="34" height="18" rx="2" fill="${C.smoke}" stroke="${C.black}" stroke-width="5"/>
+<rect x="${cx.toFixed(1)}" y="${ry[0]-22}" width="${cw.toFixed(1)}" height="44" fill="${C.smoke}"/>
+<g ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}">
+<text x="${X}" y="${ry[0]+12}" font-weight="700" fill="${C.black}">c0ffee1</text>
+<text x="${(cx+14).toFixed(1)}" y="${ry[0]+12}" font-weight="700" fill="${C.blue}">HEAD → main</text>
+${line(ry[1],'fix:','someone blinked')}
+${line(ry[2],'feat:','say cheese')}
+${line(yI,'init:','first commit')}</g>
+<text x="20" y="1668" ${FG} font-size="143" letter-spacing="-6.1" fill="${C.smoke}">shipped.</text>
+<text x="30" y="1761" ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}">waterloo, on</text>
+<rect x="${(570-ew).toFixed(1)}" y="1727" width="${ew.toFixed(1)}" height="44" fill="${C.smoke}"/>
+<text x="${(570-ew+12).toFixed(1)}" y="1761" ${FM} font-size="${Z}" font-weight="700" fill="${C.black}">(END)</text>`,over:''};
   }},
 
 sgd:{no:'05',name:'maximize smiles',slug:'descent',rx:0,
@@ -1043,37 +1043,35 @@ pcb:{no:'08',name:'circuit',slug:'circuit',rx:0,
   }},
 
 survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
-  win:[[106,262,458,340],[36,676,458,340],[106,1090,458,340]],
+  win:[[106,290,458,340],[36,694,458,340],[106,1098,458,340]],
   pal:['#101010','#1B66FF','#F7F7F7'],
-  desc:`a black survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
-  alt:'Field survey strip: a black topographic map where the CXC logo rises as a landform ringed by contour lines. Three photos sit staggered on the map with a dotted switchback trail running between them through numbered waypoints to a blue summit flag on the first C of the logo, and a white pixel-art goat stands astride the notch of the X. Header reads Curious minds. Uncharted territory.',
+  desc:`a black survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one numbered waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
+  alt:'Field survey strip: a black topographic map where the CXC logo rises as a landform ringed by contour lines. Three photos sit staggered on the map with a dotted switchback trail running between them through large numbered waypoints to a blue summit flag on the first C of the logo, and a white pixel-art goat stands astride the notch of the X. Header reads Curious minds. Uncharted territory.',
+  // printed at 2 in wide, 1 pt is 4.17 units: nothing here is set under 34 (8 pt), so it reads at arm's length
   art(u){
-    const S=C.smoke,L=LOGO9,SN=pad(SERIAL,4),P=this.win.map(([x,y])=>({x:x-6,y:y-6}));
+    const S=C.smoke,K='#0C0C0C',L=LOGO9,P=this.win.map(([x,y])=>({x:x-6,y:y-6})),lab={s:34,w:700,ls:1,c:S,h:K};
     const d=`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".7"/></filter>`;
     let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
-    o+=TS(32,60,'FIELD SURVEY · SHEET W27',{s:10.5,w:700,ls:1.8,c:S})
-      +`<g transform="translate(560 30)">${TS(0,9,'N',{s:11,w:700,c:S,a:'middle'})}<path d="M0 15L7 42L0 36Z" fill="${S}"/><path d="M0 15L-7 42L0 36Z" fill="none" stroke="${S}" stroke-width="1" stroke-linejoin="round"/></g>`
-      +TS(28,138,'Curious minds.',{f:GROT,s:52,w:800,ls:-2.2,c:S})
-      +TS(28,194,'Uncharted territory.',{f:GROT,s:52,w:800,ls:-2.2,c:S});
-    const tr='M50 230V598C50 626 64 640 92 640H508C536 640 550 654 550 682V1012C550 1040 536 1054 508 1054H92C64 1054 50 1068 50 1096V1446C50 1520 100 1566 154 1569';
-    o+=`<path d="${tr}" fill="none" stroke="${C.black}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".75"/>`
-      +`<path d="${tr}" fill="none" stroke="${S}" stroke-width="3.6" stroke-dasharray=".1 9" stroke-linecap="round"/>`
-      +`<circle cx="50" cy="230" r="6.5" fill="${S}"/>`+TS(66,234,'TRAILHEAD · 0206',{s:10,w:700,ls:1.4,c:S});
-    const WP=[[50,432],[550,846],[50,1260]],geo=['43°28′14″N 80°32′41″W','43°28′09″N 80°32′36″W','43°28′03″N 80°32′44″W'];
+    o+=TS(30,64,'FIELD SURVEY W27',lab)
+      +`<g transform="translate(546 0)">${TS(0,64,'N',{...lab,a:'middle'})}<path d="M0 74L15 128L0 116Z" fill="${S}"/><path d="M0 74L-15 128L0 116Z" fill="${K}" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/></g>`
+      +TS(27,142,'Curious minds.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
+      +TS(27,206,'Uncharted territory.',{f:GROT,s:63,w:800,ls:-2.7,c:S});
+    // the trail turns halfway between two frames, and each waypoint is level with the middle of its photo
+    const G=[0,1].map(i=>(P[i].y+352+P[i+1].y)/2),WP=P.map((p,i)=>[i===1?550:50,p.y+176]),[g,h]=G;
+    const tr=`M50 252V${g-42}C50 ${g-14} 64 ${g} 92 ${g}H508C536 ${g} 550 ${g+14} 550 ${g+42}V${h-42}C550 ${h-14} 536 ${h} 508 ${h}H92C64 ${h} 50 ${h+14} 50 ${h+42}V1446C50 1520 100 1566 154 1569`;
+    o+=`<path d="${tr}" fill="none" stroke="${C.black}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`
+      +`<path d="${tr}" fill="none" stroke="${S}" stroke-width="6" stroke-dasharray=".1 13" stroke-linecap="round"/>`
+      +`<circle cx="50" cy="252" r="11" fill="${S}"/>`+TS(76,264,'TRAILHEAD',lab);
     P.forEach((p,i)=>{
-      const [wx,wy]=WP[i],left=wx<300;
+      const [wx,wy]=WP[i];
       o+=`<rect x="${p.x}" y="${p.y}" width="470" height="352" fill="${S}" filter="url(#ds-${u})"/>`
-        +`<circle cx="${wx}" cy="${wy}" r="17" fill="${C.black}" stroke="${S}" stroke-width="2.5"/>`+TS(wx,wy+5,i+1,{s:14,w:700,c:S,a:'middle'})
-        +TS(0,0,`WP ${pad(i+1)} · ${SHOT_T[i]} · ${geo[i]}`,{s:10,ls:1.2,c:S,op:.9,tr:`translate(${left?84:516} ${left?p.y+344:p.y+8}) rotate(${left?-90:90})`});
+        +`<circle cx="${wx}" cy="${wy}" r="28" fill="${C.black}" stroke="${S}" stroke-width="4"/>`+TS(wx,wy+14,i+1,{s:41,w:700,c:S,a:'middle'});
     });
     const GP=8,GX0=236.5,GY0=L.y-13*GP;
     o+=`<g filter="url(#ds-${u})">${logo(u,L.x,L.y,L.w,S)}${pixGoat(GX0,GY0,GP,S,1)}</g>`
-      +`<path d="M160 1574V1492" stroke="${S}" stroke-width="2.6" stroke-linecap="round"/><path d="M161.3 1493l20 7.5-20 7.5z" fill="${C.blue}" stroke="${S}" stroke-width="1.6" stroke-linejoin="round"/>`
-      +TS(GX0+16*GP+14,GY0+5*GP,'SUMMIT · CXC 2027',{s:10.5,w:700,ls:1.6,c:S})
-      +`<g transform="translate(32 1724)" fill="none" stroke="${S}" stroke-width="1"><rect width="120" height="5"/><rect width="30" height="5" fill="${S}"/><rect x="60" width="30" height="5" fill="${S}"/></g>`
-      +TS(160,1729.5,'500 M',{s:9,ls:1,c:S,op:.85})
-      +TS(32,1756,'43°28′N · 80°32′W · STC, WATERLOO',{s:10.5,ls:1.4,c:S,op:.9})
-      +TS(568,1756,`0206—0208 · Nº ${SN}`,{s:10.5,ls:1.4,c:S,op:.9,a:'end'});
+      +`<path d="M158 1574V1480" stroke="${S}" stroke-width="5" stroke-linecap="round"/><path d="M160.5 1482l42 16-42 16z" fill="${C.blue}" stroke="${S}" stroke-width="3" stroke-linejoin="round"/>`
+      +TS(GX0+16*GP+22,GY0+8*GP,'SUMMIT',lab)
+      +TS(30,1762,'FEB 06–08 2027',lab)+TS(570,1762,'WATERLOO',{...lab,a:'end'});
     return {bg:`<defs>${d}</defs>${o}`,over:''};
   }},
 };
