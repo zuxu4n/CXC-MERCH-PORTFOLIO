@@ -1041,7 +1041,7 @@ pcb:{no:'08',name:'circuit',slug:'circuit',rx:0,
   }},
 
 survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
-  win:[[106,290,458,340],[36,694,458,340],[106,1098,458,340]],
+  win:[[106,250,458,340],[36,674,458,340],[106,1098,458,340]],
   pal:['#101010','#1B66FF','#F7F7F7'],
   desc:`a black survey sheet with the cxc logo raised into the terrain and contoured. a switchback trail leaves the trailhead, passes one numbered waypoint per frame and tops out at a flag on the first c. the pixel goat from the goat ribbons stands astride the notch of the x.`,
   alt:'Field survey strip: a black topographic map where the CXC logo rises as a landform ringed by contour lines. Three photos sit staggered on the map with a dotted switchback trail running between them through large numbered waypoints to a blue summit flag on the first C of the logo, and a white pixel-art goat stands astride the notch of the X. Header reads Curious minds. Uncharted territory.',
@@ -1050,16 +1050,15 @@ survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
     const S=C.smoke,K='#0C0C0C',L=LOGO9,P=this.win.map(([x,y])=>({x:x-6,y:y-6})),lab={s:34,w:700,ls:1,c:S,h:K};
     const d=`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".7"/></filter>`;
     let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
-    o+=TS(30,64,'FIELD SURVEY W27',lab)
-      +`<g transform="translate(546 0)">${TS(0,64,'N',{...lab,a:'middle'})}<path d="M0 74L15 128L0 116Z" fill="${S}"/><path d="M0 74L-15 128L0 116Z" fill="${K}" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/></g>`
-      +TS(27,142,'Curious minds.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
-      +TS(27,206,'Uncharted territory.',{f:GROT,s:63,w:800,ls:-2.7,c:S});
+    o+=TS(27,84,'Curious minds.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
+      +TS(27,149,'Uncharted territory.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
+      +TS(498,84,'N',lab)+`<g transform="translate(546 34)"><path d="M0 0L15 54L0 42Z" fill="${S}"/><path d="M0 0L-15 54L0 42Z" fill="${K}" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
     // the trail turns halfway between two frames, and each waypoint is level with the middle of its photo
     const G=[0,1].map(i=>(P[i].y+352+P[i+1].y)/2),WP=P.map((p,i)=>[i===1?550:50,p.y+176]),[g,h]=G;
-    const tr=`M50 252V${g-42}C50 ${g-14} 64 ${g} 92 ${g}H508C536 ${g} 550 ${g+14} 550 ${g+42}V${h-42}C550 ${h-14} 536 ${h} 508 ${h}H92C64 ${h} 50 ${h+14} 50 ${h+42}V1446C50 1520 100 1566 154 1569`;
+    const tr=`M50 206V${g-42}C50 ${g-14} 64 ${g} 92 ${g}H508C536 ${g} 550 ${g+14} 550 ${g+42}V${h-42}C550 ${h-14} 536 ${h} 508 ${h}H92C64 ${h} 50 ${h+14} 50 ${h+42}V1446C50 1520 100 1566 154 1569`;
     o+=`<path d="${tr}" fill="none" stroke="${C.black}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".8"/>`
       +`<path d="${tr}" fill="none" stroke="${S}" stroke-width="6" stroke-dasharray=".1 13" stroke-linecap="round"/>`
-      +`<circle cx="50" cy="252" r="11" fill="${S}"/>`+TS(76,264,'TRAILHEAD',lab);
+      +`<circle cx="50" cy="206" r="11" fill="${S}"/>`+TS(76,218,'TRAILHEAD',lab);
     P.forEach((p,i)=>{
       const [wx,wy]=WP[i];
       o+=`<rect x="${p.x}" y="${p.y}" width="470" height="352" fill="${S}" filter="url(#ds-${u})"/>`
