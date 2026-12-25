@@ -789,10 +789,10 @@ ${logo(u,36,1556,380,C.smoke)}
   }},
 
 git:{no:'04',name:'git log --graph',slug:'git-log',rx:0,
-  win:[[92,254,476,357],[92,677,476,357],[92,1100,476,357]],
+  win:[[92,282,476,357],[92,705,476,357],[92,1128,476,357]],
   pal:['#1B66FF','#F7F7F7','#101010'],
   desc:`your three photos as commits. the <code>photobooth</code> branch forks off an initial commit, picks up <code>feat: say cheese</code> and <code>fix: someone blinked</code>, then merges back into main at HEAD, commit <code>c0ffee1</code>. drawn as a transit map, and it ends where <code>less</code> does: <code>(END)</code>.`,
-  alt:'Git log strip: electric blue, a white main line and a black photobooth branch run down the left edge like a transit map. Each photo is a commit, labelled in large type: c0ffee1 at HEAD on main, fix someone blinked, feat say cheese, down to the initial commit. CXC logo and the dates at the top, shipped. at the bottom.',
+  alt:'Git log strip: electric blue, a white main line and a black photobooth branch run down the left edge like a transit map. Each photo is a commit, labelled in large type: c0ffee1 at HEAD on main, fix someone blinked, feat say cheese, down to the initial commit. CXC logo at the top, shipped. at the bottom.',
   // printed at 2 in wide, 1 pt is 4.17 units: nothing here is set under 34 (8 pt), so it reads at arm's length
   art(u){
     const L1=30,L2=62,X=92,Z=36,ry=this.win.map(w=>w[1]-33),yI=this.win[2][1]+this.win[2][3]+37;
@@ -801,9 +801,7 @@ git:{no:'04',name:'git log --graph',slug:'git-log',rx:0,
     const line=(y,type,msg)=>`<text x="${X}" y="${y+12}"><tspan font-weight="700" fill="${C.black}">${type}</tspan> ${msg}</text>`;
     return {bg:`<rect width="600" height="1800" fill="${C.blue}"/>
 <text x="28" y="62" ${FM} font-size="42" font-weight="600" fill="${C.smoke}"><tspan fill="${C.black}" font-weight="700">$</tspan> git log --graph</text>
-${logo(u,30,90,300,C.smoke)}
-<g ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}" text-anchor="end">
-<text x="570" y="115">feb 06–08</text><text x="570" y="177">2027</text></g>
+${logo(u,30,84,448,C.smoke)}
 <path d="${br}" fill="none" stroke="${C.black}" stroke-width="12"/>
 <path d="M${L1} ${ry[0]}V${yI}" stroke="${C.smoke}" stroke-width="12"/>
 <rect x="${L1-14}" y="${ry[0]-15}" width="${L2-L1+28}" height="30" rx="15" fill="${C.smoke}" stroke="${C.black}" stroke-width="5"/>
@@ -817,10 +815,10 @@ ${logo(u,30,90,300,C.smoke)}
 ${line(ry[1],'fix:','someone blinked')}
 ${line(ry[2],'feat:','say cheese')}
 ${line(yI,'init:','first commit')}</g>
-<text x="20" y="1668" ${FG} font-size="143" letter-spacing="-6.1" fill="${C.smoke}">shipped.</text>
-<text x="30" y="1761" ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}">waterloo, on</text>
-<rect x="${(570-ew).toFixed(1)}" y="1727" width="${ew.toFixed(1)}" height="44" fill="${C.smoke}"/>
-<text x="${(570-ew+12).toFixed(1)}" y="1761" ${FM} font-size="${Z}" font-weight="700" fill="${C.black}">(END)</text>`,over:''};
+<text x="20" y="1683" ${FG} font-size="143" letter-spacing="-6.1" fill="${C.smoke}">shipped.</text>
+<text x="30" y="1766" ${FM} font-size="${Z}" font-weight="600" fill="${C.smoke}">waterloo, on</text>
+<rect x="${(570-ew).toFixed(1)}" y="1732" width="${ew.toFixed(1)}" height="44" fill="${C.smoke}"/>
+<text x="${(570-ew+12).toFixed(1)}" y="1766" ${FM} font-size="${Z}" font-weight="700" fill="${C.black}">(END)</text>`,over:''};
   }},
 
 sgd:{no:'05',name:'maximize smiles',slug:'descent',rx:0,
@@ -1071,7 +1069,7 @@ survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
     o+=`<g filter="url(#ds-${u})">${logo(u,L.x,L.y,L.w,S)}${pixGoat(GX0,GY0,GP,S,1)}</g>`
       +`<path d="M158 1574V1480" stroke="${S}" stroke-width="5" stroke-linecap="round"/><path d="M160.5 1482l42 16-42 16z" fill="${C.blue}" stroke="${S}" stroke-width="3" stroke-linejoin="round"/>`
       +TS(GX0+16*GP+22,GY0+8*GP,'SUMMIT',lab)
-      +TS(30,1762,'FEB 06–08 2027',lab)+TS(570,1762,'WATERLOO',{...lab,a:'end'});
+      +TS(300,1762,'WATERLOO, ON',{...lab,a:'middle'});
     return {bg:`<defs>${d}</defs>${o}`,over:''};
   }},
 };
