@@ -1059,7 +1059,7 @@ survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
     const tag=(x,y,t,z,o={})=>{const n=[...String(t)].length,w=n*z*ADV+(n-1)*(o.ls||0);
       return plate(o.a==='end'?x-w:o.a==='middle'?x-w/2:x,y,w,z)+TS(x,y,t,{s:z,w:o.w||700,ls:o.ls,c:S,a:o.a})};
     let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
-    let lab=tag(32,64,`FIELD SURVEY · SHEET ${SERIAL}`,28,{ls:2.5})+tag(552,64,'N',30,{a:'middle'});   // the labels go on last
+    let lab=tag(552,64,'N',30,{a:'middle'});   // the labels go on last
     o+=`<path d="M552 76L565 134L552 121Z" fill="${S}"/><path d="M552 76L539 134L552 121Z" fill="none" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/>`
       +TS(28,150,'Curious minds.',{f:GROT,s:62,w:800,ls:-2.6,c:S})
       +TS(28,212,'Uncharted territory.',{f:GROT,s:62,w:800,ls:-2.6,c:S});
@@ -1082,7 +1082,7 @@ survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
       +`<path d="M160 ${L.y+2}V${L.y-98}" stroke="${S}" stroke-width="4" stroke-linecap="round"/><path d="M162 ${L.y-97}l38 13.5-38 13.5z" fill="${C.blue}" stroke="${S}" stroke-width="2.6" stroke-linejoin="round"/>`;
     lab+=plate(SX,L.y-58,MW('SUMMIT',30)+15,30,40)+TS(SX,L.y-58,'SUMMIT',{s:30,w:700,ls:3,c:S})
       +`<text x="${SX}" y="${L.y-18}" font-family="${MONO}" font-size="30" font-weight="700" letter-spacing="3" fill="${S}">${m(1024,30)}</text>`
-      +plate(32,1760,536,28)+TS(32,1760,'STC, WATERLOO',{s:28,w:700,c:S})+TS(568,1760,`43°28'N 80°32'W`,{s:28,w:600,c:S,a:'end'});
+      +tag(32,1760,'STC, WATERLOO',28);
     return {bg:`<defs>${d}</defs>${o}${lab}`,over:''};
   }},
 };
