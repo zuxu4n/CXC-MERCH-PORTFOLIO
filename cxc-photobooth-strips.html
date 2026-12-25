@@ -11,7 +11,7 @@
 <meta property="og:title" content="CXC Photobooth Strips">
 <meta property="og:description" content="Nine photobooth strip drafts for CXC W27, 2 × 6 in with three photo frames each.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-photobooth-strips.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-strips.jpg?v=2">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-strips.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nine CXC photobooth strips, fanned out.">
@@ -1051,8 +1051,7 @@ survey:{no:'09',name:'field survey',slug:'field-survey',rx:0,
     const d=`<filter id="ds-${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".7"/></filter>`;
     let o=`<image href="${BM.topo}" width="600" height="1800" preserveAspectRatio="none"/>`;
     o+=TS(27,84,'Curious minds.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
-      +TS(27,149,'Uncharted territory.',{f:GROT,s:63,w:800,ls:-2.7,c:S})
-      +TS(498,84,'N',lab)+`<g transform="translate(546 34)"><path d="M0 0L15 54L0 42Z" fill="${S}"/><path d="M0 0L-15 54L0 42Z" fill="${K}" stroke="${S}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+      +TS(27,149,'Uncharted territory.',{f:GROT,s:63,w:800,ls:-2.7,c:S});
     // the trail turns halfway between two frames, and each waypoint is level with the middle of its photo
     const G=[0,1].map(i=>(P[i].y+352+P[i+1].y)/2),WP=P.map((p,i)=>[i===1?550:50,p.y+176]),[g,h]=G;
     const tr=`M50 206V${g-42}C50 ${g-14} 64 ${g} 92 ${g}H508C536 ${g} 550 ${g+14} 550 ${g+42}V${h-42}C550 ${h-14} 536 ${h} 508 ${h}H92C64 ${h} 50 ${h+14} 50 ${h+42}V1446C50 1520 100 1566 154 1569`;
