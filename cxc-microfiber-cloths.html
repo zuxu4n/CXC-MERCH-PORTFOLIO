@@ -10,7 +10,7 @@
 <meta property="og:title" content="CXC Microfiber Cloths">
 <meta property="og:description" content="Six microfiber cloth merch drafts for CXC W27, built on the CXC landing page and hacker dashboard design system.">
 <meta property="og:url" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/cxc-microfiber-cloths.html">
-<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-cloths.jpg?v=1">
+<meta property="og:image" content="https://zuxu4n.github.io/CXC-MERCH-PORTFOLIO/assets/preview-cloths.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Six CXC microfiber cloths, fanned out.">
@@ -185,7 +185,7 @@ main section{min-width:0;scroll-margin-top:24px}
 <div class="wrap hero" id="top">
   <div class="hero-l">
     <svg class="hero-logo" viewBox="0 0 559 163" role="img" aria-label="CXC"><use href="#cxc"/></svg>
-    <a class="xlink pdf" href="cxc-microfiber-cloths.pdf" download aria-label="Download PDF" title="All six cloths and the backs of 02, 04 and 06 at actual size, one per Letter page (50 MB)">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
+    <a class="xlink pdf" href="cxc-microfiber-cloths.pdf" download aria-label="Download PDF" title="All six cloths and the backs of 02, 04 and 06 at actual size, one per Letter page (9 MB)">PDF<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg></a>
   </div>
   <div class="hero-r">
     <div class="fan">
@@ -277,6 +277,15 @@ main section{min-width:0;scroll-margin-top:24px}
 (() => {
 const C = {smoke:'#F7F7F7',grey:'#E8E8E8',grid:'#DBDBDB',semi:'#CECECE',mid:'#757271',dark:'#333130',black:'#101010',blue:'#1B66FF',blueD:'#0E49C0',navy:'#082B71'};
 
+/* ───────────── printing ─────────────
+   The printer lays each cloth on its print by hand, a few millimetres out, so a border comes out crooked and no design
+   has one. The art runs BLEED past the cut on every side of the print files, for the cut to land on, and lettering
+   stays 32 units (8 mm) or more inside it. 600 × 720 units are the 150 × 180 mm cloth: 4 units to a millimetre. */
+const BLEED=20;   // 5 mm
+const ground=fill=>`<rect x="${-BLEED-1}" y="${-BLEED-1}" width="${602+2*BLEED}" height="${722+2*BLEED}" fill="${fill}"/>`;
+// a painted layer that starts m units outside the cloth
+const painted=(src,m=BLEED,extra='')=>`<image href="${src}" x="${-m}" y="${-m}" width="${600+2*m}" height="${720+2*m}" preserveAspectRatio="none" ${extra}/>`;
+
 /* ───────────── noise ───────────── */
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function perlin(seed){
@@ -312,9 +321,9 @@ function marching(f,GW,GH,L,seg){
 
 /* ───────────── 01 terrain painter ───────────── */
 function paintTerrain(){
-  const SC=2,W=600*SC,H=720*SC,CELL=3,GW=201,GH=241,hf=new Float32Array(GW*GH),n=perlin(2027);
+  const SC=2,CELL=3,PAD=7,M=PAD*CELL,W=(600+2*M)*SC,H=(720+2*M)*SC,GW=201+2*PAD,GH=241+2*PAD,hf=new Float32Array(GW*GH),n=perlin(2027);
   for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
-    const x=i*CELL/600,y=j*CELL/600;
+    const x=(i-PAD)*CELL/600,y=(j-PAD)*CELL/600;
     const qx=fbm(n,x*2.1+3.1,y*2.1+1.7,3),qy=fbm(n,x*2.1+7.4,y*2.1+4.2,3);
     let h=fbm(n,x*2.6+qx*1.5,y*2.6+qy*1.5,5);
     h=h*.95+(1-sm(.10,.58,Math.hypot(x-.72,(y-.62)*.9)))*.66-.30;
@@ -322,9 +331,10 @@ function paintTerrain(){
     h-=.6*(1-sm(.02,.30,Math.hypot(x-.25,y-.5)));
     h-=.4*(1-sm(.0,.16,Math.hypot((x-.2)/2,y-.1)));
     h-=.3*(1-sm(.0,.2,Math.hypot(x-.68,y-.06)));
+    h-=.9*(1-sm(.04,.13,Math.hypot(x-.88,y)));   // no scrap of land on the cut line at the top
     hf[j*GW+i]=h;
   }
-  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,x/CELL)),gy=Math.min(GH-1.001,Math.max(0,y/CELL)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
+  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,(x+M)/CELL)),gy=Math.min(GH-1.001,Math.max(0,(y+M)/CELL)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
     const a=hf[j*GW+i],b=hf[j*GW+i+1],c=hf[(j+1)*GW+i],d=hf[(j+1)*GW+i+1];return(a*(1-fx)+b*fx)*(1-fy)+(c*(1-fx)+d*fx)*fy};
 
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;
@@ -364,6 +374,7 @@ function paintTerrain(){
   ctx.beginPath();marching(hf,GW,GH,0.004,(p,q)=>{ctx.moveTo(p[0]*P,p[1]*P);ctx.lineTo(q[0]*P,q[1]*P)});
   ctx.strokeStyle='rgba(150,150,150,.85)';ctx.lineWidth=2.2;ctx.stroke();
 
+  ctx.translate(M*SC,M*SC);   // from here on in the cloth's own coordinates
   // campus: clusters of buildings, roads, a running track
   const r=rng(42),grad=(x,y)=>[(at(x+3,y)-at(x-3,y))/6,(at(x,y+3)-at(x,y-3))/6];
   const clusters=[];
@@ -411,7 +422,7 @@ function paintTerrain(){
 
 /* ridgeline scan of the terrain: one elevation profile per map row, stacked */
 let TAT=null;
-const RIDGE={X0:30,X1:204,MX0:176,MX1:600,Y0:150,Y1:542,N:31,LIFT:76};
+const RIDGE={X0:36,X1:210,MX0:176,MX1:600,Y0:150,Y1:542,N:31,LIFT:76};
 function ridges(){
   if(ridges.cache)return ridges.cache;
   const R=RIDGE,step=(R.Y1-R.Y0)/(R.N-1),rows=[];
@@ -441,9 +452,9 @@ function ridges(){
 
 /* ───────────── 05 inference painter (3-tone ordered dither) ───────────── */
 function paintInference(){
-  const U=4,CW=150,CH=180,GW=CW+1,GH=CH+1,f=new Float32Array(GW*GH),n=perlin(206);
+  const U=4,PAD=BLEED/U,CW=150+2*PAD,CH=180+2*PAD,GW=CW+1,GH=CH+1,f=new Float32Array(GW*GH),n=perlin(206);
   for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
-    const x=i*U/600,y=j*U/600;
+    const x=(i-PAD)*U/600,y=(j-PAD)*U/600;
     const qx=fbm(n,x*1.4+1.3,y*1.4+8.1,3),qy=fbm(n,x*1.4+5.2,y*1.4+2.6,3);
     f[j*GW+i]=fbm(n,x*2.0+qx*1.6,y*2.0+qy*1.6,4)+.1;
   }
@@ -452,25 +463,25 @@ function paintInference(){
   const small=document.createElement('canvas');small.width=CW;small.height=CH;
   const sx=small.getContext('2d'),img=sx.createImageData(CW,CH),D=img.data;
   for(let j=0;j<CH;j++)for(let i=0;i<CW;i++){
-    const h=f[j*GW+i],hx=f[j*GW+i+1]-h,hy=f[(j+1)*GW+i]-h,yu=j*U;
+    const ci=i-PAD,cj=j-PAD,h=f[j*GW+i],hx=f[j*GW+i+1]-h,hy=f[(j+1)*GW+i]-h,yu=cj*U;
     let v;
     if(h<0){
-      v=.9-((j%5===0&&fbm(n,i*.06,j*.4,2)>0)?.42:0)+h*.6;
+      v=.9-((cj%5===0&&fbm(n,ci*.06,cj*.4,2)>0)?.42:0)+h*.6;
     }else{
       v=.4+(hx+hy)*12-h*.45;
       const c=((h/.085)%1+1)%1;
       if(c<.1)v+=.5;
     }
-    const t=sm(160,112,yu);v=v*(1-t)+t;
+    const t=sm(170,124,yu);v=v*(1-t)+t;
     const t2=sm(640,672,yu);v=v*(1-t2)+t2;
     v=Math.max(0,Math.min(1,v));
-    const s=v*2,base=Math.min(1,Math.floor(s)),fr=s-base,th=(bayer[(j&3)*4+(i&3)]+.5)/16;
+    const s=v*2,base=Math.min(1,Math.floor(s)),fr=s-base,th=(bayer[(cj&3)*4+(ci&3)]+.5)/16;
     const lv=Math.min(2,base+(fr>th?1:0)),k=(j*CW+i)*4,col=pal[lv];
     D[k]=col[0];D[k+1]=col[1];D[k+2]=col[2];D[k+3]=255;
   }
   sx.putImageData(img,0,0);
-  const cv=document.createElement('canvas');cv.width=1200;cv.height=1440;
-  const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,1200,1440);
+  const cv=document.createElement('canvas');cv.width=CW*8;cv.height=CH*8;
+  const ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(small,0,0,cv.width,cv.height);
   return cv;
 }
 
@@ -479,24 +490,24 @@ let LAT=null;
 const DESC={G:[320,430],LM:[113,355],TH:.35,NB:12,GAM:.62,
   ramp:['#061E52','#082B71','#0B3A9A','#0E49C0','#1557E6','#1B66FF','#3D7BFF','#6496FF','#8FB3FF','#B8CEFF','#DDE7FA','#F7F7F7']};
 function paintDescent(){
-  const CELL=4,GW=151,GH=181,f=new Float32Array(GW*GH),n=perlin(77),{G,LM,NB,TH,GAM}=DESC,cs=Math.cos(TH),sn=Math.sin(TH);
+  const CELL=4,PAD=BLEED/CELL,GW=151+2*PAD,GH=181+2*PAD,f=new Float32Array(GW*GH),n=perlin(77),{G,LM,NB,TH,GAM}=DESC,cs=Math.cos(TH),sn=Math.sin(TH);
   const well=(x,y,[cx,cy],s,a)=>a*Math.exp(-((x-cx)**2+(y-cy)**2)/(2*s*s));
   let lo=1e9,hi=-1e9;
   for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){
-    const x=i*CELL,y=j*CELL,wx=x+85*fbm(n,x/320+3.1,y/320,3),wy=y+85*fbm(n,x/320,y/320+7.7,3);
+    const x=(i-PAD)*CELL,y=(j-PAD)*CELL,wx=x+85*fbm(n,x/320+3.1,y/320,3),wy=y+85*fbm(n,x/320,y/320+7.7,3);
     const dx=wx-G[0],dy=wy-G[1],u=dx*cs+dy*sn,w=-dx*sn+dy*cs;
     const v=.55*(u/430)**2+(Math.hypot(w,60)-60)/150-well(wx,wy,G,70,.35)-well(wx,wy,LM,50,.3)+.2*(1-y/720)+.09*fbm(n,x/140,y/140,4);
-    f[j*GW+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+    f[j*GW+i]=v;if(x<0||x>600||y<0||y>720)continue;if(v<lo)lo=v;if(v>hi)hi=v;
   }
   for(let k=0;k<f.length;k++)f[k]=Math.min(1,Math.max(0,(f[k]-lo)/(hi-lo)));
-  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,x/CELL)),gy=Math.min(GH-1.001,Math.max(0,y/CELL)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
+  const at=(x,y)=>{const gx=Math.min(GW-1.001,Math.max(0,x/CELL+PAD)),gy=Math.min(GH-1.001,Math.max(0,y/CELL+PAD)),i=gx|0,j=gy|0,fx=gx-i,fy=gy-j;
     return(f[j*GW+i]*(1-fx)+f[j*GW+i+1]*fx)*(1-fy)+(f[(j+1)*GW+i]*(1-fx)+f[(j+1)*GW+i+1]*fx)*fy};
   LAT=at;
-  const SC=2,W=600*SC,H=720*SC,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const SC=2,W=(600+2*BLEED)*SC,H=(720+2*BLEED)*SC,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H),D=img.data;
   const rgb=DESC.ramp.map(h=>[1,3,5].map(o=>parseInt(h.slice(o,o+2),16)));
   for(let py=0;py<H;py++)for(let px=0;px<W;px++){
-    const b=Math.min(NB-1,Math.floor(at(px/SC,py/SC)**GAM*NB)),c=rgb[b],k=(py*W+px)*4;
+    const b=Math.min(NB-1,Math.floor(at(px/SC-BLEED,py/SC-BLEED)**GAM*NB)),c=rgb[b],k=(py*W+px)*4;
     D[k]=c[0];D[k+1]=c[1];D[k+2]=c[2];D[k+3]=255;
   }
   ctx.putImageData(img,0,0);
@@ -529,63 +540,56 @@ function descentPaths(){
 /* ───────────── svg helpers ───────────── */
 const sq=(x,y,c=C.blue,s=7)=>`<rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" fill="none" stroke="${c}" stroke-width="1.6"/>`;
 const logo=(x,y,w,fill,extra='')=>`<use href="#cxc" x="${x}" y="${y}" width="${w}" height="${(w*163/559).toFixed(2)}" fill="${fill}" ${extra}/>`;
-const gridPath=(s,w,h)=>{let d='';for(let x=s;x<w;x+=s)d+=`M${x} 0V${h}`;for(let y=s;y<h;y+=s)d+=`M0 ${y}H${w}`;return d};
+const gridPath=(s,w,h)=>{let d='';for(let x=0;x<=w;x+=s)d+=`M${x} ${-BLEED}V${h+BLEED}`;for(let y=0;y<=h;y+=s)d+=`M${-BLEED} ${y}H${w+BLEED}`;return d};
 const hazard=(uid,col)=>`<pattern id="hz-${uid}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="${col}"/></pattern>`;
 
 /* ───────────── the five designs ───────────── */
 const DESIGNS={
 
-terrain:{seed:3,edge:'laser',alt:'Terrain cloth: dark contour-map campus slab over blue blocks and a grey grid, a stacked ridgeline scan of the same terrain on the left with one blue section line running across the map, CXC logo bottom left.',
-  under:()=>`<rect width="600" height="720" fill="${C.grey}"/>
+terrain:{seed:3,margin:21,alt:'Terrain cloth: dark contour-map campus slab over blue blocks and a grey grid, a stacked ridgeline scan of the same terrain on the left with one blue section line running across the map, CXC logo bottom left.',
+  under:()=>`${ground(C.grey)}
 <path d="${gridPath(60,600,720)}" stroke="#D1D1D1" stroke-width="1" fill="none"/>
 <rect x="266" y="92" width="146" height="214" fill="${C.blue}"/>
-<rect x="456" y="190" width="144" height="380" fill="${C.blue}"/>
+<rect x="456" y="190" width="${144+BLEED}" height="380" fill="${C.blue}"/>
 ${ridges().svg}`,
   over:()=>{const y=ridges().y,R=RIDGE;return `<g class="m" font-size="12.5" letter-spacing=".9" fill="${C.black}">
-<text x="30" y="56">TOPOGRAPHIC SURVEY · SHEET 01</text>
-<text x="30" y="76">STC, WATERLOO</text></g>
-<path d="M${R.X1+1} ${y}H582" stroke="${C.blue}" stroke-width="2.4" stroke-dasharray="9 5"/>
-<path d="M582 ${y-9}V${y+9}" stroke="${C.blue}" stroke-width="2.4"/>
-<path d="M18 ${y-5}l8 5-8 5z" fill="${C.blue}"/>
-<g transform="translate(574 ${y})">
+<text x="36" y="56">TOPOGRAPHIC SURVEY · SHEET 01</text>
+<text x="36" y="76">STC, WATERLOO</text></g>
+<path d="M${R.X1+1} ${y}H564" stroke="${C.blue}" stroke-width="2.4" stroke-dasharray="9 5"/>
+<path d="M564 ${y-9}V${y+9}" stroke="${C.blue}" stroke-width="2.4"/>
+<path d="M25 ${y-5}l8 5-8 5z" fill="${C.blue}"/>
+<g transform="translate(556 ${y})">
 <path d="M-112 14H0V38H-112Z" fill="${C.blue}"/>
 <path d="M-120 21l7 5-7 5z" fill="${C.blue}"/>
 <text class="m" x="-56" y="30.5" text-anchor="middle" font-size="12" letter-spacing="1.6" fill="${C.smoke}">WIPE HERE</text></g>
-<text class="m" x="30" y="574" font-size="10.5" letter-spacing=".9" fill="${C.dark}">CURIOUS MINDS. UNCHARTED TERRITORY.</text>
-${logo(30,586,330,C.black)}
-<g transform="translate(566 30)" class="m">
+<text class="m" x="36" y="570" font-size="10.5" letter-spacing=".9" fill="${C.dark}">CURIOUS MINDS. UNCHARTED TERRITORY.</text>
+${logo(36,582,330,C.black)}
+<g transform="translate(556 40)" class="m">
 <text x="0" y="8" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="0" fill="${C.black}">N</text>
 <path d="M0 14L7 40L0 34Z" fill="${C.black}"/><path d="M0 14L-7 40L0 34Z" fill="none" stroke="${C.black}" stroke-width="1" stroke-linejoin="round"/></g>
-<g transform="translate(430 664)" class="m" font-size="9.5" letter-spacing=".6" fill="${C.mid}">
+<g transform="translate(420 654)" class="m" font-size="9.5" letter-spacing=".6" fill="${C.mid}">
 <rect width="144" height="5" fill="none" stroke="${C.black}" stroke-width="1"/>
 <rect width="36" height="5" fill="${C.black}"/><rect x="72" width="36" height="5" fill="${C.black}"/>
 <text x="0" y="-6">0</text><text x="72" y="-6" text-anchor="middle">250</text><text x="144" y="-6" text-anchor="end">500 M</text></g>
-<text class="m" x="574" y="700" text-anchor="end" font-size="11" letter-spacing="1" fill="${C.mid}">43°28′N · 80°32′W</text>`}},
+<text class="m" x="564" y="686" text-anchor="end" font-size="11" letter-spacing="1" fill="${C.mid}">43°28′N · 80°32′W</text>`}},
 
-spec:{seed:8,edge:['#1B66FF','#0E49C0'],thread:'1B66FF THREAD',alt:'Spec sheet cloth: an engineering drawing of the cloth on a smoke blueprint grid, spiral wipe diagram, callouts, big blue CXC logo and title block.',
+spec:{seed:8,alt:'Spec sheet cloth: an engineering drawing of the cloth on a smoke blueprint grid, spiral wipe diagram, callouts, big blue CXC logo and title block.',
   under:(u)=>{
     const cx=300,cy=250,pts=[];
     for(let t=.25;t<=4.55*Math.PI;t+=.06){const r=10+8.4*t;pts.push(`${(cx+r*Math.cos(t)).toFixed(1)} ${(cy+r*Math.sin(t)).toFixed(1)}`)}
     const arrows=[1.5,2.5,3.5,4.5].map(k=>{const t=k*Math.PI,r=10+8.4*t,x=cx+r*Math.cos(t),y=cy+r*Math.sin(t),dx=8.4*Math.cos(t)-r*Math.sin(t),dy=8.4*Math.sin(t)+r*Math.cos(t);
       return `<path d="M-6 -5 1 0-6 5" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)})"/>`}).join('');
-    const zx=[0,1,2,3].map(k=>`<text x="${25+137.5*(k+.5)}" y="19.5" text-anchor="middle">${k+1}</text>`).join('');
-    const zy=['A','B','C','D'].map((l,k)=>`<text x="17.5" y="${25+167.5*(k+.5)+3}" text-anchor="middle">${l}</text><text x="582.5" y="${25+167.5*(k+.5)+3}" text-anchor="middle">${l}</text>`).join('');
-    const ticks=[1,2,3].map(k=>`M${25+137.5*k} 25V19M${25+137.5*k} 695V701M25 ${25+167.5*k}H19M575 ${25+167.5*k}H581`).join('');
     return `<defs>
 <pattern id="g10-${u}" x="25" y="25" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="${C.blue}" stroke-opacity=".11" stroke-width=".6"/></pattern>
 <pattern id="g50-${u}" x="25" y="25" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="${C.blue}" stroke-opacity=".24" stroke-width=".8"/></pattern>
 <marker id="da-${u}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="${C.black}"/></marker>
 <marker id="ba-${u}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="${C.blue}"/></marker>
 </defs>
-<rect width="600" height="720" fill="${C.smoke}"/>
-<rect x="25" y="25" width="550" height="670" fill="url(#g10-${u})"/><rect x="25" y="25" width="550" height="670" fill="url(#g50-${u})"/>
-<rect x="25" y="25" width="550" height="670" fill="none" stroke="${C.black}" stroke-width="1.2"/>
-<path d="${ticks}" stroke="${C.black}" stroke-width=".8"/>
-<g class="m" font-size="8" fill="${C.mid}">${zx}${zy}</g>
-<path d="M25 62H575" stroke="${C.black}" stroke-width=".9"/>
-<text class="g" x="37" y="49.5" font-size="16" letter-spacing="-.2" fill="${C.black}">CXC</text>
-<text class="m" x="86" y="48.5" font-size="9.5" letter-spacing="1" fill="${C.mid}">MERCH / MICROFIBER</text>
-<text class="m" x="563" y="48.5" text-anchor="end" font-size="10" letter-spacing="1" fill="${C.black}">FIG. 01 · WIPE PATTERN</text>
+${ground(C.smoke)}${ground(`url(#g10-${u})`)}${ground(`url(#g50-${u})`)}
+<path d="M${-BLEED} 68H${600+BLEED}" stroke="${C.black}" stroke-width="1.1"/>
+<text class="g" x="36" y="53" font-size="20" letter-spacing="-.2" fill="${C.black}">CXC</text>
+<text class="m" x="96" y="52" font-size="9.5" letter-spacing="1" fill="${C.mid}">MERCH / MICROFIBER</text>
+<text class="m" x="564" y="52" text-anchor="end" font-size="10" letter-spacing="1" fill="${C.black}">FIG. 01 · WIPE PATTERN</text>
 <g fill="none" transform="translate(${cx} ${cy})">
 <circle r="150" stroke="${C.black}" stroke-width=".7" stroke-dasharray="2 5"/>
 <circle r="128" stroke="${C.blue}" stroke-width="1.3"/>
@@ -602,30 +606,30 @@ spec:{seed:8,edge:['#1B66FF','#0E49C0'],thread:'1B66FF THREAD',alt:'Spec sheet c
 <text class="m" x="300" y="415" text-anchor="middle" font-size="10" fill="${C.black}">Ø 64</text>
 <text class="m" x="300" y="442" text-anchor="middle" font-size="9.5" letter-spacing="1" fill="${C.mid}">FIG. 01 — CIRCULAR WIPE, LOW PRESSURE, CLOCKWISE</text>
 <g stroke="${C.black}" stroke-width=".8" fill="none">
-<path d="M398 168L452 120H563"/><path d="M221 305L152 366H37"/><path d="M597 300L540 340H470"/></g>
-${sq(398,168)}${sq(221,305)}${sq(597,300)}
+<path d="M398 168L428 120H564"/><path d="M221 305L200 366H36"/><path d="M${600+BLEED} 280L540 340H450"/></g>
+${sq(398,168)}${sq(221,305)}
 <g class="m" font-size="10" letter-spacing=".6" fill="${C.black}">
-<text x="563" y="114" text-anchor="end">[A] SPLIT MICROFIBER</text>
-<text x="563" y="134" text-anchor="end" font-size="9" fill="${C.mid}">80/20 POLY · POLYAMIDE</text>
-<text x="37" y="360">[B] SMUDGE CAPTURE ZONE</text>
-<text x="37" y="380" font-size="9" fill="${C.mid}">Ø 48 · CENTRE MASS</text>
-<text x="563" y="358" text-anchor="end">[C] OVERLOCK EDGE</text>
-<text x="563" y="376" text-anchor="end" font-size="9" fill="${C.mid}">1B66FF THREAD</text></g>
-${logo(37,460,526,C.blue)}
-<g fill="none" stroke="${C.black}" stroke-width="1"><rect x="25" y="625" width="550" height="70"/><path d="M25 660H575M355 625V660M200 660V695M290 660V695M370 660V695"/></g>
+<text x="564" y="114" text-anchor="end">[A] SPLIT MICROFIBER</text>
+<text x="564" y="134" text-anchor="end" font-size="9" fill="${C.mid}">80/20 POLY · POLYAMIDE</text>
+<text x="36" y="360">[B] SMUDGE CAPTURE ZONE</text>
+<text x="36" y="380" font-size="9" fill="${C.mid}">Ø 48 · CENTRE MASS</text>
+<text x="564" y="358" text-anchor="end">[C] NO BORDER</text>
+<text x="564" y="376" text-anchor="end" font-size="9" fill="${C.mid}">PRINT RUNS OFF EDGE</text></g>
+${logo(36,458,528,C.blue)}
+<path d="M${-BLEED} 624H${600+BLEED}M${-BLEED} 658H${600+BLEED}M355 624V658M200 658V${720+BLEED}M290 658V${720+BLEED}M370 658V${720+BLEED}" fill="none" stroke="${C.black}" stroke-width="1.1"/>
 <g class="m" fill="${C.mid}" font-size="7.5" letter-spacing="1">
-<text x="31" y="635">TITLE</text><text x="361" y="635">DWG NO.</text><text x="31" y="670">PROJECT</text><text x="206" y="670">SCALE</text><text x="296" y="670">REV</text><text x="376" y="670">DRAWN</text></g>
+<text x="36" y="634.5">TITLE</text><text x="363" y="634.5">DWG NO.</text><text x="36" y="669">PROJECT</text><text x="208" y="669">SCALE</text><text x="298" y="669">REV</text><text x="378" y="669">DRAWN</text></g>
 <g class="m" fill="${C.black}" font-size="11" font-weight="700" letter-spacing=".5">
-<text x="31" y="653">MICROFIBER CLOTH · 150 × 180 MM</text><text x="361" y="653">CXC-MF-002</text>
-<text x="31" y="688">CXC · CLEAN BUILD</text><text x="206" y="688">1:1</text><text x="296" y="688">A</text><text x="376" y="688">UW DSC. DESIGN</text></g>`},
+<text x="36" y="651">MICROFIBER CLOTH · 150 × 180 MM</text><text x="363" y="651">CXC-MF-002</text>
+<text x="36" y="685">CXC · CLEAN BUILD</text><text x="208" y="685">1:1</text><text x="298" y="685">A</text><text x="378" y="685">UW DSC. DESIGN</text></g>`},
   over:()=>''},
 
-cache:{seed:12,edge:['#F7F7F7','#BDBDBD'],thread:'SMOKE THREAD',alt:'Clear Cache cloth: a giant slice of keyboard on electric blue with every key faded back except Ctrl, Shift and R, the hard-refresh shortcut. The Windows key carries the CXC logo.',
+cache:{seed:12,alt:'Clear Cache cloth: a giant slice of keyboard on electric blue with every key faded back except Ctrl, Shift and R, the hard-refresh shortcut. The Windows key carries the CXC logo.',
   under:()=>{
-    const U=100,G=5,X0=28,Y0=290;
+    const U=100,G=5,X0=31,Y0=288;
     const rows=[
       [['tab',1.5],['Q',1],['W',1],['E',1],['R',1,1],['T',1]],
-      [['caps lock',1.75],['A',1],['S',1],['D',1],['F',1]],
+      [['caps lock',1.75],['A',1],['S',1],['D',1],['F',1],['G',1]],
       [['shift',2.25,1],['Z',1],['X',1],['C',1],['V',1]],
       [['ctrl',1.25,1],['cxc',1.25],['alt',1.25],['works on screens too.',6.25]]];
     const ghost=(x,y,w,h,lab)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${C.navy}" fill-opacity=".3"/>`+
@@ -642,16 +646,16 @@ ${lab==='shift'?`<path d="M${x+w-42} ${y+52}l13-14 13 14h-7v12h-12v-12z" fill="n
     let back='',front='';
     rows.forEach((row,r)=>{let x=X0;const y=Y0+r*U;row.forEach(([lab,w,on])=>{
       const kx=x+G,ky=y+G,kw=w*U-2*G,kh=U-2*G;
-      if(on)front+=hot(kx,ky,kw,kh,lab);else if(kx<600)back+=ghost(kx,ky,kw,kh,lab);
+      if(on)front+=hot(kx,ky,kw,kh,lab);else if(kx<600+BLEED)back+=ghost(kx,ky,kw,kh,lab);
       x+=w*U;})});
-    return `<rect width="600" height="720" fill="${C.blue}"/>
-${logo(433,44,140,C.smoke)}
+    return `${ground(C.blue)}
+${logo(424,44,140,C.smoke)}
 <g class="g" font-size="88" letter-spacing="-3.4" fill="${C.smoke}">
-<text x="25" y="164">Clear your</text><text x="25" y="250">cache.</text></g>
+<text x="31" y="164">Clear your</text><text x="31" y="250">cache.</text></g>
 ${back}${front}`;},
   over:()=>''},
 
-runtime:{seed:5,edge:'laser',fold:.55,alt:'Runtime cloth: the git history of a hackathon drawn as a transit map on black. White, blue and grey branch lines merge into main, each commit is a stop, ending at wipe screen before demo.',
+runtime:{seed:5,fold:.55,alt:'Runtime cloth: the git history of a hackathon drawn as a transit map on black. White, blue and grey branch lines merge into main, each commit is a stop, ending at wipe screen before demo.',
   under:()=>{
     const L=[66,132,198],RY=r=>r>12?168:662-r*33,col=[C.smoke,C.blue,'#8E8B89'];
     const commits=[
@@ -681,9 +685,9 @@ runtime:{seed:5,edge:'laser',fold:.55,alt:'Runtime cloth: the git history of a h
       return `<rect x="${x+6}" y="${y-4}" width="16" height="8" fill="${col[k]}"/>`}).join('');
     const labels=commits.filter(c=>c[4]!=='h').map(([r,k,h,m])=>`<text x="252" y="${RY(r)+4.5}"><tspan fill="${C.mid}">${h}</tspan>  ${m}</text>`).join('');
     const yH=RY(13);
-    return `<rect width="600" height="720" fill="${C.black}"/>
-${logo(30,40,170,C.smoke)}
-<text class="m" x="572" y="66" text-anchor="end" font-size="12" letter-spacing=".4" fill="${C.mid}">$ git log --graph</text>
+    return `${ground(C.black)}
+${logo(38,40,170,C.smoke)}
+<text class="m" x="564" y="66" text-anchor="end" font-size="12" letter-spacing=".4" fill="${C.mid}">$ git log --graph</text>
 ${lanes.map(line).join('')}
 <path d="M${L[0]} ${RY(0)}V${yH}" stroke="${C.smoke}" stroke-width="16"/>
 ${stops}
@@ -696,8 +700,8 @@ ${stops}
 `;},
   over:()=>''},
 
-inference:{seed:21,edge:['#082B71','#041A47'],thread:'NAVY THREAD',alt:'Inference cloth: campus terrain dithered into navy, blue and white pixels, overlaid with object-detection boxes labelled fingerprint, smudge, dust, crumb, and cxc_logo.',
-  under:()=>`<rect width="600" height="720" fill="${C.smoke}"/>`,
+inference:{seed:21,alt:'Inference cloth: campus terrain dithered into navy, blue and white pixels, overlaid with object-detection boxes labelled fingerprint, smudge, dust, crumb, and cxc_logo.',
+  under:()=>ground(C.smoke),
   over:()=>{
     const det=(x,y,w,h,lab,conf,dash)=>{const L=14,tw=(lab.length+conf.length+1)*6+11;return `<g>
 <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${C.black}" stroke-opacity=".45" stroke-width="3.4"/>
@@ -707,33 +711,33 @@ inference:{seed:21,edge:['#082B71','#041A47'],thread:'NAVY THREAD',alt:'Inferenc
 <path d="M${x+w/2-6} ${y+h/2}h12M${x+w/2} ${y+h/2-6}v12" stroke="${C.smoke}" stroke-width="1.2"/>
 <rect x="${x-1.7}" y="${y-18}" width="${tw}" height="18" fill="${C.smoke}"/>
 <text class="m" x="${x+5}" y="${y-5.5}" font-size="9.5" font-weight="700" fill="${C.black}">${lab} <tspan fill="${C.blue}">${conf}</tspan></text></g>`};
-    return `${logo(30,50,206,C.black)}
+    return `<g transform="translate(14 9)">${logo(30,50,206,C.black)}
 <rect x="22" y="42" width="222" height="76" fill="none" stroke="${C.blue}" stroke-width="2"/>
 <rect x="20.5" y="25" width="95" height="17" fill="${C.blue}"/>
-<text class="m" x="26" y="37.5" font-size="9.5" font-weight="700" fill="${C.smoke}">cxc_logo 1.00</text>
+<text class="m" x="26" y="37.5" font-size="9.5" font-weight="700" fill="${C.smoke}">cxc_logo 1.00</text></g>
 <g class="m" font-size="9.5" letter-spacing=".8" fill="${C.black}" text-anchor="end">
-<text x="572" y="56"><tspan fill="${C.mid}">MODEL </tspan>CXC-DET-V1</text>
-<text x="572" y="72"><tspan fill="${C.mid}">TASK </tspan>SURFACE INSPECTION</text>
-<text x="572" y="88"><tspan fill="${C.mid}">CONF ≥ </tspan>0.60</text>
-<text x="572" y="104"><tspan fill="${C.blue}">■ </tspan>5 OBJECTS</text></g>
+<text x="564" y="56"><tspan fill="${C.mid}">MODEL </tspan>CXC-DET-V1</text>
+<text x="564" y="72"><tspan fill="${C.mid}">TASK </tspan>SURFACE INSPECTION</text>
+<text x="564" y="88"><tspan fill="${C.mid}">CONF ≥ </tspan>0.60</text>
+<text x="564" y="104"><tspan fill="${C.blue}">■ </tspan>5 OBJECTS</text></g>
 ${det(56,214,176,150,'fingerprint','0.97')}
 ${det(306,300,214,138,'smudge','0.91')}
 ${det(196,476,66,58,'dust','0.88')}
 ${det(432,520,90,74,'crumb','0.64',true)}
-<rect y="674" width="600" height="46" fill="${C.smoke}"/>
-<path d="M0 674H600" stroke="${C.black}" stroke-width=".8"/>
+<rect x="${-BLEED}" y="662" width="${600+2*BLEED}" height="${58+BLEED}" fill="${C.smoke}"/>
+<path d="M${-BLEED} 662H${600+BLEED}" stroke="${C.black}" stroke-width=".8"/>
 <g class="m" font-size="9.5" letter-spacing=".9" fill="${C.black}">
-<text x="28" y="696"><tspan fill="${C.blue}">▸ </tspan>INFERENCE 14 MS · 150 × 180 MM · SEED 0206</text>
-<text x="572" y="696" text-anchor="end">43°28′N · 80°32′W</text></g>`}},
+<text x="36" y="684"><tspan fill="${C.blue}">▸ </tspan>INFERENCE 14 MS · 150 × 180 MM · SEED 0206</text>
+<text x="564" y="684" text-anchor="end">43°28′N · 80°32′W</text></g>`}},
 
-descent:{seed:27,edge:['#082B71','#041A47'],thread:'NAVY THREAD',alt:'Descent cloth: a made-up loss landscape banded in twelve steps from smoke to navy, with two optimizer paths rolling downhill. One reaches the bottom, marked clean; the other gets stuck in a dip, marked missed a spot.',
-  under:()=>`<rect width="600" height="720" fill="${C.smoke}"/>`,
+descent:{seed:27,alt:'Descent cloth: a made-up loss landscape banded in twelve steps from smoke to navy, with two optimizer paths rolling downhill. One reaches the bottom, marked clean; the other gets stuck in a dip, marked missed a spot.',
+  under:()=>ground(C.smoke),
   over:()=>{
     const {adam,sgd}=descentPaths(),pl=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
     const a=adam[adam.length-1],s=sgd[sgd.length-1],a0=adam[0],s0=sgd[0];
     const ink=(x,y)=>LAT(x,y)**DESC.GAM*DESC.NB<7?C.smoke:C.black;
     const X=(x,y,c,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x-r} ${y+r}L${x+r} ${y-r}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
-    return `<g class="g" font-size="62" letter-spacing="-2.4" fill="${C.black}"><text x="25" y="96">Minimize</text><text x="25" y="154">smudges.</text></g>
+    return `<g class="g" font-size="62" letter-spacing="-2.4" fill="${C.black}"><text x="32" y="98">Minimize</text><text x="32" y="156">smudges.</text></g>
 <path d="${pl(sgd)}" fill="none" stroke="${C.black}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="${pl(sgd)}" fill="none" stroke="${C.smoke}" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
 <path d="${pl(adam)}" fill="none" stroke="${C.black}" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -746,7 +750,7 @@ ${X(s[0],s[1],ink(s[0],s[1]),6)}${X(a[0],a[1],C.smoke,9)}
 <text x="${s[0]+14}" y="${s[1]+14}" fill="${ink(s[0]+50,s[1])}" fill-opacity=".75">loss ${LAT(s[0],s[1]).toFixed(3)}</text></g>
 <text class="g" x="${a[0]-20}" y="${a[1]+11}" text-anchor="end" font-size="34" letter-spacing="-1" fill="${C.smoke}">clean.</text>
 <text class="m" x="${a[0]-22}" y="${a[1]+31}" text-anchor="end" font-size="11.5" letter-spacing=".4" fill="${C.smoke}" fill-opacity=".75">loss ${LAT(a[0],a[1]).toFixed(3)}</text>
-${logo(30,642,170,C.black)}`;}},
+${logo(36,634,170,C.black)}`;}},
 };
 
 /* ───────────── backs: the front's colours carried round, and a small logo ───────────── */
@@ -756,35 +760,31 @@ DESIGNS.spec.back={alt:'Spec sheet cloth, back: the smoke ground and blue bluepr
 <pattern id="b10-${u}" x="25" y="25" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="${C.blue}" stroke-opacity=".11" stroke-width=".6"/></pattern>
 <pattern id="b50-${u}" x="25" y="25" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="${C.blue}" stroke-opacity=".24" stroke-width=".8"/></pattern>
 </defs>
-<rect width="600" height="720" fill="${C.smoke}"/>
-<rect width="600" height="720" fill="url(#b10-${u})"/><rect width="600" height="720" fill="url(#b50-${u})"/>
+${ground(C.smoke)}${ground(`url(#b10-${u})`)}${ground(`url(#b50-${u})`)}
 ${backLogo(C.blue)}`,
   over:()=>''};
 DESIGNS.runtime.back={alt:'Runtime cloth, back: plain black, the colour of the front, with a small smoke CXC logo in the middle.',
-  under:()=>`<rect width="600" height="720" fill="${C.black}"/>
+  under:()=>`${ground(C.black)}
 ${backLogo(C.smoke)}`,
   over:()=>''};
 // the landscape mirrored: seen from behind, each edge meets the same blue it has on the front
 DESIGNS.descent.back={alt:'Descent cloth, back: the banded blue loss landscape of the front, mirrored so its colours meet the front at every edge, with a small smoke CXC logo in the middle.',
-  under:()=>`<rect width="600" height="720" fill="${C.navy}"/>
-<image href="${DESIGNS.descent.img}" width="600" height="720" preserveAspectRatio="none" transform="matrix(-1 0 0 1 600 0)"/>
+  under:()=>`${ground(C.navy)}
+${painted(DESIGNS.descent.img,BLEED,'transform="matrix(-1 0 0 1 600 0)"')}
 ${backLogo(C.smoke)}`,
   over:()=>''};
 
 /* ───────────── cloth renderer ───────────── */
-const laser=()=>`<g class="stitch"><rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/></g>`;
-const overlock=(u,col,shade)=>`<defs><pattern id="ol-${u}" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(58)"><rect width="3.2" height="3.2" fill="${shade}"/><rect width="2" height="3.2" fill="${col}"/></pattern></defs>
-<g class="stitch"><rect x="4.75" y="4.75" width="590.5" height="710.5" rx="15.5" fill="none" stroke="url(#ol-${u})" stroke-width="9.5"/>
-<rect x="9.8" y="9.8" width="580.4" height="700.4" rx="10.5" fill="none" stroke="${shade}" stroke-width=".9" stroke-dasharray="2.4 1.4"/>
-<rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/></g>`;
+// the cut edge, seen on screen only: a hairline where the cloth ends
+const cut='<rect x=".6" y=".6" width="598.8" height="718.8" rx="19.4" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>';
 
 let UID=0;
 function clothSVG(key,small,print=false,flat=false,back=false){
   const f=DESIGNS[key],d=back&&f.back?Object.assign({},f,{img:null},f.back):f,u='c'+(UID++),s=d.seed;
-  const edge=d.edge==='laser'?laser():overlock(u,d.edge[0],d.edge[1]);
   const disp=small?10:13;
-  // print: no warp, no drop shadow; the edge sits flat on the art so the cut line is straight
-  // flat (the download files): also no fold, vignette or fabric texture, which only mimic the cloth on screen
+  // print: no warp, no drop shadow, so the cut line is straight
+  // flat (the download files): also no fold, vignette or fabric texture, which only mimic the cloth on screen,
+  // and no cut line or rounded corners: the art fills the whole sheet, bleed included
   const drape=`<filter id="dr-${u}" filterUnits="userSpaceOnUse" x="-50" y="-40" width="700" height="820" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}" result="w"/>
 <feDisplacementMap in="SourceGraphic" in2="w" scale="${disp}" xChannelSelector="R" yChannelSelector="G" result="d"/>
@@ -796,16 +796,16 @@ function clothSVG(key,small,print=false,flat=false,back=false){
 <feMerge><feMergeNode in="s1"/><feMergeNode in="s2"/><feMergeNode in="c"/></feMerge>
 </filter>`;
   const art=`${d.under(u)}
-${d.img?`<image href="${d.img}" width="600" height="720" preserveAspectRatio="none"/>`:''}
+${d.img?painted(d.img,d.margin):''}
 ${d.over(u)}
 ${flat?'':`<g class="fx">
 <rect width="600" height="720" filter="url(#fo-${u})" style="mix-blend-mode:soft-light" opacity="${d.fold||.95}"/>
 <rect width="600" height="720" fill="url(#vign)" style="mix-blend-mode:multiply" opacity=".45"/>
 <rect width="600" height="720" filter="url(#microtex)" style="mix-blend-mode:overlay" opacity=".13"/>
 </g>`}`;
-  return `<svg viewBox="${print?'0 0 600 720':'-50 -40 700 820'}" role="img" aria-label="${d.alt}">
+  return `<svg viewBox="${flat?`${-BLEED} ${-BLEED} ${600+2*BLEED} ${720+2*BLEED}`:print?'0 0 600 720':'-50 -40 700 820'}" role="img" aria-label="${d.alt}">
 <defs>
-<clipPath id="cl-${u}"><rect width="600" height="720" rx="20"/></clipPath>
+${flat?'':`<clipPath id="cl-${u}"><rect width="600" height="720" rx="20"/></clipPath>`}
 ${print?'':drape+'\n'}${flat?'':`<filter id="fo-${u}" filterUnits="userSpaceOnUse" x="0" y="0" width="600" height="720" color-interpolation-filters="sRGB">
 <feTurbulence type="fractalNoise" baseFrequency=".0042 .0056" numOctaves="1" seed="${s}"/>
 <feGaussianBlur stdDeviation="7"/>
@@ -813,13 +813,15 @@ ${print?'':drape+'\n'}${flat?'':`<filter id="fo-${u}" filterUnits="userSpaceOnUs
 <feComponentTransfer><feFuncR type="linear" slope="1.5" intercept="-.56"/><feFuncG type="linear" slope="1.5" intercept="-.56"/><feFuncB type="linear" slope="1.5" intercept="-.56"/></feComponentTransfer>
 </filter>`}
 </defs>
-${print?`<g class="art" clip-path="url(#cl-${u})">
+${flat?`<g class="art">
 ${art}
-${edge}
+</g>`:print?`<g class="art" clip-path="url(#cl-${u})">
+${art}
+${cut}
 </g>`:`<g class="drape" style="filter:url(#dr-${u})">
 <g class="art" clip-path="url(#cl-${u})">
 ${art}
-${edge}
+${cut}
 </g></g>`}
 </svg>`;
 }
@@ -842,6 +844,7 @@ function buildPrint(){
 /* ───────────── downloads: each cloth's print file (flat, at actual size) and its mockup ───────────── */
 const CLOTHS={terrain:['01','Terrain'],spec:['02','Spec sheet'],cache:['03','Clear cache'],runtime:['04','Runtime'],inference:['05','Inference'],descent:['06','Descent']};
 const fileBase=(k,back)=>`cxc-w27-cloth-${CLOTHS[k][0]}-${CLOTHS[k][1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}${back?'-back':''}`;
+const PRINT='-artwork-5mm-bleed';   // on the end of a print file's name, so the printer does not shrink the sheet to the cloth
 const FAM={m:"'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace",g:"'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif"};
 const FONT_CSS=(document.querySelector('link[href*="fonts.googleapis.com/css2"]')||{}).href||'';
 const ICON='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5V13M5 8.5l5 5 5-5M3 17.5h14"/></svg>';
@@ -854,9 +857,9 @@ function addDownloads(){
     const n=CLOTHS[k][1],btn=(x,cls,lbl,fmt,tip)=>`<button type="button" class="exp${cls}" data-x="${x}" data-k="${k}" data-what="${lbl.toLowerCase()}, ${fmt}" aria-label="Download ${n} ${lbl.toLowerCase()}, ${fmt}" title="${tip}"><span class="lbl"><b>${lbl}</b><small>${fmt}</small></span>${ICON}</button>`;
     const box=document.createElement('div');box.className='dls';
     box.innerHTML='<h3>download</h3>'+
-      btn('png',' pri','Artwork','PNG','Print file at actual size: 150 × 180 mm, 300 dpi')+
-      `<a class="exp" href="downloads/${fileBase(k)}-artwork.pdf" download data-what="artwork, PDF" aria-label="Download ${n} artwork, PDF" title="Print file at actual size: 150 × 180 mm, vector, fonts included"><span class="lbl"><b>Artwork</b><small>PDF</small></span>${ICON}</a>`+
-      btn('svg','','Artwork','SVG','Editable vector at actual size: 150 × 180 mm, set in Inter Tight and Atkinson Hyperlegible Mono')+
+      btn('png',' pri','Artwork','PNG','Print file at actual size, 300 dpi: 150 × 180 mm and 5 mm of bleed on every side')+
+      `<a class="exp" href="downloads/${fileBase(k)}${PRINT}.pdf" download data-what="artwork, PDF" aria-label="Download ${n} artwork, PDF" title="Print file at actual size, vector, fonts included: 150 × 180 mm and 5 mm of bleed on every side"><span class="lbl"><b>Artwork</b><small>PDF</small></span>${ICON}</a>`+
+      btn('svg','','Artwork','SVG','Editable vector at actual size: 150 × 180 mm and 5 mm of bleed on every side, set in Inter Tight and Atkinson Hyperlegible Mono')+
       btn('mock','','Mockup','PNG','This cloth as it looks here, on a see-through background');
     info.appendChild(box);
   });
@@ -870,7 +873,7 @@ function setSide(sec,back){
   sec.querySelectorAll('.flip>.cloth').forEach(c=>c.setAttribute('aria-hidden',String(c.classList.contains('back')!==back)));
   const h=sec.querySelector('.dls h3');if(h)h.textContent=back?'download · back':'download';
   sec.querySelectorAll('.dls [data-what]').forEach(e=>e.setAttribute('aria-label',`Download ${n} ${e.dataset.what}`));
-  const pdf=sec.querySelector('.dls a.exp');if(pdf)pdf.href=`downloads/${fileBase(k,back)}-artwork.pdf`;
+  const pdf=sec.querySelector('.dls a.exp');if(pdf)pdf.href=`downloads/${fileBase(k,back)}${PRINT}.pdf`;
 }
 function addSides(){
   document.querySelectorAll('main section').forEach(sec=>{
@@ -948,14 +951,14 @@ function raster(text,W,H){
     im.src=url;
   });
 }
-// the print file at actual size: 150 x 180 mm at 300 dpi
+// the print file at actual size and 300 dpi: 160 x 190 mm, the 150 x 180 mm cloth and its bleed
 async function artworkPNG(k,back){
-  const W=Math.round(150/25.4*300),H=Math.round(180/25.4*300);
+  const W=Math.round(160/25.4*300),H=Math.round(190/25.4*300);
   return withDPI(await pngOf(await raster(await cloth(k,{flat:true,w:W,h:H,embedFonts:true,back}),W,H)),300);
 }
 // the same print file as vector, sized in millimetres
 async function artworkSVG(k,back){
-  return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n',await cloth(k,{flat:true,w:'150mm',h:'180mm',xlink:true,back})],{type:'image/svg+xml'});
+  return new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n',await cloth(k,{flat:true,w:'160mm',h:'190mm',xlink:true,back})],{type:'image/svg+xml'});
 }
 // the cloth as it hangs on this page, on a see-through background, cropped to what is there
 async function mockupPNG(k,back){
@@ -973,8 +976,8 @@ document.querySelector('main').addEventListener('click',async e=>{
   try{
     await READY;await new Promise(r=>setTimeout(r,30));
     const k=b.dataset.k,x=b.dataset.x,back=b.closest('section').classList.contains('flipped'),base=fileBase(k,back);
-    if(x==='png')save(await artworkPNG(k,back),base+'-artwork.png');
-    else if(x==='svg')save(await artworkSVG(k,back),base+'-artwork.svg');
+    if(x==='png')save(await artworkPNG(k,back),base+PRINT+'.png');
+    else if(x==='svg')save(await artworkSVG(k,back),base+PRINT+'.svg');
     else save(await mockupPNG(k,back),base+'-mockup.png');
     toast('Saved');
   }catch(err){console.error(err);toast('Export failed')}
