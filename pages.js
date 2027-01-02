@@ -45,11 +45,7 @@ window.CXC_PAGES = [
     designs: [
       { name: 'df.head(3)',      href: '#notebook',     img: 'assets/index/strip-notebook.webp' },
       { name: '35mm',            href: '#film',         img: 'assets/index/strip-film.webp' },
-      { name: 'goat 0.99',       href: '#detector',     img: 'assets/index/strip-detector.webp' },
       { name: 'git log --graph', href: '#git-log',      img: 'assets/index/strip-git-log.webp' },
-      { name: 'maximize smiles', href: '#descent',      img: 'assets/index/strip-descent.webp' },
-      { name: 'uncharted',       href: '#uncharted',    img: 'assets/index/strip-uncharted.webp' },
-      { name: 'holo badge',      href: '#holo-badge',   img: 'assets/index/strip-holo-badge.webp' },
       { name: 'circuit',         href: '#circuit',      img: 'assets/index/strip-circuit.webp' },
       { name: 'field survey',    href: '#field-survey', img: 'assets/index/strip-field-survey.webp' }
     ]
